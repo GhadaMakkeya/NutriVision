@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:nutrivision/core/helpers/cach_helper.dart';
+import 'package:nutrivision/core/utils/cach_helper.dart';
 import 'package:nutrivision/core/services/groq/groq_chat_service.dart';
 import 'package:nutrivision/core/services/groq/groq_client.dart';
 import 'package:nutrivision/core/services/groq/groq_dio_factory.dart';
