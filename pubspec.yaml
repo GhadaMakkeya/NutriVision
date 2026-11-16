@@ -35,6 +35,7 @@ dependencies:
   cupertino_icons: ^1.0.8
   flutter_screenutil: ^5.9.3
   flutter_svg: ^2.4.0
+  top_snackbar_flutter: ^3.5.0
 
   # State management and dependency injection
   flutter_bloc: ^9.1.1

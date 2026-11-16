@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:top_snackbar_flutter/top_snack_bar.dart';
 
 import '../theme/theme_manager/theme_extensions.dart';
 
@@ -8,7 +9,7 @@ abstract final class AppSnackBar {
       context,
       message,
       icon: Icons.check_circle_outline,
-      accentColor: context.customAppColors.success,
+      backgroundColor: context.customAppColors.success,
     );
   }
 
@@ -17,7 +18,7 @@ abstract final class AppSnackBar {
       context,
       message,
       icon: Icons.error_outline,
-      accentColor: context.customAppColors.error,
+      backgroundColor: context.customAppColors.error,
     );
   }
 
@@ -26,7 +27,7 @@ abstract final class AppSnackBar {
       context,
       message,
       icon: Icons.info_outline,
-      accentColor: context.customAppColors.info,
+      backgroundColor: context.customAppColors.info,
     );
   }
 
@@ -34,43 +35,78 @@ abstract final class AppSnackBar {
     BuildContext context,
     String message, {
     required IconData icon,
-    required Color accentColor,
+    required Color backgroundColor,
   }) {
     if (message.trim().isEmpty) return;
 
-    final messenger = ScaffoldMessenger.maybeOf(context);
-    if (messenger == null) return;
-
-    final foregroundColor = accentColor.computeLuminance() > 0.179
+    final foregroundColor = backgroundColor.computeLuminance() > 0.179
         ? Colors.black87
         : Colors.white;
 
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          behavior: SnackBarBehavior.floating,
-          backgroundColor: accentColor,
-          elevation: 0,
-          duration: const Duration(seconds: 3),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-          ),
-          content: Row(
-            children: [
-              Icon(icon, color: foregroundColor),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  message,
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(color: foregroundColor),
+    showTopSnackBar(
+      Overlay.of(context),
+      _StatusSnackBar(
+        message: message,
+        icon: icon,
+        backgroundColor: backgroundColor,
+        foregroundColor: foregroundColor,
+      ),
+      displayDuration: const Duration(seconds: 1),
+      snackBarPosition: SnackBarPosition.top,
+      dismissType: DismissType.onTap,
+    );
+  }
+}
+
+class _StatusSnackBar extends StatelessWidget {
+  const _StatusSnackBar({
+    required this.message,
+    required this.icon,
+    required this.backgroundColor,
+    required this.foregroundColor,
+  });
+
+  final String message;
+  final IconData icon;
+  final Color backgroundColor;
+  final Color foregroundColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+        decoration: BoxDecoration(
+          color: backgroundColor,
+          borderRadius: BorderRadius.circular(14),
+          boxShadow: const [
+            BoxShadow(
+              color: Color(0x26000000),
+              blurRadius: 16,
+              offset: Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Row(
+          children: [
+            Icon(icon, color: foregroundColor),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                message,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: foregroundColor,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
-      );
+      ),
+    );
   }
 }
