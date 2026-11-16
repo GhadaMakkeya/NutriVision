@@ -62,4 +62,3 @@ class AppAssets {
   /// assets/images/splash_background_light.png
   static const String imagesSplashBackgroundLight = "assets/images/splash_background_light.png";
 }
-
