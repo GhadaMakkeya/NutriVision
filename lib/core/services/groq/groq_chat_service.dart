@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 
+import '../../common/models/groq_chat_message.dart';
 import '../../config/groq_config.dart';
 import '../../error/app_failure.dart';
 import '../../error/app_result.dart';
@@ -31,7 +32,7 @@ Reply in the same language the user writes in (Arabic or English).
 ''';
 
   Future<AppResult<String>> sendMessage({
-    required List<Map<String, dynamic>> conversationHistory,
+    required List<GroqChatMessage> conversationHistory,
     required String userMessage,
     CancelToken? cancelToken,
   }) {
@@ -42,13 +43,11 @@ Reply in the same language the user writes in (Arabic or English).
       );
     }
 
-    final priorMessages = conversationHistory
-        .where((message) =>
-            message['role'] == 'user' || message['role'] == 'assistant')
-        .toList();
-    final history = priorMessages.length > _maxHistoryMessages
-        ? priorMessages.sublist(priorMessages.length - _maxHistoryMessages)
-        : priorMessages;
+    final history = conversationHistory.length > _maxHistoryMessages
+        ? conversationHistory.sublist(
+            conversationHistory.length - _maxHistoryMessages,
+          )
+        : conversationHistory;
 
     return _client.createChatCompletion(
       model: GroqConfig.chatModel,
@@ -56,7 +55,7 @@ Reply in the same language the user writes in (Arabic or English).
       cancelToken: cancelToken,
       messages: [
         {'role': 'system', 'content': _systemPrompt},
-        ...history,
+        ...history.map((message) => message.toJson()),
         {'role': 'user', 'content': message},
       ],
     );
