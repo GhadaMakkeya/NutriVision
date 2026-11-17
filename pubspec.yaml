@@ -45,7 +45,7 @@ dependencies:
 
   # Navigation and connectivity
   go_router: ^18.1.4
-  connectivity_plus: ^7.3.2
+  internet_connection_checker_plus: ^3.1.2
 
   # Local storage and app configuration
   flutter_secure_storage: ^11.2.0
@@ -79,6 +79,7 @@ dependencies:
 
   # Native splash screen generation
   flutter_native_splash: ^2.4.8
+  
 
 dev_dependencies:
   flutter_test:
