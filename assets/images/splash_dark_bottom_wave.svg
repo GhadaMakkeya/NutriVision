@@ -1,10 +1,10 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="310" height="460" viewBox="0 0 310 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="310" height="420" viewBox="0 0 310 420" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="SVG - Bottom-right large organic flowing wave behind and beside salad bowl" opacity="0.8" clip-path="url(#clip0_0_20)">
-<path id="Vector" d="M160 40C260 90 310 180 310 320C310 460 210 460 110 460C40 460 -10 400 0 330C10 260 70 220 90 170C110 120 70 60 160 40V40" fill="#23402C"/>
+<path id="Vector" d="M160 0C260 50 310 140 310 280C310 420 210 420 110 420C40 420 -10 360 0 290C10 220 70 180 90 130C110 80 70 20 160 0V0" fill="#23402C"/>
 </g>
 <defs>
 <clipPath id="clip0_0_20">
-<rect width="310" height="460" fill="white"/>
+<rect width="310" height="420" fill="white"/>
 </clipPath>
 </defs>
 </svg>

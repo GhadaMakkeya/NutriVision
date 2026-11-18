@@ -18,20 +18,14 @@ class SplashScene extends StatelessWidget {
     return SizedBox.expand(
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final disableAnimations = MediaQuery.of(context).disableAnimations;
-
           return Stack(
             clipBehavior: Clip.hardEdge,
             children: [
               Positioned.fill(
-                child: ColoredBox(color: colors.background)
-                    .animate(
-                      value: disableAnimations ? 1 : null,
-                      autoPlay: !disableAnimations,
-                    )
-                    .fadeIn(duration: 1200.ms, curve: Curves.easeOut),
+                child: ColoredBox(
+                  color: colors.background,
+                ).animate().fadeIn(duration: 1200.ms, curve: Curves.easeOut),
               ),
-
               // Top-right large sage shape
               Positioned(
                 right: -48.w,
@@ -43,10 +37,7 @@ class SplashScene extends StatelessWidget {
                       ? AppAssets.imagesSplashDarkTopSage
                       : AppAssets.imagesSplashTopSage,
                   fit: BoxFit.fill,
-                ).animate(
-                  value: disableAnimations ? 1 : null,
-                  autoPlay: !disableAnimations,
-                ).fadeIn(duration: 1200.ms, curve: Curves.easeOut),
+                ).animate().fadeIn(duration: 1200.ms, curve: Curves.easeOut),
               ),
 
               // Top-right overlay
@@ -60,10 +51,7 @@ class SplashScene extends StatelessWidget {
                       ? AppAssets.imagesSplashDarkTopOverlay
                       : AppAssets.imagesSplashTopOverlay,
                   fit: BoxFit.fill,
-                ).animate(
-                  value: disableAnimations ? 1 : null,
-                  autoPlay: !disableAnimations,
-                ).fadeIn(duration: 1200.ms, curve: Curves.easeOut),
+                ).animate().fadeIn(duration: 1200.ms, curve: Curves.easeOut),
               ),
 
               // Middle-left decorative flourish
@@ -77,10 +65,7 @@ class SplashScene extends StatelessWidget {
                       ? AppAssets.imagesSplashDarkMidLeft
                       : AppAssets.imagesSplashMidLeft,
                   fit: BoxFit.fill,
-                ).animate(
-                  value: disableAnimations ? 1 : null,
-                  autoPlay: !disableAnimations,
-                ).fadeIn(duration: 1200.ms, curve: Curves.easeOut),
+                ).animate().fadeIn(duration: 1200.ms, curve: Curves.easeOut),
               ),
 
               // Bottom-right organic wave
@@ -88,16 +73,13 @@ class SplashScene extends StatelessWidget {
                 right: 0,
                 bottom: 0,
                 width: 310.w,
-                height: 460.h,
+                height: 420.h,
                 child: SvgPicture.asset(
                   isDark
                       ? AppAssets.imagesSplashDarkBottomWave
                       : AppAssets.imagesSplashBottomWave,
                   fit: BoxFit.fill,
-                ).animate(
-                  value: disableAnimations ? 1 : null,
-                  autoPlay: !disableAnimations,
-                ).fadeIn(duration: 1200.ms, curve: Curves.easeOut),
+                ).animate().fadeIn(duration: 1200.ms, curve: Curves.easeOut),
               ),
 
               // Bottom-right darker blade
@@ -111,10 +93,7 @@ class SplashScene extends StatelessWidget {
                       ? AppAssets.imagesSplashDarkBottomBlade
                       : AppAssets.imagesSplashBottomBlade,
                   fit: BoxFit.fill,
-                ).animate(
-                  value: disableAnimations ? 1 : null,
-                  autoPlay: !disableAnimations,
-                ).fadeIn(duration: 1200.ms, curve: Curves.easeOut),
+                ).animate().fadeIn(duration: 1200.ms, curve: Curves.easeOut),
               ),
 
               // Salad bowl container
@@ -126,10 +105,7 @@ class SplashScene extends StatelessWidget {
                 child: Align(
                   alignment: Alignment.bottomLeft,
                   child: SaladBowl(colors: colors, size: 340.w)
-                      .animate(
-                        value: disableAnimations ? 1 : null,
-                        autoPlay: !disableAnimations,
-                      )
+                      .animate()
                       .fadeIn(
                         delay: 400.ms,
                         duration: 1200.ms,
@@ -160,54 +136,58 @@ class SplashScene extends StatelessWidget {
                         // Leaf logo
                         Padding(
                           padding: EdgeInsets.only(bottom: 20.h),
-                          child: SvgPicture.asset(
-                            isDark
-                                ? AppAssets.imagesSplashDarkLeafLogo
-                                : AppAssets.imagesSplashLeafLogo,
-                            width: 64.w,
-                            height: 64.h,
-                          ).animate(
-                            value: disableAnimations ? 1 : null,
-                            autoPlay: !disableAnimations,
-                          ).fadeIn(
-                            delay: 250.ms,
-                            duration: 950.ms,
-                            curve: Curves.easeOutBack,
-                          ).scaleXY(
-                            begin: 0.7,
-                            end: 1,
-                            delay: 250.ms,
-                            duration: 950.ms,
-                            curve: Curves.easeOutBack,
-                          ),
+                          child:
+                              SvgPicture.asset(
+                                    isDark
+                                        ? AppAssets.imagesSplashDarkLeafLogo
+                                        : AppAssets.imagesSplashLeafLogo,
+                                    width: 64.w,
+                                    height: 64.h,
+                                  )
+                                  .animate()
+                                  .fadeIn(
+                                    delay: 250.ms,
+                                    duration: 950.ms,
+                                    curve: Curves.easeOutBack,
+                                  )
+                                  .scaleXY(
+                                    begin: 0.7,
+                                    end: 1,
+                                    delay: 250.ms,
+                                    duration: 950.ms,
+                                    curve: Curves.easeOutBack,
+                                  ),
                         ),
 
                         // App title
                         Padding(
                           padding: EdgeInsets.only(bottom: 16.h),
-                          child: Text(
-                            'NutriVision',
-                            textAlign: TextAlign.center,
-                            style: AppTextStyles.font32Bold.copyWith(
-                              fontSize: 34.sp,
-                              color: isDark ? colors.text : colors.primary700,
-                              height: 1,
-                              letterSpacing: -0.85.sp,
-                            ),
-                          ).animate(
-                            value: disableAnimations ? 1 : null,
-                            autoPlay: !disableAnimations,
-                          ).fadeIn(
-                            delay: 600.ms,
-                            duration: 800.ms,
-                            curve: Curves.easeOutCubic,
-                          ).slideY(
-                            begin: 0.2,
-                            end: 0,
-                            delay: 600.ms,
-                            duration: 800.ms,
-                            curve: Curves.easeOutCubic,
-                          ),
+                          child:
+                              Text(
+                                    'NutriVision',
+                                    textAlign: TextAlign.center,
+                                    style: AppTextStyles.font32Bold.copyWith(
+                                      fontSize: 34.sp,
+                                      color: isDark
+                                          ? colors.text
+                                          : colors.primary700,
+                                      height: 1,
+                                      letterSpacing: -0.85.sp,
+                                    ),
+                                  )
+                                  .animate()
+                                  .fadeIn(
+                                    delay: 600.ms,
+                                    duration: 800.ms,
+                                    curve: Curves.easeOutCubic,
+                                  )
+                                  .slideY(
+                                    begin: 0.2,
+                                    end: 0,
+                                    delay: 600.ms,
+                                    duration: 800.ms,
+                                    curve: Curves.easeOutCubic,
+                                  ),
                         ),
 
                         // Tagline
@@ -219,10 +199,7 @@ class SplashScene extends StatelessWidget {
                             fontSize: 17.sp,
                             height: 25 / 17,
                           ),
-                        ).animate(
-                          value: disableAnimations ? 1 : null,
-                          autoPlay: !disableAnimations,
-                        ).fadeIn(
+                        ).animate().fadeIn(
                           delay: 900.ms,
                           duration: 700.ms,
                           curve: Curves.easeOut,

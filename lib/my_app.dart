@@ -8,7 +8,9 @@ import 'core/theme/theme_data/light_theme_data.dart';
 import 'core/theme/theme_manager/theme_cubit.dart';
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  const MyApp({super.key, this.themeCubit});
+
+  final ThemeCubit? themeCubit;
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +19,11 @@ class MyApp extends StatelessWidget {
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (context, child) => BlocProvider(
-        create: (_) => getIt<ThemeCubit>()..loadTheme(),
+        create: (_) {
+          final cubit = themeCubit ?? getIt<ThemeCubit>();
+          if (themeCubit == null) cubit.loadTheme();
+          return cubit;
+        },
         child: BlocBuilder<ThemeCubit, ThemeMode>(
           builder: (context, themeMode) => MaterialApp(
             title: 'NutriVision',
