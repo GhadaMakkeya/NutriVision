@@ -54,11 +54,56 @@ class AppAssets {
   /// assets/images/onboarding_two.png
   static const String imagesOnboardingTwo = "assets/images/onboarding_two.png";
 
-  /// Assets for imagesSplashBackgroundDark
-  /// assets/images/splash_background_dark.png
-  static const String imagesSplashBackgroundDark = "assets/images/splash_background_dark.png";
+  /// Assets for imagesSplashBottomBlade
+  /// assets/images/splash_bottom_blade.svg
+  static const String imagesSplashBottomBlade = "assets/images/splash_bottom_blade.svg";
 
-  /// Assets for imagesSplashBackgroundLight
-  /// assets/images/splash_background_light.png
-  static const String imagesSplashBackgroundLight = "assets/images/splash_background_light.png";
+  /// Assets for imagesSplashBottomWave
+  /// assets/images/splash_bottom_wave.svg
+  static const String imagesSplashBottomWave = "assets/images/splash_bottom_wave.svg";
+
+  /// Assets for imagesSplashDarkBottomBlade
+  /// assets/images/splash_dark_bottom_blade.svg
+  static const String imagesSplashDarkBottomBlade = "assets/images/splash_dark_bottom_blade.svg";
+
+  /// Assets for imagesSplashDarkBottomWave
+  /// assets/images/splash_dark_bottom_wave.svg
+  static const String imagesSplashDarkBottomWave = "assets/images/splash_dark_bottom_wave.svg";
+
+  /// Assets for imagesSplashDarkLeafLogo
+  /// assets/images/splash_dark_leaf_logo.svg
+  static const String imagesSplashDarkLeafLogo = "assets/images/splash_dark_leaf_logo.svg";
+
+  /// Assets for imagesSplashDarkMidLeft
+  /// assets/images/splash_dark_mid_left.svg
+  static const String imagesSplashDarkMidLeft = "assets/images/splash_dark_mid_left.svg";
+
+  /// Assets for imagesSplashDarkTopOverlay
+  /// assets/images/splash_dark_top_overlay.svg
+  static const String imagesSplashDarkTopOverlay = "assets/images/splash_dark_top_overlay.svg";
+
+  /// Assets for imagesSplashDarkTopSage
+  /// assets/images/splash_dark_top_sage.svg
+  static const String imagesSplashDarkTopSage = "assets/images/splash_dark_top_sage.svg";
+
+  /// Assets for imagesSplashLeafLogo
+  /// assets/images/splash_leaf_logo.svg
+  static const String imagesSplashLeafLogo = "assets/images/splash_leaf_logo.svg";
+
+  /// Assets for imagesSplashMidLeft
+  /// assets/images/splash_mid_left.svg
+  static const String imagesSplashMidLeft = "assets/images/splash_mid_left.svg";
+
+  /// Assets for imagesSplashSalad
+  /// assets/images/splash_salad.jpeg
+  static const String imagesSplashSalad = "assets/images/splash_salad.jpeg";
+
+  /// Assets for imagesSplashTopOverlay
+  /// assets/images/splash_top_overlay.svg
+  static const String imagesSplashTopOverlay = "assets/images/splash_top_overlay.svg";
+
+  /// Assets for imagesSplashTopSage
+  /// assets/images/splash_top_sage.svg
+  static const String imagesSplashTopSage = "assets/images/splash_top_sage.svg";
 }
+
