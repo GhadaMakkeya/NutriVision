@@ -3,6 +3,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:nutrivision/core/constants/app_assets.dart';
+import 'package:nutrivision/core/constants/splash_durations.dart';
 import 'package:nutrivision/core/theme/app_texts/app_text_styles.dart';
 import 'package:nutrivision/core/theme/theme_manager/theme_extensions.dart';
 import 'package:nutrivision/features/splash/presentation/widgets/salad_bowl.dart';
@@ -22,9 +23,10 @@ class SplashScene extends StatelessWidget {
             clipBehavior: Clip.hardEdge,
             children: [
               Positioned.fill(
-                child: ColoredBox(
-                  color: colors.background,
-                ).animate().fadeIn(duration: 1200.ms, curve: Curves.easeOut),
+                child: ColoredBox(color: colors.background).animate().fadeIn(
+                  duration: SplashDurations.sceneElements,
+                  curve: Curves.easeOut,
+                ),
               ),
               // Top-right large sage shape
               Positioned(
@@ -32,12 +34,16 @@ class SplashScene extends StatelessWidget {
                 top: -24.h,
                 width: 290.w,
                 height: 340.h,
-                child: SvgPicture.asset(
-                  isDark
-                      ? AppAssets.imagesSplashDarkTopSage
-                      : AppAssets.imagesSplashTopSage,
-                  fit: BoxFit.fill,
-                ).animate().fadeIn(duration: 1200.ms, curve: Curves.easeOut),
+                child:
+                    SvgPicture.asset(
+                      isDark
+                          ? AppAssets.imagesSplashDarkTopSage
+                          : AppAssets.imagesSplashTopSage,
+                      fit: BoxFit.fill,
+                    ).animate().fadeIn(
+                      duration: SplashDurations.sceneElements,
+                      curve: Curves.easeOut,
+                    ),
               ),
 
               // Top-right overlay
@@ -46,12 +52,16 @@ class SplashScene extends StatelessWidget {
                 top: 0,
                 width: 180.w,
                 height: 260.h,
-                child: SvgPicture.asset(
-                  isDark
-                      ? AppAssets.imagesSplashDarkTopOverlay
-                      : AppAssets.imagesSplashTopOverlay,
-                  fit: BoxFit.fill,
-                ).animate().fadeIn(duration: 1200.ms, curve: Curves.easeOut),
+                child:
+                    SvgPicture.asset(
+                      isDark
+                          ? AppAssets.imagesSplashDarkTopOverlay
+                          : AppAssets.imagesSplashTopOverlay,
+                      fit: BoxFit.fill,
+                    ).animate().fadeIn(
+                      duration: SplashDurations.sceneElements,
+                      curve: Curves.easeOut,
+                    ),
               ),
 
               // Middle-left decorative flourish
@@ -60,12 +70,16 @@ class SplashScene extends StatelessWidget {
                 top: 310.h,
                 width: 160.w,
                 height: 200.h,
-                child: SvgPicture.asset(
-                  isDark
-                      ? AppAssets.imagesSplashDarkMidLeft
-                      : AppAssets.imagesSplashMidLeft,
-                  fit: BoxFit.fill,
-                ).animate().fadeIn(duration: 1200.ms, curve: Curves.easeOut),
+                child:
+                    SvgPicture.asset(
+                      isDark
+                          ? AppAssets.imagesSplashDarkMidLeft
+                          : AppAssets.imagesSplashMidLeft,
+                      fit: BoxFit.fill,
+                    ).animate().fadeIn(
+                      duration: SplashDurations.sceneElements,
+                      curve: Curves.easeOut,
+                    ),
               ),
 
               // Bottom-right organic wave
@@ -74,12 +88,16 @@ class SplashScene extends StatelessWidget {
                 bottom: 0,
                 width: 310.w,
                 height: 420.h,
-                child: SvgPicture.asset(
-                  isDark
-                      ? AppAssets.imagesSplashDarkBottomWave
-                      : AppAssets.imagesSplashBottomWave,
-                  fit: BoxFit.fill,
-                ).animate().fadeIn(duration: 1200.ms, curve: Curves.easeOut),
+                child:
+                    SvgPicture.asset(
+                      isDark
+                          ? AppAssets.imagesSplashDarkBottomWave
+                          : AppAssets.imagesSplashBottomWave,
+                      fit: BoxFit.fill,
+                    ).animate().fadeIn(
+                      duration: SplashDurations.sceneElements,
+                      curve: Curves.easeOut,
+                    ),
               ),
 
               // Bottom-right darker blade
@@ -93,7 +111,10 @@ class SplashScene extends StatelessWidget {
                       ? AppAssets.imagesSplashDarkBottomBlade
                       : AppAssets.imagesSplashBottomBlade,
                   fit: BoxFit.fill,
-                ).animate().fadeIn(duration: 1200.ms, curve: Curves.easeOut),
+                ).animate().fadeIn(
+                  duration: SplashDurations.sceneElements,
+                  curve: Curves.easeOut,
+                ),
               ),
 
               // Salad bowl container
@@ -107,15 +128,15 @@ class SplashScene extends StatelessWidget {
                   child: SaladBowl(colors: colors, size: 340.w)
                       .animate()
                       .fadeIn(
-                        delay: 400.ms,
-                        duration: 1200.ms,
+                        delay: SplashDurations.bowlDelay,
+                        duration: SplashDurations.bowlAnimation,
                         curve: Curves.easeOutCubic,
                       )
                       .slideY(
                         begin: 0.25,
                         end: 0,
-                        delay: 400.ms,
-                        duration: 1200.ms,
+                        delay: SplashDurations.bowlDelay,
+                        duration: SplashDurations.bowlAnimation,
                         curve: Curves.easeOutCubic,
                       ),
                 ),
@@ -146,15 +167,15 @@ class SplashScene extends StatelessWidget {
                                   )
                                   .animate()
                                   .fadeIn(
-                                    delay: 250.ms,
-                                    duration: 950.ms,
+                                    delay: SplashDurations.logoDelay,
+                                    duration: SplashDurations.logoAnimation,
                                     curve: Curves.easeOutBack,
                                   )
                                   .scaleXY(
                                     begin: 0.7,
                                     end: 1,
-                                    delay: 250.ms,
-                                    duration: 950.ms,
+                                    delay: SplashDurations.logoDelay,
+                                    duration: SplashDurations.logoAnimation,
                                     curve: Curves.easeOutBack,
                                   ),
                         ),
@@ -177,15 +198,15 @@ class SplashScene extends StatelessWidget {
                                   )
                                   .animate()
                                   .fadeIn(
-                                    delay: 600.ms,
-                                    duration: 800.ms,
+                                    delay: SplashDurations.titleDelay,
+                                    duration: SplashDurations.titleAnimation,
                                     curve: Curves.easeOutCubic,
                                   )
                                   .slideY(
                                     begin: 0.2,
                                     end: 0,
-                                    delay: 600.ms,
-                                    duration: 800.ms,
+                                    delay: SplashDurations.titleDelay,
+                                    duration: SplashDurations.titleAnimation,
                                     curve: Curves.easeOutCubic,
                                   ),
                         ),
@@ -200,8 +221,8 @@ class SplashScene extends StatelessWidget {
                             height: 25 / 17,
                           ),
                         ).animate().fadeIn(
-                          delay: 900.ms,
-                          duration: 700.ms,
+                          delay: SplashDurations.taglineDelay,
+                          duration: SplashDurations.taglineAnimation,
                           curve: Curves.easeOut,
                         ),
                       ],
