@@ -74,7 +74,6 @@ dependencies:
 
   # Utilities and development tools
   intl: ^0.20.3
-  dartz: ^0.10.1
   flutter_dotenv: ^6.0.2
   device_preview: ^3.0.0
 
