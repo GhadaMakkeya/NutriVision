@@ -1,7 +1,7 @@
 class SplashDurations {
   SplashDurations._();
 
-  static const Duration screen = Duration(milliseconds: 2000);
+  static const Duration screen = Duration(milliseconds: 2500);
 
   static const Duration sceneElements = Duration(milliseconds: 1200);
 

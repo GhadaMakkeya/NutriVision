@@ -106,15 +106,16 @@ class SplashScene extends StatelessWidget {
                 bottom: -40.h,
                 width: 240.w,
                 height: 370.h,
-                child: SvgPicture.asset(
-                  isDark
-                      ? AppAssets.imagesSplashDarkBottomBlade
-                      : AppAssets.imagesSplashBottomBlade,
-                  fit: BoxFit.fill,
-                ).animate().fadeIn(
-                  duration: SplashDurations.sceneElements,
-                  curve: Curves.easeOut,
-                ),
+                child:
+                    SvgPicture.asset(
+                      isDark
+                          ? AppAssets.imagesSplashDarkBottomBlade
+                          : AppAssets.imagesSplashBottomBlade,
+                      fit: BoxFit.fill,
+                    ).animate().fadeIn(
+                      duration: SplashDurations.sceneElements,
+                      curve: Curves.easeOut,
+                    ),
               ),
 
               // Salad bowl container
@@ -189,9 +190,7 @@ class SplashScene extends StatelessWidget {
                                     textAlign: TextAlign.center,
                                     style: AppTextStyles.font32Bold.copyWith(
                                       fontSize: 34.sp,
-                                      color: isDark
-                                          ? colors.text
-                                          : colors.primary700,
+                                      color: colors.primary700,
                                       height: 1,
                                       letterSpacing: -0.85.sp,
                                     ),
@@ -216,7 +215,7 @@ class SplashScene extends StatelessWidget {
                           'Better Food\nBrighter You',
                           textAlign: TextAlign.center,
                           style: AppTextStyles.font16Medium.copyWith(
-                            color: isDark ? colors.text : colors.primary700,
+                            color: colors.primary700,
                             fontSize: 17.sp,
                             height: 25 / 17,
                           ),
