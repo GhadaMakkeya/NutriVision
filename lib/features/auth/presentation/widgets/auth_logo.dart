@@ -1,0 +1,28 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:nutrivision/core/constants/app_assets.dart';
+import 'package:nutrivision/core/theme/app_texts/app_text_styles.dart';
+import 'package:nutrivision/core/theme/theme_manager/theme_extensions.dart';
+
+class AuthLogo extends StatelessWidget {
+  const AuthLogo({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = context.isDarkMode; 
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Image.asset(
+          isDark ? AppAssets.imagesLeafLogoDark :AppAssets.imagesLeafLogo  ,
+         fit: BoxFit.cover,
+        ),
+         SizedBox(height: 13.h),
+         Text(
+          'NutriVision',
+          style: AppTextStyles.font24Bold,
+        ),
+      ],
+    );
+  }
+}
