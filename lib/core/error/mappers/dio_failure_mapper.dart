@@ -1,3 +1,4 @@
+
 import 'package:dio/dio.dart';
 
 import '../app_failure.dart';
@@ -13,22 +14,27 @@ abstract final class DioFailureMapper {
             DioExceptionType.connectionTimeout ||
             DioExceptionType.sendTimeout ||
             DioExceptionType.receiveTimeout ||
-            DioExceptionType.transformTimeout => FailureCode.timeout,
+            DioExceptionType.transformTimeout =>
+              FailureCode.timeout,
 
             DioExceptionType.connectionError ||
-            DioExceptionType.badCertificate => FailureCode.network,
+            DioExceptionType.badCertificate =>
+              FailureCode.network,
 
-            DioExceptionType.cancel => FailureCode.cancelled,
+            DioExceptionType.cancel =>
+              FailureCode.cancelled,
 
-            DioExceptionType.badResponse => _mapStatusCode(statusCode),
+            DioExceptionType.badResponse =>
+              _mapStatusCode(statusCode),
 
-            DioExceptionType.unknown => FailureCode.unknown,
+            DioExceptionType.unknown =>
+              FailureCode.unknown,
           };
 
     return AppFailure(
       code: code,
       statusCode: statusCode,
-      retryAfter: _parseRetryAfter(exception.response),
+      retryAfter: parseRetryAfter(exception.response),
       debugDetails: _buildDebugDetails(exception, statusCode),
     );
   }
@@ -51,7 +57,7 @@ abstract final class DioFailureMapper {
     };
   }
 
-  static Duration? _parseRetryAfter(Response<dynamic>? response) {
+  static Duration? parseRetryAfter(Response<dynamic>? response) {
     final raw = response?.headers.value('retry-after');
 
     if (raw == null) return null;
@@ -62,11 +68,18 @@ abstract final class DioFailureMapper {
       return null;
     }
 
-    return Duration(milliseconds: (seconds * 1000).round());
+    return Duration(
+      milliseconds: (seconds * 1000).round(),
+    );
   }
 
-  static String _buildDebugDetails(DioException exception, int? statusCode) {
-    final buffer = StringBuffer('DioException: ${exception.type.name}');
+  static String _buildDebugDetails(
+    DioException exception,
+    int? statusCode,
+  ) {
+    final buffer = StringBuffer(
+      'DioException: ${exception.type.name}',
+    );
 
     if (statusCode != null) {
       buffer.write(', HTTP $statusCode');

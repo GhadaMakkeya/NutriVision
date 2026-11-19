@@ -1,12 +1,12 @@
+
 import 'package:dio/dio.dart';
 
 import '../../config/groq_config.dart';
 import '../../error/app_failure.dart';
 import '../../error/app_result.dart';
 import '../../error/failure_code.dart';
+import '../../error/mappers/dio_failure_mapper.dart';
 
-/// Single place that talks to Groq's chat-completions endpoint and
-/// converts every outcome into an AppResult.
 class GroqClient {
   GroqClient(this._dio);
 
@@ -20,7 +20,9 @@ class GroqClient {
     CancelToken? cancelToken,
   }) async {
     if (GroqConfig.apiKey.trim().isEmpty) {
-      return const Err(AppFailure(code: FailureCode.notConfigured));
+      return const Err(
+        AppFailure(code: FailureCode.notConfigured),
+      );
     }
 
     try {
@@ -34,34 +36,44 @@ class GroqClient {
           'max_completion_tokens': maxCompletionTokens,
         },
       );
+
       return Success(_extractContent(response.data));
     } on DioException catch (error) {
-      return Err(AppFailure.fromDio(error));
+      return Err(DioFailureMapper.map(error));
     } on FormatException catch (error) {
-      return Err(AppFailure(
-        code: FailureCode.invalidResponse,
-        debugDetails: error.message,
-      ));
+      return Err(
+        AppFailure(
+          code: FailureCode.invalidResponse,
+          debugDetails: error.message,
+        ),
+      );
     } catch (error) {
-      return Err(AppFailure(
-        code: FailureCode.unknown,
-        debugDetails: error.runtimeType.toString(),
-      ));
+      return Err(
+        AppFailure(
+          code: FailureCode.unknown,
+          debugDetails: error.runtimeType.toString(),
+        ),
+      );
     }
   }
 
   static String _extractContent(Object? data) {
     if (data is Map) {
       final choices = data['choices'];
+
       if (choices is List && choices.isNotEmpty) {
         final first = choices.first;
         final message = first is Map ? first['message'] : null;
         final content = message is Map ? message['content'] : null;
+
         if (content is String && content.trim().isNotEmpty) {
           return content.trim();
         }
       }
     }
-    throw const FormatException('Empty or malformed completion.');
+
+    throw const FormatException(
+      'Empty or malformed completion.',
+    );
   }
 }
