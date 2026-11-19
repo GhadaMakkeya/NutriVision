@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:nutrivision/features/splash/presentation/view/splash_screen.dart';
 import 'core/di/service_locator.dart';
+import 'core/routing/app_router.dart';
 import 'core/theme/theme_data/dark_theme_data.dart';
 import 'core/theme/theme_data/light_theme_data.dart';
 import 'core/theme/theme_manager/theme_cubit.dart';
@@ -25,13 +25,13 @@ class MyApp extends StatelessWidget {
           return cubit;
         },
         child: BlocBuilder<ThemeCubit, ThemeMode>(
-          builder: (context, themeMode) => MaterialApp(
+          builder: (context, themeMode) => MaterialApp.router(
             title: 'NutriVision',
             debugShowCheckedModeBanner: false,
             theme: getLightTheme(),
             darkTheme: getDarkTheme(),
             themeMode: themeMode,
-            home: const SplashScreen(),
+            routerConfig: AppRouter.router,
           ),
         ),
       ),
