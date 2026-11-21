@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nutrivision/core/common/widgets/app_button.dart';
 import 'package:nutrivision/core/common/widgets/app_password_field.dart';
 import 'package:nutrivision/core/common/widgets/app_text_form_field.dart';
+import 'package:nutrivision/core/routing/routes.dart';
 import 'package:nutrivision/core/utils/app_validator.dart';
 import 'package:nutrivision/features/auth/presentation/widgets/auth_divider.dart';
 import 'package:nutrivision/features/auth/presentation/widgets/auth_header.dart';
@@ -80,7 +82,7 @@ class LoginScreen extends StatelessWidget {
                     message: "Don't have an account?",
                     actionText: "Sign Up",
                     onActionPressed: () {
-                      // Handle sign up action
+                      context.push(Routes.signupScreen);
                     },
                   ),
                 ],
