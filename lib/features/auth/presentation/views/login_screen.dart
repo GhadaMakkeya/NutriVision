@@ -13,7 +13,7 @@ import 'package:nutrivision/features/auth/presentation/widgets/google_sign_in_bu
 
 class LoginScreen extends StatelessWidget {
   LoginScreen({super.key});
-  final GlobalKey<FormState> formKey =  GlobalKey<FormState>();
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -50,6 +50,8 @@ class LoginScreen extends StatelessWidget {
                     label: 'Password',
                     hintText: 'enter password',
                     validator: (value) => AppValidator.validate(
+                      min: 7,
+                      max: 20,
                       value: value!,
                       type: ValidationType.password,
                     ),
