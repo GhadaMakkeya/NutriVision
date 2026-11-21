@@ -61,7 +61,7 @@ class LoginScreen extends StatelessWidget {
                   ),
                   ForgetPasswordButton(
                     onPressed: () {
-                      // Handle forgot password action
+                      context.push(Routes.forgetPasswordScreen);
                     },
                   ),
                   SizedBox(height: 24.25.h),
