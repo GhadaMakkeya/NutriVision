@@ -11,17 +11,21 @@ class AppButton extends StatelessWidget {
     required this.onPressed,
     this.variant = AppButtonVariant.primary,
     this.icon,
+    this.svgIcon,
+    this.textColor,
     this.isLoading = false,
     this.width = double.infinity,
     this.height = 50,
     this.borderRadius = 24,
     super.key,
-  });
+  }) : assert(icon == null || svgIcon == null);
 
   final String label;
   final VoidCallback? onPressed;
   final AppButtonVariant variant;
   final IconData? icon;
+  final Widget? svgIcon;
+  final Color? textColor;
   final bool isLoading;
   final double width;
   final double height;
@@ -66,11 +70,17 @@ class AppButton extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  if (icon != null) ...[
-                    Icon(icon, size: 18.r),
+                  if (icon != null || svgIcon != null) ...[
+                    if (icon != null)
+                      Icon(icon, size: 18.r)
+                    else
+                      SizedBox.square(dimension: 18.r, child: svgIcon),
                     SizedBox(width: 8.w),
                   ],
-                  Text(label),
+                  Text(
+                    label,
+                    style: TextStyle(color: textColor ?? foregroundColor),
+                  ),
                 ],
               ),
       ),
