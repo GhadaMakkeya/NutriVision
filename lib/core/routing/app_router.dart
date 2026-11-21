@@ -29,7 +29,7 @@ abstract class AppRouter {
       ),
       GoRoute(
         path: Routes.loginScreen,
-        builder: (context, state) => const LoginScreen(),
+        builder: (context, state) =>  LoginScreen(),
       ),
     ],
   );
