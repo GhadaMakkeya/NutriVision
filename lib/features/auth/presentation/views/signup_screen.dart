@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:nutrivision/core/common/widgets/app_button.dart';
 import 'package:nutrivision/core/common/widgets/app_password_field.dart';
 import 'package:nutrivision/core/common/widgets/app_text_form_field.dart';
+import 'package:nutrivision/core/routing/routes.dart';
 import 'package:nutrivision/core/utils/app_validator.dart';
 import 'package:nutrivision/features/auth/presentation/widgets/auth_divider.dart';
 import 'package:nutrivision/features/auth/presentation/widgets/auth_header.dart';
@@ -73,6 +74,7 @@ class SignupScreen extends StatelessWidget {
                   SizedBox(height: 22.h),
                   AppButton(
                     onPressed: () {
+                      context.push(Routes.verifyEmailScreen);
                       if (formKey.currentState!.validate()) {
                         // Handle signup action
                       }

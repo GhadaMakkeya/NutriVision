@@ -8,6 +8,7 @@ import 'package:nutrivision/core/utils/cach_helper.dart';
 import 'package:nutrivision/features/auth/presentation/views/forget_password_screen.dart';
 import 'package:nutrivision/features/auth/presentation/views/login_screen.dart';
 import 'package:nutrivision/features/auth/presentation/views/signup_screen.dart';
+import 'package:nutrivision/features/auth/presentation/views/verify_email_screen.dart';
 import 'package:nutrivision/features/onboarding/presentation/view/onboarding_screen.dart';
 import 'package:nutrivision/features/splash/presentation/view/splash_screen.dart';
 
@@ -40,6 +41,10 @@ abstract class AppRouter {
        GoRoute(
         path: Routes.forgetPasswordScreen,
         builder: (context, state) =>  ForgetPasswordScreen(),
+      ),
+      GoRoute(
+        path: Routes.verifyEmailScreen,
+        builder: (context, state) =>  VerifyEmailScreen(),
       ),
     ],
   );
