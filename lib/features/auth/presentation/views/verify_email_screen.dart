@@ -6,7 +6,6 @@ import 'package:nutrivision/core/theme/app_texts/app_text_styles.dart';
 import 'package:nutrivision/core/utils/app_snackbar.dart';
 import 'package:nutrivision/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:nutrivision/features/auth/presentation/cubit/auth_state.dart';
-import 'package:nutrivision/features/auth/presentation/utils/auth_failure_message.dart';
 import 'package:nutrivision/features/auth/presentation/widgets/auth_header.dart';
 import 'package:nutrivision/features/auth/presentation/widgets/auth_logo.dart';
 
@@ -48,7 +47,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
           case AuthFailure(:final failure):
             AppSnackBar.showError(
               context,
-              AuthFailureMessage.from(failure),
+              failure.message,
             );
           case AuthSuccess(action: AuthAction.verifyEmail):
             AppSnackBar.showInfo(context, 'Verification email sent.');

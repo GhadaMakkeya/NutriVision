@@ -10,7 +10,6 @@ import 'package:nutrivision/core/utils/app_snackbar.dart';
 import 'package:nutrivision/core/utils/app_validator.dart';
 import 'package:nutrivision/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:nutrivision/features/auth/presentation/cubit/auth_state.dart';
-import 'package:nutrivision/features/auth/presentation/utils/auth_failure_message.dart';
 import 'package:nutrivision/features/auth/presentation/widgets/auth_divider.dart';
 import 'package:nutrivision/features/auth/presentation/widgets/auth_header.dart';
 import 'package:nutrivision/features/auth/presentation/widgets/auth_logo.dart';
@@ -65,7 +64,7 @@ class _SignupScreenState extends State<SignupScreen> {
           case AuthFailure(:final failure):
             AppSnackBar.showError(
               context,
-              AuthFailureMessage.from(failure),
+             failure.message,
             );
           case AuthSuccess(action: AuthAction.register):
             context.go(Routes.verifyEmailScreen);
