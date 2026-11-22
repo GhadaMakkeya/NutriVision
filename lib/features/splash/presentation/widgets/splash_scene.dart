@@ -7,6 +7,7 @@ import 'package:nutrivision/core/constants/splash_durations.dart';
 import 'package:nutrivision/core/theme/app_texts/app_text_styles.dart';
 import 'package:nutrivision/core/theme/theme_manager/theme_extensions.dart';
 import 'package:nutrivision/features/splash/presentation/widgets/salad_bowl.dart';
+import 'package:nutrivision/generated/l10n.dart';
 
 class SplashScene extends StatelessWidget {
   const SplashScene({super.key});
@@ -28,9 +29,9 @@ class SplashScene extends StatelessWidget {
                   curve: Curves.easeOut,
                 ),
               ),
-              // Top-right large sage shape
-              Positioned(
-                right: -48.w,
+              // Top-end large sage shape
+              PositionedDirectional(
+                end: -48.w,
                 top: -24.h,
                 width: 290.w,
                 height: 340.h,
@@ -46,9 +47,9 @@ class SplashScene extends StatelessWidget {
                     ),
               ),
 
-              // Top-right overlay
-              Positioned(
-                right: 0,
+              // Top-end overlay
+              PositionedDirectional(
+                end: 0,
                 top: 0,
                 width: 180.w,
                 height: 260.h,
@@ -64,9 +65,9 @@ class SplashScene extends StatelessWidget {
                     ),
               ),
 
-              // Middle-left decorative flourish
-              Positioned(
-                left: -48.w,
+              // Middle-start decorative flourish
+              PositionedDirectional(
+                start: -48.w,
                 top: 310.h,
                 width: 160.w,
                 height: 200.h,
@@ -82,9 +83,9 @@ class SplashScene extends StatelessWidget {
                     ),
               ),
 
-              // Bottom-right organic wave
-              Positioned(
-                right: 0,
+              // Bottom-end organic wave
+              PositionedDirectional(
+                end: 0,
                 bottom: 0,
                 width: 310.w,
                 height: 420.h,
@@ -100,9 +101,9 @@ class SplashScene extends StatelessWidget {
                     ),
               ),
 
-              // Bottom-right darker blade
-              Positioned(
-                right: 0,
+              // Bottom-end darker blade
+              PositionedDirectional(
+                end: 0,
                 bottom: -40.h,
                 width: 240.w,
                 height: 370.h,
@@ -119,13 +120,13 @@ class SplashScene extends StatelessWidget {
               ),
 
               // Salad bowl container
-              Positioned(
-                left: -56.w,
-                right: 0,
+              PositionedDirectional(
+                start: -56.w,
+                end: 0,
                 top: 456.h,
                 height: 410.h,
                 child: Align(
-                  alignment: Alignment.bottomLeft,
+                  alignment: AlignmentDirectional.bottomStart,
                   child: SaladBowl(colors: colors, size: 340.w)
                       .animate()
                       .fadeIn(
@@ -144,9 +145,9 @@ class SplashScene extends StatelessWidget {
               ),
 
               // Brand identity group
-              Positioned(
-                left: 0,
-                right: 0,
+              PositionedDirectional(
+                start: 0,
+                end: 0,
                 top: constraints.maxHeight / 2 - 181.25.h,
                 child: Transform.translate(
                   offset: Offset(0, -140.h),
@@ -186,7 +187,7 @@ class SplashScene extends StatelessWidget {
                           padding: EdgeInsets.only(bottom: 16.h),
                           child:
                               Text(
-                                    'NutriVision',
+                                    S.of(context).appName,
                                     textAlign: TextAlign.center,
                                     style: AppTextStyles.font32Bold.copyWith(
                                       fontSize: 34.sp,
@@ -212,7 +213,7 @@ class SplashScene extends StatelessWidget {
 
                         // Tagline
                         Text(
-                          'Better Food\nBrighter You',
+                          S.of(context).splashTagline,
                           textAlign: TextAlign.center,
                           style: AppTextStyles.font16Medium.copyWith(
                             color: colors.primary700,

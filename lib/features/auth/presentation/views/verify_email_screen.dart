@@ -3,12 +3,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nutrivision/core/common/widgets/app_button.dart';
 import 'package:nutrivision/core/error/failure_code.dart';
+import 'package:nutrivision/core/localization/failure_localization.dart';
 import 'package:nutrivision/core/theme/app_texts/app_text_styles.dart';
 import 'package:nutrivision/core/utils/app_snackbar.dart';
 import 'package:nutrivision/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:nutrivision/features/auth/presentation/cubit/auth_state.dart';
 import 'package:nutrivision/features/auth/presentation/widgets/auth_header.dart';
 import 'package:nutrivision/features/auth/presentation/widgets/auth_logo.dart';
+import 'package:nutrivision/generated/l10n.dart';
 
 class VerifyEmailScreen extends StatefulWidget {
   const VerifyEmailScreen({super.key});
@@ -54,27 +56,28 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
               context.read<AuthCubit>().verifyEmail();
             }
           case AuthFailure(:final failure):
-            AppSnackBar.showError(context, failure.message);
+            AppSnackBar.showError(
+              context,
+              failure.code.localizedMessage(S.of(context)),
+            );
           case AuthSuccess(action: AuthAction.register):
             context.read<AuthCubit>().verifyEmail();
           case AuthSuccess(action: AuthAction.verifyEmail):
-            AppSnackBar.showInfo(context, 'Verification email sent.');
+            AppSnackBar.showInfo(context, S.of(context).verificationEmailSent);
           case AuthSuccess(action: AuthAction.reloadUser):
             final isVerified =
                 context.read<AuthCubit>().currentUser?.emailVerified ?? false;
             if (isVerified) {
-              AppSnackBar.showSuccess(context, 'Your email is verified.');
+              AppSnackBar.showSuccess(context, S.of(context).yourEmailVerified);
             } else {
-              AppSnackBar.showInfo(
-                context,
-                'Your email is not verified yet. Check your inbox and try again.',
-              );
+              AppSnackBar.showInfo(context, S.of(context).emailNotVerifiedYet);
             }
           default:
             break;
         }
       },
       builder: (context, state) {
+        final strings = S.of(context);
         final user = context.read<AuthCubit>().currentUser;
         final isLoading = state is AuthLoading;
         final isChecking =
@@ -94,17 +97,20 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                     SizedBox(height: 16.h),
                     const AuthLogo(),
                     SizedBox(height: 16.h),
-                    const AuthHeader(
-                      title: 'Verify your email',
-                      subTitle: 'We sent a verification link to:',
+                    AuthHeader(
+                      title: strings.verifyEmailTitle,
+                      subTitle: strings.verifyEmailSubtitle,
                     ),
                     SizedBox(height: 24.h),
                     Card(
                       child: Padding(
                         padding: EdgeInsets.all(24.r),
                         child: Text(
-                          user?.email ?? 'Email address unavailable',
+                          user?.email ?? strings.emailUnavailable,
                           style: AppTextStyles.font14SemiBold,
+                          textDirection: user?.email == null
+                              ? null
+                              : TextDirection.ltr,
                         ),
                       ),
                     ),
@@ -114,7 +120,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                           ? null
                           : () => context.read<AuthCubit>().reloadUser(),
                       isLoading: isChecking,
-                      label: 'I’ve verified my email',
+                      label: strings.verifiedEmailAction,
                     ),
                     SizedBox(height: 12.h),
                     AppButton(
@@ -124,15 +130,15 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                       isLoading: isResending,
                       variant: AppButtonVariant.secondary,
                       label: isVerified
-                          ? 'Email verified'
-                          : 'Resend verification link',
+                          ? strings.emailVerified
+                          : strings.resendVerificationLink,
                     ),
                     TextButton.icon(
                       onPressed: isLoading
                           ? null
                           : () => context.read<AuthCubit>().logout(),
                       icon: const Icon(Icons.logout),
-                      label: const Text('Use another account'),
+                      label: Text(strings.useAnotherAccount),
                     ),
                   ],
                 ),

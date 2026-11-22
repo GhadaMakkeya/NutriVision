@@ -6,6 +6,7 @@ import 'package:nutrivision/core/common/widgets/app_button.dart';
 import 'package:nutrivision/core/common/widgets/app_password_field.dart';
 import 'package:nutrivision/core/common/widgets/app_text_form_field.dart';
 import 'package:nutrivision/core/routing/routes.dart';
+import 'package:nutrivision/core/localization/failure_localization.dart';
 import 'package:nutrivision/core/utils/app_snackbar.dart';
 import 'package:nutrivision/core/utils/app_validator.dart';
 import 'package:nutrivision/features/auth/presentation/cubit/auth_cubit.dart';
@@ -15,6 +16,7 @@ import 'package:nutrivision/features/auth/presentation/widgets/auth_header.dart'
 import 'package:nutrivision/features/auth/presentation/widgets/auth_logo.dart';
 import 'package:nutrivision/features/auth/presentation/widgets/auth_naviagtion_message.dart';
 import 'package:nutrivision/features/auth/presentation/widgets/google_sign_in_button.dart';
+import 'package:nutrivision/generated/l10n.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -41,10 +43,10 @@ class _SignupScreenState extends State<SignupScreen> {
     if (!formKey.currentState!.validate()) return;
 
     context.read<AuthCubit>().register(
-          displayName: nameController.text,
-          email: emailController.text,
-          password: passwordController.text,
-        );
+      displayName: nameController.text,
+      email: emailController.text,
+      password: passwordController.text,
+    );
   }
 
   @override
@@ -53,10 +55,12 @@ class _SignupScreenState extends State<SignupScreen> {
       listenWhen: (previous, current) => switch (current) {
         AuthFailure(
           action: AuthAction.register || AuthAction.signInWithGoogle,
-        ) => true,
+        ) =>
+          true,
         AuthSuccess(
           action: AuthAction.register || AuthAction.signInWithGoogle,
-        ) => true,
+        ) =>
+          true,
         _ => false,
       },
       listener: (context, state) {
@@ -64,18 +68,22 @@ class _SignupScreenState extends State<SignupScreen> {
           case AuthFailure(:final failure):
             AppSnackBar.showError(
               context,
-             failure.message,
+              failure.code.localizedMessage(S.of(context)),
             );
           case AuthSuccess(action: AuthAction.register):
             context.go(Routes.verifyEmailScreen);
           case AuthSuccess(action: AuthAction.signInWithGoogle):
-            AppSnackBar.showSuccess(context, 'Signed in successfully.');
+            AppSnackBar.showSuccess(
+              context,
+              S.of(context).signedInSuccessfully,
+            );
             context.go(Routes.testScreen);
           default:
             break;
         }
       },
       builder: (context, state) {
+        final strings = S.of(context);
         final isLoading = state is AuthLoading;
         final isRegistering =
             state is AuthLoading && state.action == AuthAction.register;
@@ -94,49 +102,53 @@ class _SignupScreenState extends State<SignupScreen> {
                       SizedBox(height: 16.h),
                       const AuthLogo(),
                       SizedBox(height: 16.h),
-                      const AuthHeader(
-                        title: 'Create Account',
-                        subTitle: 'Start your journey to a healthier you',
+                      AuthHeader(
+                        title: strings.createAccount,
+                        subTitle: strings.signupSubtitle,
                       ),
                       SizedBox(height: 25.h),
                       AppTextFormField(
-                        label: 'Full Name',
-                        hintText: 'Enter your name',
+                        label: strings.fullName,
+                        hintText: strings.fullNameHint,
                         controller: nameController,
                         enabled: !isLoading,
                         keyboardType: TextInputType.name,
                         validator: (value) => AppValidator.validate(
-                          value: value!,
+                          value: value ?? '',
                           type: ValidationType.fullname,
+                          strings: strings,
                         ),
                         textInputAction: TextInputAction.next,
                         prefixIcon: Icons.person_outline,
                       ),
                       SizedBox(height: 16.h),
                       AppTextFormField(
-                        label: 'Email Address',
-                        hintText: 'you@example.com',
+                        label: strings.emailAddress,
+                        hintText: strings.emailHint,
                         controller: emailController,
                         enabled: !isLoading,
                         keyboardType: TextInputType.emailAddress,
+                        textDirection: TextDirection.ltr,
                         validator: (value) => AppValidator.validate(
-                          value: value!,
+                          value: value ?? '',
                           type: ValidationType.email,
+                          strings: strings,
                         ),
                         textInputAction: TextInputAction.next,
                         prefixIcon: Icons.email_outlined,
                       ),
                       SizedBox(height: 16.h),
                       AppPasswordField(
-                        label: 'Password',
-                        hintText: 'enter password',
+                        label: strings.password,
+                        hintText: strings.passwordHint,
                         controller: passwordController,
                         enabled: !isLoading,
                         validator: (value) => AppValidator.validate(
                           min: 7,
                           max: 20,
-                          value: value!,
+                          value: value ?? '',
                           type: ValidationType.password,
+                          strings: strings,
                         ),
                         textInputAction: TextInputAction.done,
                       ),
@@ -144,7 +156,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       AppButton(
                         onPressed: isLoading ? null : submit,
                         isLoading: isRegistering,
-                        label: 'Sign Up',
+                        label: strings.signUp,
                       ),
                       SizedBox(height: 16.h),
                       const AuthDivider(),
@@ -154,8 +166,8 @@ class _SignupScreenState extends State<SignupScreen> {
                       Padding(
                         padding: EdgeInsets.only(bottom: 16.h),
                         child: AuthNaviagationMessage(
-                          message: 'Already have an account? ',
-                          actionText: 'Log In',
+                          message: strings.alreadyHaveAccount,
+                          actionText: strings.login,
                           onActionPressed: isLoading
                               ? null
                               : () => context.go(Routes.loginScreen),

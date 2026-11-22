@@ -6,6 +6,7 @@ import 'package:nutrivision/core/common/widgets/app_button.dart';
 import 'package:nutrivision/core/common/widgets/app_password_field.dart';
 import 'package:nutrivision/core/common/widgets/app_text_form_field.dart';
 import 'package:nutrivision/core/routing/routes.dart';
+import 'package:nutrivision/core/localization/failure_localization.dart';
 import 'package:nutrivision/core/utils/app_snackbar.dart';
 import 'package:nutrivision/core/utils/app_validator.dart';
 import 'package:nutrivision/features/auth/presentation/cubit/auth_cubit.dart';
@@ -16,6 +17,7 @@ import 'package:nutrivision/features/auth/presentation/widgets/auth_logo.dart';
 import 'package:nutrivision/features/auth/presentation/widgets/auth_naviagtion_message.dart';
 import 'package:nutrivision/features/auth/presentation/widgets/forget_password_button.dart';
 import 'package:nutrivision/features/auth/presentation/widgets/google_sign_in_button.dart';
+import 'package:nutrivision/generated/l10n.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -58,16 +60,23 @@ class _LoginScreenState extends State<LoginScreen> {
       listener: (context, state) {
         switch (state) {
           case AuthFailure(:final failure):
-            AppSnackBar.showError(context, failure.message);
+            AppSnackBar.showError(
+              context,
+              failure.code.localizedMessage(S.of(context)),
+            );
           case AuthSuccess():
             emailController.clear();
             passwordController.clear();
-            AppSnackBar.showSuccess(context, 'Signed in successfully.');
+            AppSnackBar.showSuccess(
+              context,
+              S.of(context).signedInSuccessfully,
+            );
           default:
             break;
         }
       },
       builder: (context, state) {
+        final strings = S.of(context);
         final isLoading = state is AuthLoading;
         final isLoggingIn =
             state is AuthLoading && state.action == AuthAction.login;
@@ -85,35 +94,38 @@ class _LoginScreenState extends State<LoginScreen> {
                       SizedBox(height: 16.h),
                       const AuthLogo(),
                       SizedBox(height: 16.h),
-                      const AuthHeader(
-                        title: 'Welcome Back',
-                        subTitle: 'Log in to continue your healthy journey',
+                      AuthHeader(
+                        title: strings.welcomeBack,
+                        subTitle: strings.loginSubtitle,
                       ),
                       SizedBox(height: 25.h),
                       AppTextFormField(
-                        label: 'Email Address',
-                        hintText: 'you@example.com',
+                        label: strings.emailAddress,
+                        hintText: strings.emailHint,
                         controller: emailController,
                         enabled: !isLoading,
                         keyboardType: TextInputType.emailAddress,
+                        textDirection: TextDirection.ltr,
                         validator: (value) => AppValidator.validate(
-                          value: value!,
+                          value: value ?? '',
                           type: ValidationType.email,
+                          strings: strings,
                         ),
                         textInputAction: TextInputAction.next,
                         prefixIcon: Icons.email_outlined,
                       ),
                       SizedBox(height: 16.h),
                       AppPasswordField(
-                        label: 'Password',
-                        hintText: 'enter password',
+                        label: strings.password,
+                        hintText: strings.passwordHint,
                         controller: passwordController,
                         enabled: !isLoading,
                         validator: (value) => AppValidator.validate(
                           min: 7,
                           max: 20,
-                          value: value!,
+                          value: value ?? '',
                           type: ValidationType.password,
+                          strings: strings,
                         ),
                         textInputAction: TextInputAction.done,
                       ),
@@ -126,7 +138,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       AppButton(
                         onPressed: isLoading ? null : submit,
                         isLoading: isLoggingIn,
-                        label: 'Log In',
+                        label: strings.login,
                       ),
                       SizedBox(height: 16.h),
                       const AuthDivider(),
@@ -134,8 +146,8 @@ class _LoginScreenState extends State<LoginScreen> {
                       const GoogleSignInButton(),
                       SizedBox(height: 27.h),
                       AuthNaviagationMessage(
-                        message: "Don't have an account?",
-                        actionText: 'Sign Up',
+                        message: strings.dontHaveAccount,
+                        actionText: strings.signUp,
                         onActionPressed: isLoading
                             ? null
                             : () => context.push(Routes.signupScreen),
