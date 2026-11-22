@@ -27,11 +27,19 @@ class FirebaseAuthService {
   Future<UserCredential> register({
     required String email,
     required String password,
-  }) {
-    return _auth.createUserWithEmailAndPassword(
+    String? displayName,
+  }) async {
+    final credential = await _auth.createUserWithEmailAndPassword(
       email: email,
       password: password,
     );
+ ///todo: save user data to firestore
+    final name = displayName?.trim();
+    if (name != null && name.isNotEmpty) {
+      await credential.user?.updateDisplayName(name);
+    }
+
+    return credential;
   }
 
   // Google / Social Authentication

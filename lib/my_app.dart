@@ -6,6 +6,7 @@ import 'core/routing/app_router.dart';
 import 'core/theme/theme_data/dark_theme_data.dart';
 import 'core/theme/theme_data/light_theme_data.dart';
 import 'core/theme/theme_manager/theme_cubit.dart';
+import 'features/auth/presentation/cubit/auth_cubit.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key, this.themeCubit});
@@ -18,12 +19,19 @@ class MyApp extends StatelessWidget {
       designSize: const Size(390, 844),
       minTextAdapt: true,
       splitScreenMode: true,
-      builder: (context, child) => BlocProvider(
-        create: (_) {
-          final cubit = themeCubit ?? getIt<ThemeCubit>();
-          if (themeCubit == null) cubit.loadTheme();
-          return cubit;
-        },
+      builder: (context, child) => MultiBlocProvider(
+        providers: [
+          BlocProvider<ThemeCubit>(
+            create: (_) {
+              final cubit = themeCubit ?? getIt<ThemeCubit>();
+              if (themeCubit == null) cubit.loadTheme();
+              return cubit;
+            },
+          ),
+          BlocProvider<AuthCubit>(
+            create: (_) => getIt<AuthCubit>(),
+          ),
+        ],
         child: BlocBuilder<ThemeCubit, ThemeMode>(
           builder: (context, themeMode) => MaterialApp.router(
             title: 'NutriVision',

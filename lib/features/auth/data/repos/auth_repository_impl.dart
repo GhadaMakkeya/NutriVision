@@ -41,6 +41,9 @@ class AuthRepositoryImpl implements AuthRepository {
         password: password,
       );
 
+      final verificationFailure = await _requireVerifiedEmail(credential);
+      if (verificationFailure != null) return Err(verificationFailure);
+
       return Success(credential);
     } catch (error) {
       return Err(mapError(error));
@@ -52,11 +55,13 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<AppResult<UserCredential>> register({
     required String email,
     required String password,
+    String? displayName,
   }) async {
     try {
       final credential = await _firebaseAuthService.register(
         email: email.trim(),
         password: password,
+        displayName: displayName,
       );
 
       return Success(credential);
@@ -79,6 +84,9 @@ class AuthRepositoryImpl implements AuthRepository {
           await _firebaseAuthService.signInWithCredential(
         googleCredential,
       );
+
+      final verificationFailure = await _requireVerifiedEmail(credential);
+      if (verificationFailure != null) return Err(verificationFailure);
 
       return Success(credential);
     } catch (error) {
@@ -206,5 +214,27 @@ class AuthRepositoryImpl implements AuthRepository {
       code: FailureCode.unknown,
       debugDetails: 'Authentication error: ${error.runtimeType}',
     );
+  }
+
+  Future<AppFailure?> _requireVerifiedEmail(
+    UserCredential credential,
+  ) async {
+    final user = credential.user;
+    if (user == null) {
+      return const AppFailure(code: FailureCode.invalidCredentials);
+    }
+
+    late final User? refreshedUser;
+    try {
+      refreshedUser = await _firebaseAuthService.reloadUser();
+    } catch (_) {
+      await _firebaseAuthService.logout();
+      rethrow;
+    }
+
+    if (refreshedUser?.emailVerified == true) return null;
+
+    await _firebaseAuthService.logout();
+    return const AppFailure(code: FailureCode.emailNotVerified);
   }
 }

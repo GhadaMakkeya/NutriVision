@@ -16,6 +16,7 @@ abstract interface class AuthRepository {
   Future<AppResult<UserCredential>> register({
     required String email,
     required String password,
+    String? displayName,
   });
 
   Future<AppResult<UserCredential>> signInWithGoogle();

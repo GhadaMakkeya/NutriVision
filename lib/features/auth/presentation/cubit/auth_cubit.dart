@@ -26,10 +26,15 @@ class AuthCubit extends Cubit<AuthState> {
   Future<void> register({
     required String email,
     required String password,
+    String? displayName,
   }) {
     return execute(
       AuthAction.register,
-      () => repository.register(email: email, password: password),
+      () => repository.register(
+        email: email,
+        password: password,
+        displayName: displayName,
+      ),
     );
   }
 

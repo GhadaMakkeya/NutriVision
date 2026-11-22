@@ -26,6 +26,7 @@ enum FailureCode {
   invalidEmail,
   weakPassword,
   invalidCredentials,
+  emailNotVerified,
   requiresRecentLogin,
   accountDisabled,
 
@@ -61,6 +62,7 @@ extension FailureCodeMessageKey on FailureCode {
         FailureCode.invalidEmail => 'errors.invalidEmail',
         FailureCode.weakPassword => 'errors.weakPassword',
         FailureCode.invalidCredentials => 'errors.invalidCredentials',
+        FailureCode.emailNotVerified => 'errors.emailNotVerified',
         FailureCode.requiresRecentLogin => 'errors.requiresRecentLogin',
         FailureCode.accountDisabled => 'errors.accountDisabled',
 
