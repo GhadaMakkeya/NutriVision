@@ -21,20 +21,20 @@ class ForgetPasswordScreen extends StatefulWidget {
 }
 
 class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
-  final _formKey = GlobalKey<FormState>();
-  final _emailController = TextEditingController();
+  final formKey = GlobalKey<FormState>();
+  final emailController = TextEditingController();
 
   @override
   void dispose() {
-    _emailController.dispose();
+    emailController.dispose();
     super.dispose();
   }
 
-  void _submit() {
-    if (!_formKey.currentState!.validate()) return;
+  void submit() {
+    if (!formKey.currentState!.validate()) return;
 
     context.read<AuthCubit>().sendResetPassword(
-          email: _emailController.text,
+          email: emailController.text,
         );
   }
 
@@ -63,7 +63,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
         }
       },
       builder: (context, state) {
-        final isBusy = state is AuthLoading;
+        final isLoading = state is AuthLoading;
         final isSending = state is AuthLoading &&
             state.action == AuthAction.sendResetPassword;
 
@@ -73,7 +73,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 28.w),
                 child: Form(
-                  key: _formKey,
+                  key: formKey,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -89,8 +89,8 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                       AppTextFormField(
                         label: 'Email Address',
                         hintText: 'you@example.com',
-                        controller: _emailController,
-                        enabled: !isBusy,
+                        controller: emailController,
+                        enabled: !isLoading,
                         keyboardType: TextInputType.emailAddress,
                         validator: (value) => AppValidator.validate(
                           value: value!,
@@ -101,13 +101,13 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                       ),
                       SizedBox(height: 18.h),
                       AppButton(
-                        onPressed: isBusy ? null : _submit,
+                        onPressed: isLoading ? null : submit,
                         isLoading: isSending,
                         label: 'Send reset link',
                       ),
                       SizedBox(height: 24.h),
                       GestureDetector(
-                        onTap: isBusy ? null : () => context.pop(),
+                        onTap: isLoading ? null : () => context.pop(),
                         child: Text(
                           textAlign: TextAlign.center,
                           'Back to log in',

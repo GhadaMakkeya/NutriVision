@@ -24,26 +24,26 @@ class SignupScreen extends StatefulWidget {
 }
 
 class _SignupScreenState extends State<SignupScreen> {
-  final _formKey = GlobalKey<FormState>();
-  final _nameController = TextEditingController();
-  final _emailController = TextEditingController();
-  final _passwordController = TextEditingController();
+  final formKey = GlobalKey<FormState>();
+  final nameController = TextEditingController();
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
 
   @override
   void dispose() {
-    _nameController.dispose();
-    _emailController.dispose();
-    _passwordController.dispose();
+    nameController.dispose();
+    emailController.dispose();
+    passwordController.dispose();
     super.dispose();
   }
 
-  void _submit() {
-    if (!_formKey.currentState!.validate()) return;
+  void submit() {
+    if (!formKey.currentState!.validate()) return;
 
     context.read<AuthCubit>().register(
-          displayName: _nameController.text,
-          email: _emailController.text,
-          password: _passwordController.text,
+          displayName: nameController.text,
+          email: emailController.text,
+          password: passwordController.text,
         );
   }
 
@@ -75,7 +75,7 @@ class _SignupScreenState extends State<SignupScreen> {
         }
       },
       builder: (context, state) {
-        final isBusy = state is AuthLoading;
+        final isLoading = state is AuthLoading;
         final isRegistering =
             state is AuthLoading && state.action == AuthAction.register;
 
@@ -86,7 +86,7 @@ class _SignupScreenState extends State<SignupScreen> {
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 28.w),
                 child: Form(
-                  key: _formKey,
+                  key: formKey,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -101,8 +101,8 @@ class _SignupScreenState extends State<SignupScreen> {
                       AppTextFormField(
                         label: 'Full Name',
                         hintText: 'Enter your name',
-                        controller: _nameController,
-                        enabled: !isBusy,
+                        controller: nameController,
+                        enabled: !isLoading,
                         keyboardType: TextInputType.name,
                         validator: (value) => AppValidator.validate(
                           value: value!,
@@ -115,8 +115,8 @@ class _SignupScreenState extends State<SignupScreen> {
                       AppTextFormField(
                         label: 'Email Address',
                         hintText: 'you@example.com',
-                        controller: _emailController,
-                        enabled: !isBusy,
+                        controller: emailController,
+                        enabled: !isLoading,
                         keyboardType: TextInputType.emailAddress,
                         validator: (value) => AppValidator.validate(
                           value: value!,
@@ -129,8 +129,8 @@ class _SignupScreenState extends State<SignupScreen> {
                       AppPasswordField(
                         label: 'Password',
                         hintText: 'enter password',
-                        controller: _passwordController,
-                        enabled: !isBusy,
+                        controller: passwordController,
+                        enabled: !isLoading,
                         validator: (value) => AppValidator.validate(
                           min: 7,
                           max: 20,
@@ -141,7 +141,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       ),
                       SizedBox(height: 22.h),
                       AppButton(
-                        onPressed: isBusy ? null : _submit,
+                        onPressed: isLoading ? null : submit,
                         isLoading: isRegistering,
                         label: 'Sign Up',
                       ),
@@ -155,7 +155,7 @@ class _SignupScreenState extends State<SignupScreen> {
                         child: AuthNaviagationMessage(
                           message: 'Already have an account? ',
                           actionText: 'Log In',
-                          onActionPressed: isBusy
+                          onActionPressed: isLoading
                               ? null
                               : () => context.go(Routes.loginScreen),
                         ),

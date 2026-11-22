@@ -25,23 +25,23 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final _formKey = GlobalKey<FormState>();
-  final _emailController = TextEditingController();
-  final _passwordController = TextEditingController();
+  final formKey = GlobalKey<FormState>();
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
 
   @override
   void dispose() {
-    _emailController.dispose();
-    _passwordController.dispose();
+    emailController.dispose();
+    passwordController.dispose();
     super.dispose();
   }
 
-  void _submit() {
-    if (!_formKey.currentState!.validate()) return;
+  void submit() {
+    if (!formKey.currentState!.validate()) return;
 
     context.read<AuthCubit>().login(
-          email: _emailController.text,
-          password: _passwordController.text,
+          email: emailController.text,
+          password: passwordController.text,
         );
   }
 
@@ -69,7 +69,7 @@ class _LoginScreenState extends State<LoginScreen> {
         }
       },
       builder: (context, state) {
-        final isBusy = state is AuthLoading;
+        final isLoading = state is AuthLoading;
         final isLoggingIn =
             state is AuthLoading && state.action == AuthAction.login;
 
@@ -79,7 +79,7 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 28.w),
                 child: Form(
-                  key: _formKey,
+                  key: formKey,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -94,8 +94,8 @@ class _LoginScreenState extends State<LoginScreen> {
                       AppTextFormField(
                         label: 'Email Address',
                         hintText: 'you@example.com',
-                        controller: _emailController,
-                        enabled: !isBusy,
+                        controller: emailController,
+                        enabled: !isLoading,
                         keyboardType: TextInputType.emailAddress,
                         validator: (value) => AppValidator.validate(
                           value: value!,
@@ -108,8 +108,8 @@ class _LoginScreenState extends State<LoginScreen> {
                       AppPasswordField(
                         label: 'Password',
                         hintText: 'enter password',
-                        controller: _passwordController,
-                        enabled: !isBusy,
+                        controller: passwordController,
+                        enabled: !isLoading,
                         validator: (value) => AppValidator.validate(
                           min: 7,
                           max: 20,
@@ -119,13 +119,13 @@ class _LoginScreenState extends State<LoginScreen> {
                         textInputAction: TextInputAction.done,
                       ),
                       ForgetPasswordButton(
-                        onPressed: isBusy
+                        onPressed: isLoading
                             ? null
                             : () => context.push(Routes.forgetPasswordScreen),
                       ),
                       SizedBox(height: 24.25.h),
                       AppButton(
-                        onPressed: isBusy ? null : _submit,
+                        onPressed: isLoading ? null : submit,
                         isLoading: isLoggingIn,
                         label: 'Log In',
                       ),
@@ -137,7 +137,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       AuthNaviagationMessage(
                         message: "Don't have an account?",
                         actionText: 'Sign Up',
-                        onActionPressed: isBusy
+                        onActionPressed: isLoading
                             ? null
                             : () => context.go(Routes.signupScreen),
                       ),
