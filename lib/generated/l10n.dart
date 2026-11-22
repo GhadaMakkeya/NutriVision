@@ -54,13 +54,810 @@ class S {
   static S? maybeOf(BuildContext context) {
     return Localizations.of<S>(context, S);
   }
+
+  /// `NutriVision`
+  String get appName {
+    return Intl.message('NutriVision', name: 'appName', desc: '', args: []);
+  }
+
+  /// `Better Food\nBrighter You`
+  String get splashTagline {
+    return Intl.message(
+      'Better Food\nBrighter You',
+      name: 'splashTagline',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Language`
+  String get languageLabel {
+    return Intl.message('Language', name: 'languageLabel', desc: '', args: []);
+  }
+
+  /// `English`
+  String get languageEnglish {
+    return Intl.message('English', name: 'languageEnglish', desc: '', args: []);
+  }
+
+  /// `العربية`
+  String get languageArabic {
+    return Intl.message('العربية', name: 'languageArabic', desc: '', args: []);
+  }
+
+  /// `Skip`
+  String get skip {
+    return Intl.message('Skip', name: 'skip', desc: '', args: []);
+  }
+
+  /// `Next`
+  String get next {
+    return Intl.message('Next', name: 'next', desc: '', args: []);
+  }
+
+  /// `Get Started`
+  String get getStarted {
+    return Intl.message('Get Started', name: 'getStarted', desc: '', args: []);
+  }
+
+  /// `AI-Powered\nNutrition Insights`
+  String get onboardingOneTitle {
+    return Intl.message(
+      'AI-Powered\nNutrition Insights',
+      name: 'onboardingOneTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Simply describe your meal, and get instant analysis, plus healthy alternatives.`
+  String get onboardingOneDescription {
+    return Intl.message(
+      'Simply describe your meal, and get instant analysis, plus healthy alternatives.',
+      name: 'onboardingOneDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Healthy Choices,\nMade Easy`
+  String get onboardingTwoTitle {
+    return Intl.message(
+      'Healthy Choices,\nMade Easy',
+      name: 'onboardingTwoTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Discover new recipes, explore healthy alternatives and build better habits.`
+  String get onboardingTwoDescription {
+    return Intl.message(
+      'Discover new recipes, explore healthy alternatives and build better habits.',
+      name: 'onboardingTwoDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Build Healthy Habits`
+  String get onboardingThreeTitle {
+    return Intl.message(
+      'Build Healthy Habits',
+      name: 'onboardingThreeTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Track your nutrition and make simple choices that support your goals.`
+  String get onboardingThreeDescription {
+    return Intl.message(
+      'Track your nutrition and make simple choices that support your goals.',
+      name: 'onboardingThreeDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Welcome Back`
+  String get welcomeBack {
+    return Intl.message(
+      'Welcome Back',
+      name: 'welcomeBack',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Log in to continue your healthy journey`
+  String get loginSubtitle {
+    return Intl.message(
+      'Log in to continue your healthy journey',
+      name: 'loginSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Email Address`
+  String get emailAddress {
+    return Intl.message(
+      'Email Address',
+      name: 'emailAddress',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `you@example.com`
+  String get emailHint {
+    return Intl.message(
+      'you@example.com',
+      name: 'emailHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Password`
+  String get password {
+    return Intl.message('Password', name: 'password', desc: '', args: []);
+  }
+
+  /// `Enter password`
+  String get passwordHint {
+    return Intl.message(
+      'Enter password',
+      name: 'passwordHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Forgot Password?`
+  String get forgotPassword {
+    return Intl.message(
+      'Forgot Password?',
+      name: 'forgotPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Log In`
+  String get login {
+    return Intl.message('Log In', name: 'login', desc: '', args: []);
+  }
+
+  /// `Don't have an account?`
+  String get dontHaveAccount {
+    return Intl.message(
+      'Don\'t have an account?',
+      name: 'dontHaveAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sign Up`
+  String get signUp {
+    return Intl.message('Sign Up', name: 'signUp', desc: '', args: []);
+  }
+
+  /// `Create Account`
+  String get createAccount {
+    return Intl.message(
+      'Create Account',
+      name: 'createAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Start your journey to a healthier you`
+  String get signupSubtitle {
+    return Intl.message(
+      'Start your journey to a healthier you',
+      name: 'signupSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Full Name`
+  String get fullName {
+    return Intl.message('Full Name', name: 'fullName', desc: '', args: []);
+  }
+
+  /// `Enter your name`
+  String get fullNameHint {
+    return Intl.message(
+      'Enter your name',
+      name: 'fullNameHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Continue with Google`
+  String get continueWithGoogle {
+    return Intl.message(
+      'Continue with Google',
+      name: 'continueWithGoogle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `OR`
+  String get or {
+    return Intl.message('OR', name: 'or', desc: '', args: []);
+  }
+
+  /// `Already have an account?`
+  String get alreadyHaveAccount {
+    return Intl.message(
+      'Already have an account?',
+      name: 'alreadyHaveAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Forgot password?`
+  String get forgotPasswordTitle {
+    return Intl.message(
+      'Forgot password?',
+      name: 'forgotPasswordTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter the email linked to your account. We'll send you a link to reset your password.`
+  String get forgotPasswordSubtitle {
+    return Intl.message(
+      'Enter the email linked to your account. We\'ll send you a link to reset your password.',
+      name: 'forgotPasswordSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Send reset link`
+  String get sendResetLink {
+    return Intl.message(
+      'Send reset link',
+      name: 'sendResetLink',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `If this email is registered, a reset link has been sent.`
+  String get resetLinkSent {
+    return Intl.message(
+      'If this email is registered, a reset link has been sent.',
+      name: 'resetLinkSent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Back to log in`
+  String get backToLogin {
+    return Intl.message(
+      'Back to log in',
+      name: 'backToLogin',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Verify your email`
+  String get verifyEmailTitle {
+    return Intl.message(
+      'Verify your email',
+      name: 'verifyEmailTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We sent a verification link to:`
+  String get verifyEmailSubtitle {
+    return Intl.message(
+      'We sent a verification link to:',
+      name: 'verifyEmailSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Email address unavailable`
+  String get emailUnavailable {
+    return Intl.message(
+      'Email address unavailable',
+      name: 'emailUnavailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `I've verified my email`
+  String get verifiedEmailAction {
+    return Intl.message(
+      'I\'ve verified my email',
+      name: 'verifiedEmailAction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Email verified`
+  String get emailVerified {
+    return Intl.message(
+      'Email verified',
+      name: 'emailVerified',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Resend verification link`
+  String get resendVerificationLink {
+    return Intl.message(
+      'Resend verification link',
+      name: 'resendVerificationLink',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Use another account`
+  String get useAnotherAccount {
+    return Intl.message(
+      'Use another account',
+      name: 'useAnotherAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Signed in successfully.`
+  String get signedInSuccessfully {
+    return Intl.message(
+      'Signed in successfully.',
+      name: 'signedInSuccessfully',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Verification email sent.`
+  String get verificationEmailSent {
+    return Intl.message(
+      'Verification email sent.',
+      name: 'verificationEmailSent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your email is verified.`
+  String get yourEmailVerified {
+    return Intl.message(
+      'Your email is verified.',
+      name: 'yourEmailVerified',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your email is not verified yet. Check your inbox and try again.`
+  String get emailNotVerifiedYet {
+    return Intl.message(
+      'Your email is not verified yet. Check your inbox and try again.',
+      name: 'emailNotVerifiedYet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Test Screen`
+  String get testScreenTitle {
+    return Intl.message(
+      'Test Screen',
+      name: 'testScreenTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Signed in as {email}`
+  String signedInAs(String email) {
+    return Intl.message(
+      'Signed in as $email',
+      name: 'signedInAs',
+      desc: '',
+      args: [email],
+    );
+  }
+
+  /// `user`
+  String get unknownUser {
+    return Intl.message('user', name: 'unknownUser', desc: '', args: []);
+  }
+
+  /// `Log out`
+  String get logout {
+    return Intl.message('Log out', name: 'logout', desc: '', args: []);
+  }
+
+  /// `Show password`
+  String get showPassword {
+    return Intl.message(
+      'Show password',
+      name: 'showPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hide password`
+  String get hidePassword {
+    return Intl.message(
+      'Hide password',
+      name: 'hidePassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This field is required`
+  String get validationRequired {
+    return Intl.message(
+      'This field is required',
+      name: 'validationRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count, plural, one{Must be at least one character} other{Must be at least {count} characters}}`
+  String validationMinLength(int count) {
+    return Intl.plural(
+      count,
+      one: 'Must be at least one character',
+      other: 'Must be at least $count characters',
+      name: 'validationMinLength',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{count, plural, one{Must be less than one character} other{Must be less than {count} characters}}`
+  String validationMaxLength(int count) {
+    return Intl.plural(
+      count,
+      one: 'Must be less than one character',
+      other: 'Must be less than $count characters',
+      name: 'validationMaxLength',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Invalid email address`
+  String get validationInvalidEmail {
+    return Intl.message(
+      'Invalid email address',
+      name: 'validationInvalidEmail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Must contain at least one capital letter`
+  String get validationCapitalLetter {
+    return Intl.message(
+      'Must contain at least one capital letter',
+      name: 'validationCapitalLetter',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Must contain at least one number`
+  String get validationNumber {
+    return Intl.message(
+      'Must contain at least one number',
+      name: 'validationNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter a valid name`
+  String get validationValidName {
+    return Intl.message(
+      'Enter a valid name',
+      name: 'validationValidName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No internet connection. Please try again.`
+  String get errorNetwork {
+    return Intl.message(
+      'No internet connection. Please try again.',
+      name: 'errorNetwork',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The request timed out. Please try again.`
+  String get errorTimeout {
+    return Intl.message(
+      'The request timed out. Please try again.',
+      name: 'errorTimeout',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cancelled.`
+  String get errorCancelled {
+    return Intl.message(
+      'Cancelled.',
+      name: 'errorCancelled',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your session has expired. Please log in.`
+  String get errorUnauthorized {
+    return Intl.message(
+      'Your session has expired. Please log in.',
+      name: 'errorUnauthorized',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You don't have permission to do that.`
+  String get errorForbidden {
+    return Intl.message(
+      'You don\'t have permission to do that.',
+      name: 'errorForbidden',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We couldn't find what you were looking for.`
+  String get errorNotFound {
+    return Intl.message(
+      'We couldn\'t find what you were looking for.',
+      name: 'errorNotFound',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Too many attempts. Please wait and try again.`
+  String get errorRateLimited {
+    return Intl.message(
+      'Too many attempts. Please wait and try again.',
+      name: 'errorRateLimited',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please check your input.`
+  String get errorValidation {
+    return Intl.message(
+      'Please check your input.',
+      name: 'errorValidation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The file is too large.`
+  String get errorPayloadTooLarge {
+    return Intl.message(
+      'The file is too large.',
+      name: 'errorPayloadTooLarge',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Server error. Please try again later.`
+  String get errorServer {
+    return Intl.message(
+      'Server error. Please try again later.',
+      name: 'errorServer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unexpected response from the server.`
+  String get errorInvalidResponse {
+    return Intl.message(
+      'Unexpected response from the server.',
+      name: 'errorInvalidResponse',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This sign-in method is currently unavailable.`
+  String get errorNotConfigured {
+    return Intl.message(
+      'This sign-in method is currently unavailable.',
+      name: 'errorNotConfigured',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please check your input.`
+  String get errorInvalidInput {
+    return Intl.message(
+      'Please check your input.',
+      name: 'errorInvalidInput',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `An account with this email already exists.`
+  String get errorEmailAlreadyInUse {
+    return Intl.message(
+      'An account with this email already exists.',
+      name: 'errorEmailAlreadyInUse',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter a valid email address.`
+  String get errorInvalidEmail {
+    return Intl.message(
+      'Please enter a valid email address.',
+      name: 'errorInvalidEmail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please choose a stronger password.`
+  String get errorWeakPassword {
+    return Intl.message(
+      'Please choose a stronger password.',
+      name: 'errorWeakPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Incorrect email or password.`
+  String get errorInvalidCredentials {
+    return Intl.message(
+      'Incorrect email or password.',
+      name: 'errorInvalidCredentials',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Authentication failed. Please try again.`
+  String get errorAuthenticationFailed {
+    return Intl.message(
+      'Authentication failed. Please try again.',
+      name: 'errorAuthenticationFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please verify your email before continuing.`
+  String get errorEmailNotVerified {
+    return Intl.message(
+      'Please verify your email before continuing.',
+      name: 'errorEmailNotVerified',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please log in again to complete this action.`
+  String get errorRequiresRecentLogin {
+    return Intl.message(
+      'Please log in again to complete this action.',
+      name: 'errorRequiresRecentLogin',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This account has been disabled.`
+  String get errorAccountDisabled {
+    return Intl.message(
+      'This account has been disabled.',
+      name: 'errorAccountDisabled',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `An account already exists with a different sign-in method.`
+  String get errorAccountExistsWithDifferentCredential {
+    return Intl.message(
+      'An account already exists with a different sign-in method.',
+      name: 'errorAccountExistsWithDifferentCredential',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This sign-in credential is already associated with another account.`
+  String get errorCredentialAlreadyInUse {
+    return Intl.message(
+      'This sign-in credential is already associated with another account.',
+      name: 'errorCredentialAlreadyInUse',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The verification code is invalid.`
+  String get errorInvalidVerificationCode {
+    return Intl.message(
+      'The verification code is invalid.',
+      name: 'errorInvalidVerificationCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This verification link has expired.`
+  String get errorExpiredActionCode {
+    return Intl.message(
+      'This verification link has expired.',
+      name: 'errorExpiredActionCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Something went wrong. Please try again.`
+  String get errorUnknown {
+    return Intl.message(
+      'Something went wrong. Please try again.',
+      name: 'errorUnknown',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
   const AppLocalizationDelegate();
 
   List<Locale> get supportedLocales {
-    return const <Locale>[Locale.fromSubtags(languageCode: 'en')];
+    return const <Locale>[
+      Locale.fromSubtags(languageCode: 'en'),
+      Locale.fromSubtags(languageCode: 'ar'),
+    ];
   }
 
   @override

@@ -31,7 +31,7 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_localizations:
-        sdk: flutter
+    sdk: flutter
   # UI, layout, and icons
   cupertino_icons: ^1.0.8
   flutter_screenutil: ^5.9.3
@@ -85,6 +85,8 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+
+  intl_utils: ^2.8.17
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
@@ -152,3 +154,8 @@ flutter:
   # see https://flutter.dev/to/font-from-package
 flutter_intl:
   enabled: true
+  class_name: S
+  main_locale: en
+  arb_dir: lib/l10n
+  output_dir: lib/generated
+  use_deferred_loading: false
