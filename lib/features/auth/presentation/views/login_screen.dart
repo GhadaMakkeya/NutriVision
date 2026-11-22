@@ -60,6 +60,8 @@ class _LoginScreenState extends State<LoginScreen> {
           case AuthFailure(:final failure):
             AppSnackBar.showError(context, failure.message);
           case AuthSuccess():
+            emailController.clear();
+            passwordController.clear();
             AppSnackBar.showSuccess(context, 'Signed in successfully.');
           default:
             break;

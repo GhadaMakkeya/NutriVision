@@ -16,7 +16,20 @@ import 'package:nutrivision/features/auth/presentation/views/verify_email_screen
 import 'package:nutrivision/features/onboarding/presentation/view/onboarding_screen.dart';
 import 'package:nutrivision/features/splash/presentation/view/splash_screen.dart';
 import 'package:nutrivision/features/test_screen.dart';
-
+/*
+ * ROUTING IMPLEMENTATION –  NOTES
+ *
+ * This router uses GoRouter with a centralized redirect policy,
+ * similar to GetX Middleware.
+ *
+ * Implemented:
+ * 1. Splash screen with configurable display duration.
+ * 2. Onboarding completion tracking using local storage.
+ * 3. Firebase authentication state monitoring.
+ * 4. Automatic redirects based on authentication status.
+ * 5. Email verification route protection.
+ * 6. Centralized authentication navigation rules through AuthRoutePolicy.
+ * 7. Automatic router refresh whenever Firebase authentication changes.*/
 abstract class AppRouter {
   static final _splashRedirect = _SplashRedirect();
   static final _authRefresh = AuthRefreshListenable(
