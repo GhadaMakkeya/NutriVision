@@ -6,9 +6,9 @@ import 'package:nutrivision/features/onboarding/presentation/widgets/onboarding_
 import 'package:nutrivision/features/onboarding/presentation/widgets/onboarding_slide.dart';
 
 class OnboardingScreen extends StatefulWidget {
-  const OnboardingScreen({super.key, this.onComplete});
+  const OnboardingScreen({required this.onComplete, super.key});
 
-  final VoidCallback? onComplete;
+  final Future<void> Function() onComplete;
 
   @override
   State<OnboardingScreen> createState() => _OnboardingScreenState();
@@ -17,6 +17,7 @@ class OnboardingScreen extends StatefulWidget {
 class _OnboardingScreenState extends State<OnboardingScreen> {
   final PageController pageController = PageController();
   int currentPage = 0;
+  bool isCompleting = false;
 
   bool get isLastPage => currentPage == OnboardingModel.pages.length - 1;
 
@@ -28,7 +29,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   void goToNextPage() {
     if (isLastPage) {
-      widget.onComplete?.call();
+      completeOnboarding();
       return;
     }
 
@@ -39,19 +40,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   void skipOnboarding() {
-    final onComplete = widget.onComplete;
-    if (onComplete != null) {
-      onComplete();
-      return;
-    }
+    completeOnboarding();
+  }
 
-    if (!isLastPage) {
-      pageController.animateToPage(
-        OnboardingModel.pages.length - 1,
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeInOut,
-      );
-    }
+  Future<void> completeOnboarding() async {
+    if (isCompleting) return;
+    isCompleting = true;
+    await widget.onComplete();
   }
 
   @override

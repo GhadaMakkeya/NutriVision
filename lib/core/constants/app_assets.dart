@@ -42,6 +42,10 @@ class AppAssets {
   /// assets/images/Leaf_logo.svg
   static const String imagesLeafLogo = "assets/images/Leaf_logo.svg";
 
+  /// Assets for imagesLeafLogoDark
+  /// assets/images/Leaf_logo_dark.svg
+  static const String imagesLeafLogoDark = "assets/images/Leaf_logo_dark.svg";
+
   /// Assets for imagesOnboardingOne
   /// assets/images/onboarding_one.png
   static const String imagesOnboardingOne = "assets/images/onboarding_one.png";
