@@ -42,6 +42,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
               AuthAction.logout,
         ) =>
           true,
+        AuthSuccess(action: AuthAction.register) => true,
         AuthSuccess(action: AuthAction.verifyEmail || AuthAction.reloadUser) =>
           true,
         _ => false,
@@ -54,6 +55,8 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
             }
           case AuthFailure(:final failure):
             AppSnackBar.showError(context, failure.message);
+          case AuthSuccess(action: AuthAction.register):
+            context.read<AuthCubit>().verifyEmail();
           case AuthSuccess(action: AuthAction.verifyEmail):
             AppSnackBar.showInfo(context, 'Verification email sent.');
           case AuthSuccess(action: AuthAction.reloadUser):

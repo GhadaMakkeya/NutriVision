@@ -92,7 +92,7 @@ abstract class AppRouter {
   }
 }
 
-/// Pure route policy so authentication routing can be tested without Firebase.
+//to do edit test screen to main nav screen
 abstract final class AuthRoutePolicy {
   static String? resolve({
     required String location,

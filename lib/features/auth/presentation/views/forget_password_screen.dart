@@ -53,7 +53,8 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
               context,
               failure.message,
             );
-          case AuthSuccess():
+          case AuthSuccess(action: AuthAction.sendResetPassword):
+            emailController.clear();
             AppSnackBar.showSuccess(
               context,
               'If this email is registered, a reset link has been sent.',
