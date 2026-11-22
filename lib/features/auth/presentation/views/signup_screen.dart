@@ -70,6 +70,7 @@ class _SignupScreenState extends State<SignupScreen> {
             context.go(Routes.verifyEmailScreen);
           case AuthSuccess(action: AuthAction.signInWithGoogle):
             AppSnackBar.showSuccess(context, 'Signed in successfully.');
+            context.go(Routes.testScreen);
           default:
             break;
         }

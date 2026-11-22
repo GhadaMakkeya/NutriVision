@@ -7,4 +7,5 @@ class Routes {
   static const String forgetPasswordScreen = '/forgetPasswordScreen';
   static const String mainNavScreen = '/mainNavScreen';
   static const String aboutScreen = '/aboutScreen';
+  static const String testScreen = '/testScreen';
 }

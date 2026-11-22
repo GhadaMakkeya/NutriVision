@@ -13,9 +13,14 @@ import 'package:nutrivision/features/auth/data/repos/auth_repository.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
   AuthRepositoryImpl({
-    required this._firebaseAuthService,
-    required this._googleSignInService,
-  });
+    required FirebaseAuthService firebaseAuthService,
+    required GoogleSignInService googleSignInService,
+  }) : this._(firebaseAuthService, googleSignInService);
+
+  AuthRepositoryImpl._(
+    this._firebaseAuthService,
+    this._googleSignInService,
+  );
 
   final FirebaseAuthService _firebaseAuthService;
   final GoogleSignInService _googleSignInService;
@@ -26,6 +31,9 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Stream<User?> get authStateChanges =>
       _firebaseAuthService.authStateChanges;
+
+  @override
+  Stream<User?> get userChanges => _firebaseAuthService.userChanges;
 
   // Login
   @override
@@ -236,8 +244,6 @@ class AuthRepositoryImpl implements AuthRepository {
     if (refreshedUser?.emailVerified == true) {
       return null;
     }
-
-    await clearAuthSessionSafely();
 
     return const AppFailure(
       code: FailureCode.emailNotVerified,

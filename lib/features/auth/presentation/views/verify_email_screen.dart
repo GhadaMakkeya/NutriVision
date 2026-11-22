@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nutrivision/core/common/widgets/app_button.dart';
+import 'package:nutrivision/core/error/failure_code.dart';
 import 'package:nutrivision/core/theme/app_texts/app_text_styles.dart';
 import 'package:nutrivision/core/utils/app_snackbar.dart';
 import 'package:nutrivision/features/auth/presentation/cubit/auth_cubit.dart';
@@ -34,21 +35,25 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
   Widget build(BuildContext context) {
     return BlocConsumer<AuthCubit, AuthState>(
       listenWhen: (previous, current) => switch (current) {
+        AuthFailure(action: AuthAction.login) => true,
         AuthFailure(
-          action: AuthAction.verifyEmail || AuthAction.reloadUser,
-        ) => true,
-        AuthSuccess(
-          action: AuthAction.verifyEmail || AuthAction.reloadUser,
-        ) => true,
+          action: AuthAction.verifyEmail ||
+              AuthAction.reloadUser ||
+              AuthAction.logout,
+        ) =>
+          true,
+        AuthSuccess(action: AuthAction.verifyEmail || AuthAction.reloadUser) =>
+          true,
         _ => false,
       },
       listener: (context, state) {
         switch (state) {
+          case AuthFailure(action: AuthAction.login, :final failure):
+            if (failure.code == FailureCode.emailNotVerified) {
+              context.read<AuthCubit>().verifyEmail();
+            }
           case AuthFailure(:final failure):
-            AppSnackBar.showError(
-              context,
-              failure.message,
-            );
+            AppSnackBar.showError(context, failure.message);
           case AuthSuccess(action: AuthAction.verifyEmail):
             AppSnackBar.showInfo(context, 'Verification email sent.');
           case AuthSuccess(action: AuthAction.reloadUser):
@@ -68,7 +73,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
       },
       builder: (context, state) {
         final user = context.read<AuthCubit>().currentUser;
-        final isBusy = state is AuthLoading;
+        final isLoading = state is AuthLoading;
         final isChecking =
             state is AuthLoading && state.action == AuthAction.reloadUser;
         final isResending =
@@ -102,7 +107,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                     ),
                     SizedBox(height: 18.h),
                     AppButton(
-                      onPressed: isBusy
+                      onPressed: isLoading
                           ? null
                           : () => context.read<AuthCubit>().reloadUser(),
                       isLoading: isChecking,
@@ -110,7 +115,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                     ),
                     SizedBox(height: 12.h),
                     AppButton(
-                      onPressed: isBusy || isVerified
+                      onPressed: isLoading || isVerified
                           ? null
                           : () => context.read<AuthCubit>().verifyEmail(),
                       isLoading: isResending,
@@ -118,6 +123,13 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                       label: isVerified
                           ? 'Email verified'
                           : 'Resend verification link',
+                    ),
+                    TextButton.icon(
+                      onPressed: isLoading
+                          ? null
+                          : () => context.read<AuthCubit>().logout(),
+                      icon: const Icon(Icons.logout),
+                      label: const Text('Use another account'),
                     ),
                   ],
                 ),

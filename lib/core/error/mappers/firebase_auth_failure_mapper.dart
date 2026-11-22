@@ -13,10 +13,8 @@ abstract final class FirebaseAuthFailureMapper {
       'weak-password' => FailureCode.weakPassword,
 
       // Login
-      'user-not-found' || 'wrong-password' =>
+      'user-not-found' || 'wrong-password' || 'invalid-credential' =>
         FailureCode.invalidCredentials,
-
-      'invalid-credential' => FailureCode.authenticationFailed,
 
       // Multiple providers
       'account-exists-with-different-credential' =>

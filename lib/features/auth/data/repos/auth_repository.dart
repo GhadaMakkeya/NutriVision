@@ -8,6 +8,8 @@ abstract interface class AuthRepository {
 
   Stream<User?> get authStateChanges;
 
+  Stream<User?> get userChanges;
+
   Future<AppResult<UserCredential>> login({
     required String email,
     required String password,

@@ -12,6 +12,8 @@ class FirebaseAuthService {
 
   Stream<User?> get authStateChanges => _auth.authStateChanges();
 
+  Stream<User?> get userChanges => _auth.userChanges();
+
   // Email & Password Login
   Future<UserCredential> login({
     required String email,

@@ -40,9 +40,9 @@ class _LoginScreenState extends State<LoginScreen> {
     if (!formKey.currentState!.validate()) return;
 
     context.read<AuthCubit>().login(
-          email: emailController.text,
-          password: passwordController.text,
-        );
+      email: emailController.text,
+      password: passwordController.text,
+    );
   }
 
   @override
@@ -58,10 +58,7 @@ class _LoginScreenState extends State<LoginScreen> {
       listener: (context, state) {
         switch (state) {
           case AuthFailure(:final failure):
-            AppSnackBar.showError(
-              context,
-              failure.message,
-            );
+            AppSnackBar.showError(context, failure.message);
           case AuthSuccess():
             AppSnackBar.showSuccess(context, 'Signed in successfully.');
           default:
@@ -139,7 +136,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         actionText: 'Sign Up',
                         onActionPressed: isLoading
                             ? null
-                            : () => context.go(Routes.signupScreen),
+                            : () => context.push(Routes.signupScreen),
                       ),
                     ],
                   ),
