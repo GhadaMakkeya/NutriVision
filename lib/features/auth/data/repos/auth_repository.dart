@@ -1,7 +1,7 @@
 
 import 'package:firebase_auth/firebase_auth.dart';
 
-import '../../../../core/error/app_result.dart';
+import 'package:nutrivision/core/error/app_result.dart';
 
 abstract interface class AuthRepository {
   User? get currentUser;

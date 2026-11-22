@@ -1,4 +1,6 @@
+
 import 'package:equatable/equatable.dart';
+
 import 'package:nutrivision/core/error/app_failure.dart';
 
 enum AuthAction {
@@ -53,9 +55,6 @@ final class AuthFailure extends AuthState {
   @override
   List<Object?> get props => [
         action,
-        failure.code,
-        failure.statusCode,
-        failure.retryAfter,
-        failure.debugDetails,
+        failure,
       ];
 }

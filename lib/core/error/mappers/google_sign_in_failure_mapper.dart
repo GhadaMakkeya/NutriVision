@@ -1,6 +1,8 @@
+
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:nutrivision/core/error/app_failure.dart';
-import 'package:nutrivision/core/error/failure_code.dart';
+
+import '../app_failure.dart';
+import '../failure_code.dart';
 
 abstract final class GoogleSignInFailureMapper {
   static AppFailure map(GoogleSignInException exception) {
@@ -13,7 +15,7 @@ abstract final class GoogleSignInFailureMapper {
         FailureCode.notConfigured,
 
       GoogleSignInExceptionCode.userMismatch =>
-        FailureCode.invalidCredentials,
+        FailureCode.authenticationFailed,
 
       GoogleSignInExceptionCode.interrupted ||
       GoogleSignInExceptionCode.uiUnavailable =>

@@ -21,14 +21,19 @@ enum FailureCode {
   notConfigured,
   invalidInput,
 
-  // Firebase Authentication
+  // Authentication
   emailAlreadyInUse,
   invalidEmail,
   weakPassword,
   invalidCredentials,
+  authenticationFailed,
   emailNotVerified,
   requiresRecentLogin,
   accountDisabled,
+  accountExistsWithDifferentCredential,
+  credentialAlreadyInUse,
+  invalidVerificationCode,
+  expiredActionCode,
 
   // General
   unknown,
@@ -57,14 +62,23 @@ extension FailureCodeMessageKey on FailureCode {
         FailureCode.notConfigured => 'errors.notConfigured',
         FailureCode.invalidInput => 'errors.invalidInput',
 
-        // Firebase Authentication
+        // Authentication
         FailureCode.emailAlreadyInUse => 'errors.emailAlreadyInUse',
         FailureCode.invalidEmail => 'errors.invalidEmail',
         FailureCode.weakPassword => 'errors.weakPassword',
         FailureCode.invalidCredentials => 'errors.invalidCredentials',
+        FailureCode.authenticationFailed =>
+          'errors.authenticationFailed',
         FailureCode.emailNotVerified => 'errors.emailNotVerified',
         FailureCode.requiresRecentLogin => 'errors.requiresRecentLogin',
         FailureCode.accountDisabled => 'errors.accountDisabled',
+        FailureCode.accountExistsWithDifferentCredential =>
+          'errors.accountExistsWithDifferentCredential',
+        FailureCode.credentialAlreadyInUse =>
+          'errors.credentialAlreadyInUse',
+        FailureCode.invalidVerificationCode =>
+          'errors.invalidVerificationCode',
+        FailureCode.expiredActionCode => 'errors.expiredActionCode',
 
         // General
         FailureCode.unknown => 'errors.unknown',

@@ -1,17 +1,15 @@
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+
+import 'package:nutrivision/core/error/app_failure.dart';
+import 'package:nutrivision/core/error/app_result.dart';
+import 'package:nutrivision/core/error/failure_code.dart';
+import 'package:nutrivision/core/error/mappers/firebase_auth_failure_mapper.dart';
+import 'package:nutrivision/core/error/mappers/google_sign_in_failure_mapper.dart';
 import 'package:nutrivision/core/services/firebase/firebase_auth_service.dart';
 import 'package:nutrivision/core/services/firebase/google_sign_in_service.dart';
 import 'package:nutrivision/features/auth/data/repos/auth_repository.dart';
-
-import '../../../../core/error/app_failure.dart';
-import '../../../../core/error/app_result.dart';
-import '../../../../core/error/failure_code.dart';
-import '../../../../core/error/mappers/firebase_auth_failure_mapper.dart';
-import '../../../../core/error/mappers/google_sign_in_failure_mapper.dart';
-
-
 
 class AuthRepositoryImpl implements AuthRepository {
   AuthRepositoryImpl({
@@ -41,8 +39,11 @@ class AuthRepositoryImpl implements AuthRepository {
         password: password,
       );
 
-      final verificationFailure = await _requireVerifiedEmail(credential);
-      if (verificationFailure != null) return Err(verificationFailure);
+      final failure = await requireVerifiedEmail(credential);
+
+      if (failure != null) {
+        return Err(failure);
+      }
 
       return Success(credential);
     } catch (error) {
@@ -85,8 +86,11 @@ class AuthRepositoryImpl implements AuthRepository {
         googleCredential,
       );
 
-      final verificationFailure = await _requireVerifiedEmail(credential);
-      if (verificationFailure != null) return Err(verificationFailure);
+      final failure = await requireVerifiedEmail(credential);
+
+      if (failure != null) {
+        return Err(failure);
+      }
 
       return Success(credential);
     } catch (error) {
@@ -100,11 +104,7 @@ class AuthRepositoryImpl implements AuthRepository {
     try {
       await _firebaseAuthService.logout();
 
-      try {
-        await _googleSignInService.signOut();
-      } catch (_) {
-        // Firebase session is already cleared.
-      }
+      await signOutGoogleSafely();
 
       return const Success<void>(null);
     } catch (error) {
@@ -174,11 +174,7 @@ class AuthRepositoryImpl implements AuthRepository {
     try {
       await _firebaseAuthService.deleteAccount();
 
-      try {
-        await _googleSignInService.signOut();
-      } catch (_) {
-        // Account deletion has already succeeded.
-      }
+      await signOutGoogleSafely();
 
       return const Success<void>(null);
     } catch (error) {
@@ -204,7 +200,7 @@ class AuthRepositoryImpl implements AuthRepository {
     }
 
     if (error is UnsupportedError) {
-      return AppFailure(
+      return const AppFailure(
         code: FailureCode.notConfigured,
         debugDetails: 'Unsupported authentication operation.',
       );
@@ -216,25 +212,54 @@ class AuthRepositoryImpl implements AuthRepository {
     );
   }
 
-  Future<AppFailure?> _requireVerifiedEmail(
+  // Email Verification
+  Future<AppFailure?> requireVerifiedEmail(
     UserCredential credential,
   ) async {
     final user = credential.user;
+
     if (user == null) {
-      return const AppFailure(code: FailureCode.invalidCredentials);
+      return const AppFailure(
+        code: FailureCode.invalidCredentials,
+      );
     }
 
     late final User? refreshedUser;
+
     try {
       refreshedUser = await _firebaseAuthService.reloadUser();
     } catch (_) {
-      await _firebaseAuthService.logout();
+      await clearAuthSessionSafely();
       rethrow;
     }
 
-    if (refreshedUser?.emailVerified == true) return null;
+    if (refreshedUser?.emailVerified == true) {
+      return null;
+    }
 
-    await _firebaseAuthService.logout();
-    return const AppFailure(code: FailureCode.emailNotVerified);
+    await clearAuthSessionSafely();
+
+    return const AppFailure(
+      code: FailureCode.emailNotVerified,
+    );
+  }
+
+  // Best-effort cleanup without masking the original operation result.
+  Future<void> clearAuthSessionSafely() async {
+    try {
+      await _firebaseAuthService.logout();
+    } catch (_) {
+      // Preserve the original error.
+    }
+
+    await signOutGoogleSafely();
+  }
+
+  Future<void> signOutGoogleSafely() async {
+    try {
+      await _googleSignInService.signOut();
+    } catch (_) {
+      // Firebase session may already be cleared.
+    }
   }
 }
