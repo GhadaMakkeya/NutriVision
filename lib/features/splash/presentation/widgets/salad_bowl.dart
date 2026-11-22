@@ -31,16 +31,16 @@ class SaladBowl extends StatelessWidget {
         child: Stack(
           clipBehavior: Clip.hardEdge,
           children: [
-            Positioned(
-              left: -size * (8.15 / 340),
+            PositionedDirectional(
+              start: -size * (8.15 / 340),
               top: -size * (8.15 / 340),
               width: imageFrameSize,
               height: imageFrameSize,
               child: Stack(
                 clipBehavior: Clip.hardEdge,
                 children: [
-                  Positioned(
-                    left: imageFrameSize * -0.4176,
+                  PositionedDirectional(
+                    start: imageFrameSize * -0.4176,
                     top: 0,
                     width: imageFrameSize * 1.8351,
                     height: imageFrameSize,
