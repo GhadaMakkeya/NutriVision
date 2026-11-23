@@ -29,9 +29,9 @@ class SplashScene extends StatelessWidget {
                   curve: Curves.easeOut,
                 ),
               ),
-              // Top-end large sage shape
-              PositionedDirectional(
-                end: -48.w,
+              // Top-right large sage shape
+              Positioned(
+                right: -48.w,
                 top: -24.h,
                 width: 290.w,
                 height: 340.h,
@@ -47,9 +47,9 @@ class SplashScene extends StatelessWidget {
                     ),
               ),
 
-              // Top-end overlay
-              PositionedDirectional(
-                end: 0,
+              // Top-right overlay
+              Positioned(
+                right: 0,
                 top: 0,
                 width: 180.w,
                 height: 260.h,
@@ -65,9 +65,9 @@ class SplashScene extends StatelessWidget {
                     ),
               ),
 
-              // Middle-start decorative flourish
-              PositionedDirectional(
-                start: -48.w,
+              // Middle-left decorative flourish
+              Positioned(
+                left: -48.w,
                 top: 310.h,
                 width: 160.w,
                 height: 200.h,
@@ -83,9 +83,9 @@ class SplashScene extends StatelessWidget {
                     ),
               ),
 
-              // Bottom-end organic wave
-              PositionedDirectional(
-                end: 0,
+              // Bottom-right organic wave
+              Positioned(
+                right: 0,
                 bottom: 0,
                 width: 310.w,
                 height: 420.h,
@@ -101,9 +101,9 @@ class SplashScene extends StatelessWidget {
                     ),
               ),
 
-              // Bottom-end darker blade
-              PositionedDirectional(
-                end: 0,
+              // Bottom-right darker blade
+              Positioned(
+                right: 0,
                 bottom: -40.h,
                 width: 240.w,
                 height: 370.h,
@@ -120,13 +120,13 @@ class SplashScene extends StatelessWidget {
               ),
 
               // Salad bowl container
-              PositionedDirectional(
-                start: -56.w,
-                end: 0,
+              Positioned(
+                left: -56.w,
+                right: 0,
                 top: 456.h,
                 height: 410.h,
                 child: Align(
-                  alignment: AlignmentDirectional.bottomStart,
+                  alignment: Alignment.bottomLeft,
                   child: SaladBowl(colors: colors, size: 340.w)
                       .animate()
                       .fadeIn(
@@ -145,9 +145,9 @@ class SplashScene extends StatelessWidget {
               ),
 
               // Brand identity group
-              PositionedDirectional(
-                start: 0,
-                end: 0,
+              Positioned(
+                left: 0,
+                right: 0,
                 top: constraints.maxHeight / 2 - 181.25.h,
                 child: Transform.translate(
                   offset: Offset(0, -140.h),
