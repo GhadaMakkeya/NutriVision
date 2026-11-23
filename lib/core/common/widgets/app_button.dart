@@ -11,17 +11,21 @@ class AppButton extends StatelessWidget {
     required this.onPressed,
     this.variant = AppButtonVariant.primary,
     this.icon,
+    this.svgIcon,
+    this.textColor,
     this.isLoading = false,
     this.width = double.infinity,
     this.height = 50,
     this.borderRadius = 24,
     super.key,
-  });
+  }) : assert(icon == null || svgIcon == null);
 
   final String label;
   final VoidCallback? onPressed;
   final AppButtonVariant variant;
   final IconData? icon;
+  final Widget? svgIcon;
+  final Color? textColor;
   final bool isLoading;
   final double width;
   final double height;
@@ -50,7 +54,8 @@ class AppButton extends StatelessWidget {
           foregroundColor: foregroundColor,
           side: isPrimary ? BorderSide.none : BorderSide(color: colors.border),
           shape: RoundedRectangleBorder(borderRadius: responsiveBorderRadius),
-          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
+          padding: EdgeInsets.symmetric(horizontal: 20.w),
+          alignment: Alignment.center,
           textStyle: AppTextStyles.font14SemiBold.copyWith(fontSize: 15.sp),
           elevation: 0,
         ),
@@ -66,11 +71,23 @@ class AppButton extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  if (icon != null) ...[
-                    Icon(icon, size: 18.r),
+                  if (icon != null || svgIcon != null) ...[
+                    if (icon != null)
+                      Icon(icon, size: 18.r)
+                    else
+                      SizedBox.square(dimension: 18.r, child: svgIcon),
                     SizedBox(width: 8.w),
                   ],
-                  Text(label),
+                  Flexible(
+                    child: Text(
+                      label,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      softWrap: true,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: textColor ?? foregroundColor),
+                    ),
+                  ),
                 ],
               ),
       ),

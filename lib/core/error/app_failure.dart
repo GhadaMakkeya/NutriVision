@@ -1,8 +1,9 @@
-import 'package:dio/dio.dart';
+
+import 'package:equatable/equatable.dart';
 
 import 'failure_code.dart';
 
-class AppFailure {
+final class AppFailure extends Equatable {
   const AppFailure({
     required this.code,
     this.statusCode,
@@ -13,76 +14,92 @@ class AppFailure {
   final FailureCode code;
   final int? statusCode;
 
-  /// Set when the server sends a Retry-After header (usually on 429).
+  /// Set when the server provides a Retry-After header.
   final Duration? retryAfter;
 
-  /// Safe diagnostic text for logs only. Never contains request bodies or keys.
+  /// Diagnostic information for logs only.
+  /// Never expose this directly to users.
   final String? debugDetails;
 
   String get messageKey => code.messageKey;
 
-  factory AppFailure.fromDio(DioException exception) {
-    final statusCode = exception.response?.statusCode;
+  /// English fallback message.
+  /// Prefer localization through messageKey in the presentation layer.
+  String get message => switch (code) {
+        // Network
+        FailureCode.network =>
+          'No internet connection. Please try again.',
+        FailureCode.timeout =>
+          'The request timed out. Please try again.',
+        FailureCode.cancelled => 'Cancelled.',
 
-    final code = exception.error is FormatException
-        ? FailureCode.invalidResponse
-        : switch(exception.type) {
-            DioExceptionType.connectionTimeout ||
-            DioExceptionType.sendTimeout ||
-            DioExceptionType.receiveTimeout =>
-              FailureCode.timeout,
-            DioExceptionType.connectionError ||
-            DioExceptionType.badCertificate =>
-              FailureCode.network,
-            DioExceptionType.cancel => FailureCode.cancelled,
-            DioExceptionType.badResponse => _fromStatus(statusCode),
-            DioExceptionType.unknown => FailureCode.unknown,
-          // TODO: Handle this case.
-          DioExceptionType.transformTimeout => throw UnimplementedError(),
-          };
+        // HTTP
+        FailureCode.unauthorized =>
+          'Your session has expired. Please log in.',
+        FailureCode.forbidden =>
+          "You don't have permission to do that.",
+        FailureCode.notFound =>
+          "We couldn't find what you were looking for.",
+        FailureCode.rateLimited =>
+          'Too many attempts. Please wait and try again.',
+        FailureCode.validation ||
+        FailureCode.invalidInput =>
+          'Please check your input.',
+        FailureCode.payloadTooLarge => 'The file is too large.',
+        FailureCode.server =>
+          'Server error. Please try again later.',
 
-    return AppFailure(
-      code: code,
-      statusCode: statusCode,
-      retryAfter: parseRetryAfter(exception.response),
-      debugDetails: _details(exception, statusCode),
-    );
-  }
+        // Response
+        FailureCode.invalidResponse =>
+          'Unexpected response from the server.',
 
-  static FailureCode _fromStatus(int? status) {
-    if (status == null) return FailureCode.invalidResponse;
-    return switch (status) {
-      400 || 422 => FailureCode.validation,
-      401 => FailureCode.unauthorized,
-      403 => FailureCode.forbidden,
-      404 => FailureCode.notFound,
-      413 => FailureCode.payloadTooLarge,
-      429 => FailureCode.rateLimited,
-      >= 500 => FailureCode.server,
-      _ => FailureCode.unknown,
-    };
-  }
+        // Configuration
+        FailureCode.notConfigured =>
+          'This sign-in method is currently unavailable.',
 
-  static Duration? parseRetryAfter(Response<dynamic>? response) {
-    final raw = response?.headers.value('retry-after');
-    final seconds = raw == null ? null : double.tryParse(raw);
-    if (seconds == null || seconds < 0) return null;
-    return Duration(milliseconds: (seconds * 1000).round());
-  }
+        // Authentication
+        FailureCode.emailAlreadyInUse =>
+          'An account with this email already exists.',
+        FailureCode.invalidEmail =>
+          'Please enter a valid email address.',
+        FailureCode.weakPassword =>
+          'Please choose a stronger password.',
+        FailureCode.invalidCredentials =>
+          'Incorrect email or password.',
+        FailureCode.authenticationFailed =>
+          'Authentication failed. Please try again.',
+        FailureCode.emailNotVerified =>
+          'Please verify your email before continuing.',
+        FailureCode.requiresRecentLogin =>
+          'Please log in again to complete this action.',
+        FailureCode.accountDisabled =>
+          'This account has been disabled.',
+        FailureCode.accountExistsWithDifferentCredential =>
+          'An account already exists with a different sign-in method.',
+        FailureCode.credentialAlreadyInUse =>
+          'This sign-in credential is already associated with another account.',
+        FailureCode.invalidVerificationCode =>
+          'The verification code is invalid.',
+        FailureCode.expiredActionCode =>
+          'This verification link has expired.',
 
-  /// Groq errors look like {"error": {"message": "...", "type": "..."}}.
-  static String _details(DioException e, int? status) {
-    final buffer = StringBuffer('Dio ${e.type.name}');
-    if (status != null) buffer.write(', HTTP $status');
-    final data = e.response?.data;
-    final error = data is Map ? data['error'] : null;
-    final message = error is Map ? error['message'] : null;
-    if (message is String && message.isNotEmpty) {
-      buffer.write(': ${message.length > 200 ? message.substring(0, 200) : message}');
-    }
-    return buffer.toString();
-  }
+        // General
+        FailureCode.unknown =>
+          'Something went wrong. Please try again.',
+      };
 
   @override
-  String toString() => 'AppFailure($code, status: $statusCode, $debugDetails)';
+  List<Object?> get props => [
+        code,
+        statusCode,
+        retryAfter,
+      ];
+
+  @override
+  String toString() {
+    return 'AppFailure('
+        'code: $code, '
+        'statusCode: $statusCode'
+        ')';
+  }
 }

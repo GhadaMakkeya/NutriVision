@@ -15,7 +15,7 @@ class OnboardingProgressIndicator extends StatelessWidget {
     final isDark = context.isDarkMode;
 
     return DotsIndicator(
-      dotsCount: OnboardingModel.pages.length,
+      dotsCount: OnboardingModel.pageCount,
       position: currentPage.toDouble(),
       animate: true,
       animationDuration: const Duration(milliseconds: 250),

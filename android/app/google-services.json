@@ -12,7 +12,20 @@
           "package_name": "com.example.nutrivision"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "326226555141-65c0gi9fp8bh18cd16usv0lirvph3mlg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.nutrivision",
+            "certificate_hash": "e6ba522807ec1a56912b339f344ccf93d68fe64e"
+          }
+        },
+        {
+          "client_id": "326226555141-ko2384e7grp8bn2076hgmn0spf2cb0ok.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyDltKQb_x6d16sETQsHHybGILLNzg6NNNQ"
@@ -20,7 +33,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "326226555141-ko2384e7grp8bn2076hgmn0spf2cb0ok.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "326226555141-1e6r68901a7usefr6dgt1aofa0uojdoj.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.nutrivision"
+              }
+            }
+          ]
         }
       }
     }

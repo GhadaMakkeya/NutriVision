@@ -1,14 +1,40 @@
 import 'package:dio/dio.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:nutrivision/core/services/firebase/firebase_auth_service.dart';
+import 'package:nutrivision/core/services/firebase/google_sign_in_service.dart';
 import 'package:nutrivision/core/utils/cach_helper.dart';
 import 'package:nutrivision/core/services/groq/groq_chat_service.dart';
 import 'package:nutrivision/core/services/groq/groq_client.dart';
 import 'package:nutrivision/core/services/groq/groq_dio_factory.dart';
 import 'package:get_it/get_it.dart';
 import 'package:nutrivision/core/services/groq/groq_nutrition_service.dart';
+import 'package:nutrivision/core/localization/locale_cubit.dart';
 import 'package:nutrivision/core/theme/theme_manager/theme_cubit.dart';
+import 'package:nutrivision/features/auth/data/repos/auth_repository.dart';
+import 'package:nutrivision/features/auth/data/repos/auth_repository_impl.dart';
+import 'package:nutrivision/features/auth/presentation/cubit/auth_cubit.dart';
 
 final getIt = GetIt.instance;
 Future<void> configureDependencies() async {
+  // Firebase Auth Service
+  getIt.registerLazySingleton<FirebaseAuthService>(
+    () => FirebaseAuthService(FirebaseAuth.instance),
+  );
+
+  // Google Sign-In Service
+  getIt.registerLazySingleton<GoogleSignInService>(() => GoogleSignInService());
+
+  // Auth Repository
+  getIt.registerLazySingleton<AuthRepository>(
+    () => AuthRepositoryImpl(
+      firebaseAuthService: getIt<FirebaseAuthService>(),
+      googleSignInService: getIt<GoogleSignInService>(),
+    ),
+  );
+
+  // Auth Cubit
+  getIt.registerFactory<AuthCubit>(() => AuthCubit(getIt<AuthRepository>()));
+
   if (!getIt.isRegistered<Dio>(instanceName: 'groq')) {
     getIt.registerLazySingleton<Dio>(createGroqDio, instanceName: 'groq');
   }
@@ -30,13 +56,15 @@ Future<void> configureDependencies() async {
       () => GroqChatService(getIt<GroqClient>()),
     );
   }
-if (!getIt.isRegistered<CachHelper>()) {
+  if (!getIt.isRegistered<CachHelper>()) {
     getIt.registerLazySingleton<CachHelper>(CachHelper.new);
   }
 
   if (!getIt.isRegistered<ThemeCubit>()) {
-    getIt.registerFactory<ThemeCubit>(
-      () => ThemeCubit(getIt<CachHelper>()),
-    );
+    getIt.registerFactory<ThemeCubit>(() => ThemeCubit(getIt<CachHelper>()));
+  }
+
+  if (!getIt.isRegistered<LocaleCubit>()) {
+    getIt.registerFactory<LocaleCubit>(() => LocaleCubit(getIt<CachHelper>()));
   }
 }
