@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:nutrivision/generated/l10n.dart';
 
 import 'app_text_form_field.dart';
 
@@ -39,13 +40,16 @@ class _AppPasswordFieldState extends State<AppPasswordField> {
       validator: widget.validator,
       onChanged: widget.onChanged,
       keyboardType: TextInputType.visiblePassword,
+      textDirection: TextDirection.ltr,
       textInputAction: widget.textInputAction,
       prefixIcon: Icons.lock_outline,
       obscureText: _obscureText,
-    
+
       enabled: widget.enabled,
       suffixIcon: IconButton(
-        tooltip: _obscureText ? 'Show password' : 'Hide password',
+        tooltip: _obscureText
+            ? S.of(context).showPassword
+            : S.of(context).hidePassword,
         onPressed: widget.enabled
             ? () => setState(() => _obscureText = !_obscureText)
             : null,

@@ -12,6 +12,7 @@ class AppTextFormField extends StatefulWidget {
     this.validator,
     this.onChanged,
     this.keyboardType,
+    this.textDirection,
     this.textInputAction,
     this.prefixIcon,
     this.suffixIcon,
@@ -27,6 +28,7 @@ class AppTextFormField extends StatefulWidget {
   final FormFieldValidator<String>? validator;
   final ValueChanged<String>? onChanged;
   final TextInputType? keyboardType;
+  final TextDirection? textDirection;
   final TextInputAction? textInputAction;
   final IconData? prefixIcon;
   final Widget? suffixIcon;
@@ -72,47 +74,47 @@ class _AppTextFormFieldState extends State<AppTextFormField>
         Text(widget.label, style: AppTextStyles.font12SemiBold),
         SizedBox(height: 6.h),
         TextFormField(
-          controller: widget.controller,
-          validator: _validate,
-          onChanged: widget.onChanged,
-          keyboardType: widget.keyboardType,
-          textInputAction: widget.textInputAction,
-          obscureText: widget.obscureText,
-          enabled: widget.enabled,
-          maxLines: widget.obscureText ? 1 : widget.maxLines,
-          style: AppTextStyles.font14Regular.copyWith(
-            color: colors.text,
-            letterSpacing: 0,
-          ),
-          decoration: InputDecoration(
-            hintText: widget.hintText,
-            prefixIcon: widget.prefixIcon == null
-                ? null
-                : Icon(widget.prefixIcon, size: 18.r),
-            suffixIcon: widget.suffixIcon,
-            filled: true,
-            fillColor: colors.surface,
-            hintStyle: AppTextStyles.font14Regular.copyWith(
-              color: colors.muted,
-              letterSpacing: 0,
-            ),
-            contentPadding: EdgeInsets.symmetric(
-              horizontal: 16.w,
-              vertical: 14.h,
-            ),
-            prefixIconColor: colors.text,
-            suffixIconColor: colors.muted,
-            border: _outlineBorder(colors.border),
-            enabledBorder: _outlineBorder(colors.border),
-            focusedBorder: _outlineBorder(colors.primary600, width: 1.5),
-            errorBorder: _outlineBorder(colors.error),
-            focusedErrorBorder: _outlineBorder(colors.error, width: 1.5),
-            disabledBorder: _outlineBorder(colors.border),
-          ),
-        ).animate(controller: _shakeController, autoPlay: false).shakeX(
-          duration: const Duration(milliseconds: 350),
-          amount: 8.w,
-        ),
+              controller: widget.controller,
+              validator: _validate,
+              onChanged: widget.onChanged,
+              keyboardType: widget.keyboardType,
+              textDirection: widget.textDirection,
+              textInputAction: widget.textInputAction,
+              obscureText: widget.obscureText,
+              enabled: widget.enabled,
+              maxLines: widget.obscureText ? 1 : widget.maxLines,
+              style: AppTextStyles.font14Regular.copyWith(
+                color: colors.text,
+                letterSpacing: 0,
+              ),
+              decoration: InputDecoration(
+                hintText: widget.hintText,
+                prefixIcon: widget.prefixIcon == null
+                    ? null
+                    : Icon(widget.prefixIcon, size: 18.r),
+                suffixIcon: widget.suffixIcon,
+                filled: true,
+                fillColor: colors.surface,
+                hintStyle: AppTextStyles.font14Regular.copyWith(
+                  color: colors.muted,
+                  letterSpacing: 0,
+                ),
+                contentPadding: EdgeInsets.symmetric(
+                  horizontal: 16.w,
+                  vertical: 14.h,
+                ),
+                prefixIconColor: colors.text,
+                suffixIconColor: colors.muted,
+                border: _outlineBorder(colors.border),
+                enabledBorder: _outlineBorder(colors.border),
+                focusedBorder: _outlineBorder(colors.primary600, width: 1.5),
+                errorBorder: _outlineBorder(colors.error),
+                focusedErrorBorder: _outlineBorder(colors.error, width: 1.5),
+                disabledBorder: _outlineBorder(colors.border),
+              ),
+            )
+            .animate(controller: _shakeController, autoPlay: false)
+            .shakeX(duration: const Duration(milliseconds: 350), amount: 8.w),
       ],
     );
   }

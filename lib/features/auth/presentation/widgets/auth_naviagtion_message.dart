@@ -13,8 +13,10 @@ class AuthNaviagationMessage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
+    return Wrap(
+      alignment: WrapAlignment.center,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 4.w,
       children: [
         Text(
           message,
@@ -22,7 +24,6 @@ class AuthNaviagationMessage extends StatelessWidget {
             color: context.customAppColors.muted,
           ),
         ),
-        SizedBox(width: 4.w),
         GestureDetector(
           onTap: onActionPressed,
           child: Text(

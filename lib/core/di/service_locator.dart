@@ -8,6 +8,7 @@ import 'package:nutrivision/core/services/groq/groq_client.dart';
 import 'package:nutrivision/core/services/groq/groq_dio_factory.dart';
 import 'package:get_it/get_it.dart';
 import 'package:nutrivision/core/services/groq/groq_nutrition_service.dart';
+import 'package:nutrivision/core/localization/locale_cubit.dart';
 import 'package:nutrivision/core/theme/theme_manager/theme_cubit.dart';
 import 'package:nutrivision/features/auth/data/repos/auth_repository.dart';
 import 'package:nutrivision/features/auth/data/repos/auth_repository_impl.dart';
@@ -15,34 +16,24 @@ import 'package:nutrivision/features/auth/presentation/cubit/auth_cubit.dart';
 
 final getIt = GetIt.instance;
 Future<void> configureDependencies() async {
-// Firebase Auth Service
-getIt.registerLazySingleton<FirebaseAuthService>(
-  () => FirebaseAuthService(
-    FirebaseAuth.instance,
-  ),
-);
+  // Firebase Auth Service
+  getIt.registerLazySingleton<FirebaseAuthService>(
+    () => FirebaseAuthService(FirebaseAuth.instance),
+  );
 
-// Google Sign-In Service
-getIt.registerLazySingleton<GoogleSignInService>(
-  () => GoogleSignInService(),
-);
+  // Google Sign-In Service
+  getIt.registerLazySingleton<GoogleSignInService>(() => GoogleSignInService());
 
-// Auth Repository
-getIt.registerLazySingleton<AuthRepository>(
-  () => AuthRepositoryImpl(
-    firebaseAuthService: getIt<FirebaseAuthService>(),
-    googleSignInService: getIt<GoogleSignInService>(),
-  ),
-);
+  // Auth Repository
+  getIt.registerLazySingleton<AuthRepository>(
+    () => AuthRepositoryImpl(
+      firebaseAuthService: getIt<FirebaseAuthService>(),
+      googleSignInService: getIt<GoogleSignInService>(),
+    ),
+  );
 
-// Auth Cubit
-getIt.registerFactory<AuthCubit>(
-  () => AuthCubit(
-    getIt<AuthRepository>(),
-  ),
-);
-
-
+  // Auth Cubit
+  getIt.registerFactory<AuthCubit>(() => AuthCubit(getIt<AuthRepository>()));
 
   if (!getIt.isRegistered<Dio>(instanceName: 'groq')) {
     getIt.registerLazySingleton<Dio>(createGroqDio, instanceName: 'groq');
@@ -65,13 +56,15 @@ getIt.registerFactory<AuthCubit>(
       () => GroqChatService(getIt<GroqClient>()),
     );
   }
-if (!getIt.isRegistered<CachHelper>()) {
+  if (!getIt.isRegistered<CachHelper>()) {
     getIt.registerLazySingleton<CachHelper>(CachHelper.new);
   }
 
   if (!getIt.isRegistered<ThemeCubit>()) {
-    getIt.registerFactory<ThemeCubit>(
-      () => ThemeCubit(getIt<CachHelper>()),
-    );
+    getIt.registerFactory<ThemeCubit>(() => ThemeCubit(getIt<CachHelper>()));
+  }
+
+  if (!getIt.isRegistered<LocaleCubit>()) {
+    getIt.registerFactory<LocaleCubit>(() => LocaleCubit(getIt<CachHelper>()));
   }
 }

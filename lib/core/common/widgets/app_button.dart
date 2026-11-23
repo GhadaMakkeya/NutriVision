@@ -78,9 +78,15 @@ class AppButton extends StatelessWidget {
                       SizedBox.square(dimension: 18.r, child: svgIcon),
                     SizedBox(width: 8.w),
                   ],
-                  Text(
-                    label,
-                    style: TextStyle(color: textColor ?? foregroundColor),
+                  Flexible(
+                    child: Text(
+                      label,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      softWrap: true,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: textColor ?? foregroundColor),
+                    ),
                   ),
                 ],
               ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nutrivision/core/theme/app_texts/app_text_styles.dart';
 import 'package:nutrivision/core/theme/theme_manager/theme_extensions.dart';
+import 'package:nutrivision/generated/l10n.dart';
 
 class AuthDivider extends StatelessWidget {
   const AuthDivider({super.key});
@@ -16,7 +17,7 @@ class AuthDivider extends StatelessWidget {
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 8.w),
           child: Text(
-            'OR',
+            S.of(context).or,
             style: AppTextStyles.font14Regular.copyWith(
               color: context.customAppColors.muted,
             ),

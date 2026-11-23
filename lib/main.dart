@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:device_preview/device_preview.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:nutrivision/core/utils/bloc_observer.dart';
+import 'package:nutrivision/core/localization/locale_cubit.dart';
 import 'core/di/service_locator.dart';
 import 'core/theme/theme_manager/theme_cubit.dart';
 import 'firebase_options.dart';
@@ -18,5 +19,7 @@ Future<void> main() async {
   Bloc.observer = AppBlocObserver();
   final themeCubit = getIt<ThemeCubit>();
   await themeCubit.loadTheme();
-  runApp(MyApp(themeCubit: themeCubit));
+  final localeCubit = getIt<LocaleCubit>();
+  await localeCubit.loadLocale();
+  runApp(MyApp(themeCubit: themeCubit, localeCubit: localeCubit));
 }

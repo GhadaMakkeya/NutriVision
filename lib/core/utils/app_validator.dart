@@ -1,8 +1,10 @@
+import 'package:nutrivision/generated/l10n.dart';
 
 class AppValidator {
   static String? validate({
     required String value,
     required ValidationType type,
+    required S strings,
     int? min,
     int? max,
     String? matchWith,
@@ -13,42 +15,40 @@ class AppValidator {
       unicode: true,
     );
     if (value.trim().isEmpty) {
-      return "This field is required";
+      return strings.validationRequired;
     }
 
     // Length validation (not for email)
     if (type != ValidationType.email) {
       if (min != null && value.length < min) {
-        return "Must be at least $min characters";
+        return strings.validationMinLength(min);
       }
 
       if (max != null && value.length > max) {
-        return "Must be less than $max characters";
+        return strings.validationMaxLength(max);
       }
     }
 
     switch (type) {
-
       case ValidationType.email:
         if (!_isValidEmail(value)) {
-          return "Invalid email address";
+          return strings.validationInvalidEmail;
         }
         break;
 
       case ValidationType.password:
         if (!value.contains(RegExp(r'[A-Z]'))) {
-          return "Must contain at least one capital letter";
+          return strings.validationCapitalLetter;
         }
         if (!value.contains(RegExp(r'[0-9]'))) {
-          return "Must contain at least one number";
+          return strings.validationNumber;
         }
         break;
 
       case ValidationType.fullname:
         if (!nameRegex.hasMatch(value)) {
-          return 'Enter a valid name';
+          return strings.validationValidName;
         }
-
     }
 
     return null;
@@ -60,13 +60,6 @@ class AppValidator {
     );
     return emailRegex.hasMatch(value);
   }
-
-  
 }
 
-enum ValidationType {
-  fullname,
-  email,
-  password,
-  
-}
+enum ValidationType { fullname, email, password }

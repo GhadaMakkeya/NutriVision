@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nutrivision/core/common/widgets/app_button.dart';
 import 'package:nutrivision/core/common/widgets/app_text_form_field.dart';
+import 'package:nutrivision/core/localization/failure_localization.dart';
 import 'package:nutrivision/core/theme/app_texts/app_text_styles.dart';
 import 'package:nutrivision/core/theme/theme_manager/theme_extensions.dart';
 import 'package:nutrivision/core/utils/app_snackbar.dart';
@@ -12,6 +13,7 @@ import 'package:nutrivision/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:nutrivision/features/auth/presentation/cubit/auth_state.dart';
 import 'package:nutrivision/features/auth/presentation/widgets/auth_header.dart';
 import 'package:nutrivision/features/auth/presentation/widgets/auth_logo.dart';
+import 'package:nutrivision/generated/l10n.dart';
 
 class ForgetPasswordScreen extends StatefulWidget {
   const ForgetPasswordScreen({super.key});
@@ -33,9 +35,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
   void submit() {
     if (!formKey.currentState!.validate()) return;
 
-    context.read<AuthCubit>().sendResetPassword(
-          email: emailController.text,
-        );
+    context.read<AuthCubit>().sendResetPassword(email: emailController.text);
   }
 
   @override
@@ -51,21 +51,20 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
           case AuthFailure(:final failure):
             AppSnackBar.showError(
               context,
-              failure.message,
+              failure.code.localizedMessage(S.of(context)),
             );
           case AuthSuccess(action: AuthAction.sendResetPassword):
             emailController.clear();
-            AppSnackBar.showSuccess(
-              context,
-              'If this email is registered, a reset link has been sent.',
-            );
+            AppSnackBar.showSuccess(context, S.of(context).resetLinkSent);
           default:
             break;
         }
       },
       builder: (context, state) {
+        final strings = S.of(context);
         final isLoading = state is AuthLoading;
-        final isSending = state is AuthLoading &&
+        final isSending =
+            state is AuthLoading &&
             state.action == AuthAction.sendResetPassword;
 
         return Scaffold(
@@ -81,21 +80,22 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                       SizedBox(height: 16.h),
                       const AuthLogo(),
                       SizedBox(height: 16.h),
-                      const AuthHeader(
-                        title: 'Forgot password?',
-                        subTitle:
-                            'Enter the email linked to your account. We’ll send you a link to reset your password.',
+                      AuthHeader(
+                        title: strings.forgotPasswordTitle,
+                        subTitle: strings.forgotPasswordSubtitle,
                       ),
                       SizedBox(height: 24.h),
                       AppTextFormField(
-                        label: 'Email Address',
-                        hintText: 'you@example.com',
+                        label: strings.emailAddress,
+                        hintText: strings.emailHint,
                         controller: emailController,
                         enabled: !isLoading,
                         keyboardType: TextInputType.emailAddress,
+                        textDirection: TextDirection.ltr,
                         validator: (value) => AppValidator.validate(
-                          value: value!,
+                          value: value ?? '',
                           type: ValidationType.email,
+                          strings: strings,
                         ),
                         textInputAction: TextInputAction.done,
                         prefixIcon: Icons.email_outlined,
@@ -104,14 +104,14 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                       AppButton(
                         onPressed: isLoading ? null : submit,
                         isLoading: isSending,
-                        label: 'Send reset link',
+                        label: strings.sendResetLink,
                       ),
                       SizedBox(height: 24.h),
                       GestureDetector(
                         onTap: isLoading ? null : () => context.pop(),
                         child: Text(
                           textAlign: TextAlign.center,
-                          'Back to log in',
+                          strings.backToLogin,
                           style: AppTextStyles.font14SemiBold.copyWith(
                             color: context.customAppColors.primary700,
                           ),

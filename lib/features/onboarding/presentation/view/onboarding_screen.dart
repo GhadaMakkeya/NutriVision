@@ -4,6 +4,7 @@ import 'package:nutrivision/features/onboarding/data/model/onboarding_model.dart
 import 'package:nutrivision/features/onboarding/presentation/widgets/onboarding_action_button.dart';
 import 'package:nutrivision/features/onboarding/presentation/widgets/onboarding_header.dart';
 import 'package:nutrivision/features/onboarding/presentation/widgets/onboarding_slide.dart';
+import 'package:nutrivision/generated/l10n.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({required this.onComplete, super.key});
@@ -19,7 +20,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   int currentPage = 0;
   bool isCompleting = false;
 
-  bool get isLastPage => currentPage == OnboardingModel.pages.length - 1;
+  bool get isLastPage => currentPage == OnboardingModel.pageCount - 1;
 
   @override
   void dispose() {
@@ -52,6 +53,24 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     final colors = context.customAppColors;
+    final strings = S.of(context);
+    final pages = [
+      OnboardingModel(
+        title: strings.onboardingOneTitle,
+        description: strings.onboardingOneDescription,
+        imageAsset: OnboardingModel.images[0],
+      ),
+      OnboardingModel(
+        title: strings.onboardingTwoTitle,
+        description: strings.onboardingTwoDescription,
+        imageAsset: OnboardingModel.images[1],
+      ),
+      OnboardingModel(
+        title: strings.onboardingThreeTitle,
+        description: strings.onboardingThreeDescription,
+        imageAsset: OnboardingModel.images[2],
+      ),
+    ];
     return Scaffold(
       backgroundColor: colors.background,
       body: SafeArea(
@@ -61,16 +80,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             Expanded(
               child: PageView.builder(
                 controller: pageController,
-                itemCount: OnboardingModel.pages.length,
+                itemCount: pages.length,
                 onPageChanged: (page) => setState(() => currentPage = page),
                 itemBuilder: (context, index) => OnboardingSlide(
-                  model: OnboardingModel.pages[index],
+                  model: pages[index],
                   currentPage: currentPage,
                 ),
               ),
             ),
             OnboardingActionButton(
-              label: isLastPage ? 'Get Started' : 'Next',
+              label: isLastPage ? strings.getStarted : strings.next,
               onPressed: goToNextPage,
             ),
           ],

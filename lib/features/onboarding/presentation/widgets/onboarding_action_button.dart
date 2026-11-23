@@ -15,7 +15,7 @@ class OnboardingActionButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.fromLTRB(24.w, 8.h, 24.w, 40.h),
+      padding: EdgeInsetsDirectional.fromSTEB(24.w, 8.h, 24.w, 40.h),
       child: AppButton(
         label: label,
         onPressed: onPressed,

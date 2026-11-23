@@ -7,6 +7,7 @@ import 'package:nutrivision/core/constants/splash_durations.dart';
 import 'package:nutrivision/core/theme/app_texts/app_text_styles.dart';
 import 'package:nutrivision/core/theme/theme_manager/theme_extensions.dart';
 import 'package:nutrivision/features/splash/presentation/widgets/salad_bowl.dart';
+import 'package:nutrivision/generated/l10n.dart';
 
 class SplashScene extends StatelessWidget {
   const SplashScene({super.key});
@@ -186,7 +187,7 @@ class SplashScene extends StatelessWidget {
                           padding: EdgeInsets.only(bottom: 16.h),
                           child:
                               Text(
-                                    'NutriVision',
+                                    S.of(context).appName,
                                     textAlign: TextAlign.center,
                                     style: AppTextStyles.font32Bold.copyWith(
                                       fontSize: 34.sp,
@@ -212,7 +213,7 @@ class SplashScene extends StatelessWidget {
 
                         // Tagline
                         Text(
-                          'Better Food\nBrighter You',
+                          S.of(context).splashTagline,
                           textAlign: TextAlign.center,
                           style: AppTextStyles.font16Medium.copyWith(
                             color: colors.primary700,

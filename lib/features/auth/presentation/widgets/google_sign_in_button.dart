@@ -6,11 +6,10 @@ import 'package:nutrivision/core/constants/app_assets.dart';
 import 'package:nutrivision/core/theme/theme_manager/theme_extensions.dart';
 import 'package:nutrivision/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:nutrivision/features/auth/presentation/cubit/auth_state.dart';
+import 'package:nutrivision/generated/l10n.dart';
 
 class GoogleSignInButton extends StatelessWidget {
-  const GoogleSignInButton({
-    super.key,
-  });
+  const GoogleSignInButton({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +24,7 @@ class GoogleSignInButton extends StatelessWidget {
               ? null
               : () => context.read<AuthCubit>().signInWithGoogle(),
           isLoading: isSigningIn,
-          label: 'Continue with Google',
+          label: S.of(context).continueWithGoogle,
           svgIcon: SvgPicture.asset(AppAssets.imagesGoogleLogo),
           borderRadius: 12,
           variant: AppButtonVariant.secondary,
