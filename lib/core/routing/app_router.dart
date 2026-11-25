@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:flutter/foundation.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:go_router/go_router.dart';
@@ -16,6 +15,10 @@ import 'package:nutrivision/features/auth/presentation/views/verify_email_screen
 import 'package:nutrivision/features/onboarding/presentation/view/onboarding_screen.dart';
 import 'package:nutrivision/features/splash/presentation/view/splash_screen.dart';
 import 'package:nutrivision/features/test_screen.dart';
+import 'package:nutrivision/features/add_meal/presentation/models/meal_result_args.dart';
+import 'package:nutrivision/features/add_meal/presentation/views/add_meal_screen.dart';
+import 'package:nutrivision/features/add_meal/presentation/views/meal_details_screen.dart';
+import 'package:nutrivision/features/add_meal/presentation/views/meal_result_screen.dart';
 /*
  * ROUTING IMPLEMENTATION –  NOTES
  *
@@ -41,7 +44,7 @@ abstract class AppRouter {
   ]);
 
   static final GoRouter router = GoRouter(
-    initialLocation: Routes.splashScreen,
+    initialLocation: Routes.addMealScreen,
     refreshListenable: _routerRefresh,
     redirect: (context, state) {
       final user = getIt<AuthRepository>().currentUser;
@@ -87,6 +90,26 @@ abstract class AppRouter {
       GoRoute(
         path: Routes.testScreen,
         builder: (context, state) => TestScreen(),
+      ),
+      GoRoute(
+        path: Routes.addMealScreen,
+        builder: (context, state) => const AddMealScreen(),
+      ),
+      GoRoute(
+        path: Routes.mealResultScreen,
+        builder: (context, state) => MealResultScreen(
+          args: state.extra is MealResultArgs
+              ? state.extra as MealResultArgs
+              : null,
+        ),
+      ),
+      GoRoute(
+        path: Routes.mealDetailsScreen,
+        builder: (context, state) => MealDetailsScreen(
+          args: state.extra is MealResultArgs
+              ? state.extra as MealResultArgs
+              : null,
+        ),
       ),
     ],
   );

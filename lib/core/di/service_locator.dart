@@ -14,6 +14,13 @@ import 'package:nutrivision/features/auth/data/repos/auth_repository.dart';
 import 'package:nutrivision/features/auth/data/repos/auth_repository_impl.dart';
 import 'package:nutrivision/features/auth/presentation/cubit/auth_cubit.dart';
 
+
+import 'package:nutrivision/core/services/meal_api/meal_api_dio_factory.dart';
+import 'package:nutrivision/features/add_meal/data/data_sources/meal_analysis_remote_data_source.dart';
+import 'package:nutrivision/features/add_meal/data/repos/add_meal_repository_impl.dart';
+import 'package:nutrivision/features/add_meal/domain/repos/add_meal_repository.dart';
+import 'package:nutrivision/features/add_meal/presentation/cubit/add_meal_cubit.dart';
+
 final getIt = GetIt.instance;
 Future<void> configureDependencies() async {
   // Firebase Auth Service
@@ -66,5 +73,33 @@ Future<void> configureDependencies() async {
 
   if (!getIt.isRegistered<LocaleCubit>()) {
     getIt.registerFactory<LocaleCubit>(() => LocaleCubit(getIt<CachHelper>()));
+  }
+
+  // Meal Analysis API Services & Add Meal Feature
+  if (!getIt.isRegistered<Dio>(instanceName: 'mealApi')) {
+    getIt.registerLazySingleton<Dio>(
+      MealApiDioFactory.create,
+      instanceName: 'mealApi',
+    );
+  }
+
+  if (!getIt.isRegistered<MealAnalysisRemoteDataSource>()) {
+    getIt.registerLazySingleton<MealAnalysisRemoteDataSource>(
+      () => MealAnalysisRemoteDataSourceImpl(
+        getIt<Dio>(instanceName: 'mealApi'),
+      ),
+    );
+  }
+
+  if (!getIt.isRegistered<AddMealRepository>()) {
+    getIt.registerLazySingleton<AddMealRepository>(
+      () => AddMealRepositoryImpl(getIt<MealAnalysisRemoteDataSource>()),
+    );
+  }
+
+  if (!getIt.isRegistered<AddMealCubit>()) {
+    getIt.registerFactory<AddMealCubit>(
+      () => AddMealCubit(getIt<AddMealRepository>()),
+    );
   }
 }
