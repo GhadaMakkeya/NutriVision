@@ -1,61 +1,73 @@
-
 import 'package:flutter/material.dart';
-import 'package:nutrivision/core/theme/theme_manager/theme_extensions.dart';
+import 'package:nutrivision/core/theme/app_colors/custom_app_colors.dart';
 
-class QuickActionsCard extends StatelessWidget {
-  final String title;
-  final IconData icon;
-
-  const QuickActionsCard({
+class QuickActionCard extends StatelessWidget {
+  const QuickActionCard({
     super.key,
-    required this.title,
+    required this.label,
     required this.icon,
+    this.height = 112,
+    this.iconSize = 22,
+    this.iconColor,
+    this.iconBackgroundColor,
+    this.onTap,
   });
+
+  final String label;
+  final IconData icon;
+  final double height;
+  final double iconSize;
+  final Color? iconColor;
+  final Color? iconBackgroundColor;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.customAppColors;
+    final theme = Theme.of(context);
+    final colors = theme.extension<CustomAppColors>()!;
+    final isDark = theme.brightness == Brightness.dark;
 
-    return Container(
-      width: 110,
-      height: 110,
-      padding: const EdgeInsets.all(12),
+    final resolvedIconColor =
+        iconColor ?? (isDark ? colors.success : colors.primary700);
+    final resolvedBgColor =
+        iconBackgroundColor ?? (isDark ? const Color(0xFF23402C) : colors.primary100);
 
-      decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: colors.border,
+    return Card(
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(18),
+        child: SizedBox(
+          height: height,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 14),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: resolvedBgColor,
+                    borderRadius: BorderRadius.circular(13),
+                  ),
+                  child: Icon(icon, color: resolvedIconColor, size: iconSize),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: colors.text,
+                    fontWeight: FontWeight.w600,
+                    height: 1.2,
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
-      ),
-
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: colors.primary100,
-            ),
-            child: Icon(
-              icon,
-              size: 24,
-              color: colors.primary700,
-            ),
-          ),
-
-          const SizedBox(height: 8),
-
-          Text(
-            title,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 12,
-              color: colors.primary700,
-            ),
-          ),
-        ],
       ),
     );
   }

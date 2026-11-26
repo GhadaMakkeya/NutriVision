@@ -30,11 +30,14 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "addMeal": MessageLookupByLibrary.simpleMessage("Add Meal"),
+    "aiAnalysis": MessageLookupByLibrary.simpleMessage("AI Analysis"),
     "alreadyHaveAccount": MessageLookupByLibrary.simpleMessage(
       "Already have an account?",
     ),
     "appName": MessageLookupByLibrary.simpleMessage("NutriVision"),
     "backToLogin": MessageLookupByLibrary.simpleMessage("Back to log in"),
+    "carbs": MessageLookupByLibrary.simpleMessage("Carbs"),
     "continueWithGoogle": MessageLookupByLibrary.simpleMessage(
       "Continue with Google",
     ),
@@ -128,6 +131,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "errorWeakPassword": MessageLookupByLibrary.simpleMessage(
       "Please choose a stronger password.",
     ),
+    "fat": MessageLookupByLibrary.simpleMessage("Fat"),
     "forgotPassword": MessageLookupByLibrary.simpleMessage("Forgot Password?"),
     "forgotPasswordSubtitle": MessageLookupByLibrary.simpleMessage(
       "Enter the email linked to your account. We\'ll send you a link to reset your password.",
@@ -138,7 +142,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "fullName": MessageLookupByLibrary.simpleMessage("Full Name"),
     "fullNameHint": MessageLookupByLibrary.simpleMessage("Enter your name"),
     "getStarted": MessageLookupByLibrary.simpleMessage("Get Started"),
+    "goodMorning": MessageLookupByLibrary.simpleMessage("Good morning"),
+    "healthyAlternatives": MessageLookupByLibrary.simpleMessage(
+      "Healthy Alternatives",
+    ),
     "hidePassword": MessageLookupByLibrary.simpleMessage("Hide password"),
+    "homeSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Small steps make big changes.",
+    ),
+    "kcal": MessageLookupByLibrary.simpleMessage("kcal"),
     "languageArabic": MessageLookupByLibrary.simpleMessage("العربية"),
     "languageEnglish": MessageLookupByLibrary.simpleMessage("English"),
     "languageLabel": MessageLookupByLibrary.simpleMessage("Language"),
@@ -147,6 +159,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Log in to continue your healthy journey",
     ),
     "logout": MessageLookupByLibrary.simpleMessage("Log out"),
+    "navCharts": MessageLookupByLibrary.simpleMessage("Charts"),
+    "navHistory": MessageLookupByLibrary.simpleMessage("History"),
+    "navHome": MessageLookupByLibrary.simpleMessage("Home"),
+    "navProfile": MessageLookupByLibrary.simpleMessage("Profile"),
     "next": MessageLookupByLibrary.simpleMessage("Next"),
     "onboardingOneDescription": MessageLookupByLibrary.simpleMessage(
       "Simply describe your meal, and get instant analysis, plus healthy alternatives.",
@@ -169,11 +185,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "or": MessageLookupByLibrary.simpleMessage("OR"),
     "password": MessageLookupByLibrary.simpleMessage("Password"),
     "passwordHint": MessageLookupByLibrary.simpleMessage("Enter password"),
+    "protein": MessageLookupByLibrary.simpleMessage("Protein"),
+    "quickActions": MessageLookupByLibrary.simpleMessage("Quick Actions"),
+    "recentMeals": MessageLookupByLibrary.simpleMessage("Recent Meals"),
     "resendVerificationLink": MessageLookupByLibrary.simpleMessage(
       "Resend verification link",
     ),
     "resetLinkSent": MessageLookupByLibrary.simpleMessage(
       "If this email is registered, a reset link has been sent.",
+    ),
+    "searchHint": MessageLookupByLibrary.simpleMessage(
+      "Search for meals, recipes or nutrients...",
     ),
     "sendResetLink": MessageLookupByLibrary.simpleMessage("Send reset link"),
     "showPassword": MessageLookupByLibrary.simpleMessage("Show password"),
@@ -190,6 +212,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Better Food\nBrighter You",
     ),
     "testScreenTitle": MessageLookupByLibrary.simpleMessage("Test Screen"),
+    "todaysCalories": MessageLookupByLibrary.simpleMessage("Today\'s Calories"),
     "unknownUser": MessageLookupByLibrary.simpleMessage("user"),
     "useAnotherAccount": MessageLookupByLibrary.simpleMessage(
       "Use another account",
@@ -223,6 +246,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "verifyEmailTitle": MessageLookupByLibrary.simpleMessage(
       "Verify your email",
     ),
+    "viewAll": MessageLookupByLibrary.simpleMessage("View All"),
     "welcomeBack": MessageLookupByLibrary.simpleMessage("Welcome Back"),
     "yourEmailVerified": MessageLookupByLibrary.simpleMessage(
       "Your email is verified.",

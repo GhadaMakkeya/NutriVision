@@ -848,6 +848,131 @@ class S {
       args: [],
     );
   }
+
+  /// `Good morning`
+  String get goodMorning {
+    return Intl.message(
+      'Good morning',
+      name: 'goodMorning',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Small steps make big changes.`
+  String get homeSubtitle {
+    return Intl.message(
+      'Small steps make big changes.',
+      name: 'homeSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Search for meals, recipes or nutrients...`
+  String get searchHint {
+    return Intl.message(
+      'Search for meals, recipes or nutrients...',
+      name: 'searchHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Today's Calories`
+  String get todaysCalories {
+    return Intl.message(
+      'Today\'s Calories',
+      name: 'todaysCalories',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `kcal`
+  String get kcal {
+    return Intl.message('kcal', name: 'kcal', desc: '', args: []);
+  }
+
+  /// `Protein`
+  String get protein {
+    return Intl.message('Protein', name: 'protein', desc: '', args: []);
+  }
+
+  /// `Carbs`
+  String get carbs {
+    return Intl.message('Carbs', name: 'carbs', desc: '', args: []);
+  }
+
+  /// `Fat`
+  String get fat {
+    return Intl.message('Fat', name: 'fat', desc: '', args: []);
+  }
+
+  /// `Quick Actions`
+  String get quickActions {
+    return Intl.message(
+      'Quick Actions',
+      name: 'quickActions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add Meal`
+  String get addMeal {
+    return Intl.message('Add Meal', name: 'addMeal', desc: '', args: []);
+  }
+
+  /// `AI Analysis`
+  String get aiAnalysis {
+    return Intl.message('AI Analysis', name: 'aiAnalysis', desc: '', args: []);
+  }
+
+  /// `Healthy Alternatives`
+  String get healthyAlternatives {
+    return Intl.message(
+      'Healthy Alternatives',
+      name: 'healthyAlternatives',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Recent Meals`
+  String get recentMeals {
+    return Intl.message(
+      'Recent Meals',
+      name: 'recentMeals',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `View All`
+  String get viewAll {
+    return Intl.message('View All', name: 'viewAll', desc: '', args: []);
+  }
+
+  /// `Home`
+  String get navHome {
+    return Intl.message('Home', name: 'navHome', desc: '', args: []);
+  }
+
+  /// `History`
+  String get navHistory {
+    return Intl.message('History', name: 'navHistory', desc: '', args: []);
+  }
+
+  /// `Charts`
+  String get navCharts {
+    return Intl.message('Charts', name: 'navCharts', desc: '', args: []);
+  }
+
+  /// `Profile`
+  String get navProfile {
+    return Intl.message('Profile', name: 'navProfile', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

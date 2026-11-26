@@ -1,106 +1,98 @@
 import 'package:flutter/material.dart';
-import 'package:nutrivision/features/home/presentation/widgets/calories_card.dart';
+import 'package:nutrivision/features/home/presentation/widgets/home_serach_bar.dart';
 import 'package:nutrivision/features/home/presentation/widgets/quick_actions_card.dart';
-import 'package:nutrivision/core/theme/theme_manager/theme_extensions.dart';
+import 'package:nutrivision/generated/l10n.dart';
+import '../widgets/home_header.dart';
+import '../widgets/recent_meal_card.dart';
+import '../widgets/section_header.dart';
+import '../widgets/todays_calories_card.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.customAppColors;
-    final textTheme = Theme.of(context).textTheme;
+    final l10n = S.of(context);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Good morning, Aya!',
-                  style: textTheme.titleMedium,
-                ),
-                Text(
-                  'Small steps make big changes.',
-                  style: textTheme.bodyMedium?.copyWith(
-                    color: colors.muted,
-                  ),
-                ),
-              ],
-            ),
-            CircleAvatar(
-              radius: 25,
-              backgroundColor: colors.primary100,
-              foregroundColor: colors.primary700,
-              child: const Icon(Icons.person),
-            ),
-          ],
-        ),
-      ),
-
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(20),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SearchBar(
-                padding: const WidgetStatePropertyAll<EdgeInsetsGeometry>(
-                  EdgeInsets.fromLTRB(16, 8, 16, 8),
-                ),
-                leading: const Icon(Icons.search),
-                hintText: 'Search for meals, recipes, or nutrients',
-                controller: TextEditingController(),
-                elevation: const WidgetStatePropertyAll(0),
-                backgroundColor: WidgetStatePropertyAll(colors.surface),
-                surfaceTintColor: const WidgetStatePropertyAll(Colors.transparent),
-                side: WidgetStatePropertyAll(
-                  BorderSide(color: colors.border),
-                ),
+              HomeHeader(
+                title: l10n.goodMorning,
+                subtitle: l10n.homeSubtitle,
               ),
-              const SizedBox(height: 20),
-              const SizedBox(height: 20),
-
-              const CaloriesCard(),
-              const SizedBox(height: 20),
-
-              const Text(
-                "Quick Actions",
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              const SizedBox(height: 18),
+              HomeSearchBar(
+                hintText: l10n.searchHint,
+                readOnly: true,
+                onTap: () {},
               ),
-              const SizedBox(height: 10),
-
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  QuickActionsCard(title: 'Add Meal', icon: Icons.restaurant),
-                  QuickActionsCard(
-                    title: 'View History',
-                    icon: Icons.auto_awesome,
-                  ),
-                  QuickActionsCard(title: 'View Charts', icon: Icons.bar_chart),
+              const SizedBox(height: 18),
+              TodaysCaloriesCard(
+                title: l10n.todaysCalories,
+                caloriesText: '1,420',
+                kcalLabel: l10n.kcal,
+                targetSummaryText: '1,420 / 2,000 ${l10n.kcal}',
+                progress: 1420 / 2000,
+                macros: [
+                  MacroDisplayData(label: l10n.protein, value: '52g'),
+                  MacroDisplayData(label: l10n.carbs, value: '180g'),
+                  MacroDisplayData(label: l10n.fat, value: '45g'),
                 ],
+                onTap: () {},
               ),
-
-              const SizedBox(height: 20),
-
+              const SizedBox(height: 22),
+              SectionHeader(title: l10n.quickActions),
+              const SizedBox(height: 12),
               Row(
                 children: [
-                  const Text(
-                    "Recent Meals",
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  Expanded(
+                    child: QuickActionCard(
+                      label: l10n.addMeal,
+                      icon: Icons.room_service_rounded,
+                      onTap: () {},
+                    ),
                   ),
-                  const Spacer(),
-                  TextButton(onPressed: () {}, child: const Text("View All")),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: QuickActionCard(
+                      label: l10n.aiAnalysis,
+                      icon: Icons.auto_awesome_rounded,
+                      onTap: () {},
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: QuickActionCard(
+                      label: l10n.healthyAlternatives,
+                      icon: Icons.bar_chart_rounded,
+                      onTap: () {},
+                    ),
+                  ),
                 ],
               ),
-
-              const SizedBox(height: 10),
-
-              
+              const SizedBox(height: 22),
+              SectionHeader(
+                title: l10n.recentMeals,
+                actionLabel: l10n.viewAll,
+                onActionTap: () {},
+              ),
+              const SizedBox(height: 12),
+              RecentMealCard(
+                title: 'Grilled Chicken Bowl',
+                subtitle: '420 ${l10n.kcal} • 1d',
+                onTap: () {},
+              ),
+              const SizedBox(height: 12),
+              RecentMealCard(
+                title: 'Banana Smoothie',
+                subtitle: '250 ${l10n.kcal} • 2d',
+                onTap: () {},
+              ),
             ],
           ),
         ),

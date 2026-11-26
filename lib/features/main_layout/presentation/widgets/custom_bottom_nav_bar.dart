@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nutrivision/generated/l10n.dart';
 
 class CustomBottomNavBar extends StatelessWidget {
   const CustomBottomNavBar({
@@ -15,21 +16,21 @@ class CustomBottomNavBar extends StatelessWidget {
     return NavigationBar(
       selectedIndex: currentIndex,
       onDestinationSelected: onTap,
-      destinations: const [
+      destinations: [
         NavigationDestination(
-          icon: Icon(Icons.home_outlined),
-          selectedIcon: Icon(Icons.home),
-          label: 'Home',
+          icon: const Icon(Icons.home_outlined),
+          selectedIcon: const Icon(Icons.home),
+          label: S.of(context).navHome,
         ),
         NavigationDestination(
-          icon: Icon(Icons.history_outlined),
-          selectedIcon: Icon(Icons.history),
-          label: 'History',
+          icon: const Icon(Icons.history_outlined),
+          selectedIcon: const Icon(Icons.history),
+          label: S.of(context).navHistory,
         ),
         NavigationDestination(
-          icon: Icon(Icons.stacked_bar_chart),
-          selectedIcon: Icon(Icons.stacked_bar_chart),
-          label: 'Charts',
+          icon: const Icon(Icons.stacked_bar_chart),
+          selectedIcon: const Icon(Icons.stacked_bar_chart),
+          label: S.of(context).navCharts,
         ),
       ],
     );

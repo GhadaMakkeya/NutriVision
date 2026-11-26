@@ -5,22 +5,6 @@ class NutritionCharts extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text('Nutrition Charts'),
-      ),
-      body: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text('Nutrition Charts Content'),
-          SizedBox(height: 20),
-          ElevatedButton(
-            onPressed: () {
-            },
-            child: Text('Go to Meal History'),
-          ),
-        ],
-      ),
-    );
+    return Scaffold(appBar: AppBar(title: Text('Nutrition Charts')));
   }
 }
