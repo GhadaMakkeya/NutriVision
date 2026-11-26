@@ -58,6 +58,9 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "An account already exists with a different sign-in method.",
         ),
+    "errorAiServiceUnavailable": MessageLookupByLibrary.simpleMessage(
+      "The AI service is busy or failed to respond. Please try again in a moment.",
+    ),
     "errorAuthenticationFailed": MessageLookupByLibrary.simpleMessage(
       "Authentication failed. Please try again.",
     ),
@@ -91,6 +94,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "errorInvalidVerificationCode": MessageLookupByLibrary.simpleMessage(
       "The verification code is invalid.",
+    ),
+    "errorMealImageRequired": MessageLookupByLibrary.simpleMessage(
+      "Please select a meal image first. An image is required along with the description to analyze your meal.",
     ),
     "errorNetwork": MessageLookupByLibrary.simpleMessage(
       "No internet connection. Please try again.",

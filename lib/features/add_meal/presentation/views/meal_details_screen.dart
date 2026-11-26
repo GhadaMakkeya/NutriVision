@@ -92,19 +92,20 @@ class _MealDetailsScreenState extends State<MealDetailsScreen> {
                           children: [
                             MealAnalysisImage(
                               imagePath: imagePath,
+                              imageQuery: analysis.imageQuery,
                               height: 195,
                               borderRadius: 16,
                             ),
                             SizedBox(height: 18.h),
                             Text(
-                              analysis.mealName,
+                              analysis.name,
                               style: AppTextStyles.font20Bold.copyWith(
                                 color: colors.text,
                               ),
                             ),
                             SizedBox(height: 14.h),
                             MacroSummaryRow(
-                              totals: analysis.totals,
+                              macros: analysis.macros,
                               useTintedSurface: true,
                             ),
                             SizedBox(height: 22.h),
@@ -119,19 +120,22 @@ class _MealDetailsScreenState extends State<MealDetailsScreen> {
                               items: [
                                 (
                                   label: 'Protein',
-                                  grams: analysis.totals.proteinG,
+                                  grams: analysis.macros.proteinG,
+                                  percent: analysis.macrosPercent.protein,
                                   color: colors.protein,
                                   icon: Icons.adjust_rounded,
                                 ),
                                 (
                                   label: 'Carbs',
-                                  grams: analysis.totals.carbsG,
+                                  grams: analysis.macros.carbsG,
+                                  percent: analysis.macrosPercent.carbs,
                                   color: colors.carbs,
                                   icon: Icons.adjust_rounded,
                                 ),
                                 (
                                   label: 'Fat',
-                                  grams: analysis.totals.fatG,
+                                  grams: analysis.macros.fatG,
+                                  percent: analysis.macrosPercent.fat,
                                   color: colors.fat,
                                   icon: Icons.adjust_rounded,
                                 ),
@@ -209,7 +213,14 @@ class _MealDetailsScreenState extends State<MealDetailsScreen> {
 class _DetailedNutritionCard extends StatelessWidget {
   const _DetailedNutritionCard({required this.items});
 
-  final List<({String label, num grams, Color color, IconData icon})> items;
+  final List<
+      ({
+        String label,
+        num grams,
+        num percent,
+        Color color,
+        IconData icon,
+      })> items;
 
   @override
   Widget build(BuildContext context) {
@@ -236,26 +247,42 @@ class _DetailedNutritionCard extends StatelessWidget {
             if (i > 0) Divider(height: 1, thickness: 1, color: colors.divider),
             Padding(
               padding: EdgeInsets.symmetric(vertical: 12.h),
-              child: Row(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Icon(
-                    items[i].icon,
-                    size: 18.r,
-                    color: items[i].color,
-                  ),
-                  SizedBox(width: 10.w),
-                  Expanded(
-                    child: Text(
-                      items[i].label,
-                      style: AppTextStyles.font14Medium.copyWith(
-                        color: colors.text,
+                  Row(
+                    children: [
+                      Icon(
+                        items[i].icon,
+                        size: 18.r,
+                        color: items[i].color,
                       ),
-                    ),
+                      SizedBox(width: 10.w),
+                      Expanded(
+                        child: Text(
+                          items[i].label,
+                          style: AppTextStyles.font14Medium.copyWith(
+                            color: colors.text,
+                          ),
+                        ),
+                      ),
+                      Text(
+                        '${formatNutritionValue(items[i].grams)}g'
+                        ' (${formatNutritionValue(items[i].percent)}%)',
+                        style: AppTextStyles.font14SemiBold.copyWith(
+                          color: colors.text,
+                        ),
+                      ),
+                    ],
                   ),
-                  Text(
-                    '${formatNutritionValue(items[i].grams)}g',
-                    style: AppTextStyles.font14SemiBold.copyWith(
-                      color: colors.text,
+                  SizedBox(height: 8.h),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(6.r),
+                    child: LinearProgressIndicator(
+                      value: (items[i].percent / 100).clamp(0.0, 1.0),
+                      minHeight: 6.h,
+                      backgroundColor: colors.divider,
+                      valueColor: AlwaysStoppedAnimation<Color>(items[i].color),
                     ),
                   ),
                 ],

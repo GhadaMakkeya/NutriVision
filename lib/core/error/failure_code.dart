@@ -13,6 +13,7 @@ enum FailureCode {
   validation,
   payloadTooLarge,
   server,
+  aiServiceUnavailable,
 
   // Response
   invalidResponse,
@@ -20,6 +21,7 @@ enum FailureCode {
   // Configuration and input
   notConfigured,
   invalidInput,
+  mealImageRequired,
 
   // Authentication
   emailAlreadyInUse,
@@ -54,6 +56,7 @@ extension FailureCodeMessageKey on FailureCode {
         FailureCode.validation => 'errors.validation',
         FailureCode.payloadTooLarge => 'errors.payloadTooLarge',
         FailureCode.server => 'errors.server',
+        FailureCode.aiServiceUnavailable => 'errors.aiServiceUnavailable',
 
         // Response
         FailureCode.invalidResponse => 'errors.invalidResponse',
@@ -61,6 +64,7 @@ extension FailureCodeMessageKey on FailureCode {
         // Configuration and input
         FailureCode.notConfigured => 'errors.notConfigured',
         FailureCode.invalidInput => 'errors.invalidInput',
+        FailureCode.mealImageRequired => 'errors.mealImageRequired',
 
         // Authentication
         FailureCode.emailAlreadyInUse => 'errors.emailAlreadyInUse',

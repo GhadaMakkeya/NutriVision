@@ -9,6 +9,7 @@ final class AppFailure extends Equatable {
     this.statusCode,
     this.retryAfter,
     this.debugDetails,
+    this.customMessage,
   });
 
   final FailureCode code;
@@ -20,6 +21,9 @@ final class AppFailure extends Equatable {
   /// Diagnostic information for logs only.
   /// Never expose this directly to users.
   final String? debugDetails;
+
+  /// Optional user-facing message override (e.g. from webhook response).
+  final String? customMessage;
 
   String get messageKey => code.messageKey;
 
@@ -45,9 +49,13 @@ final class AppFailure extends Equatable {
         FailureCode.validation ||
         FailureCode.invalidInput =>
           'Please check your input.',
+        FailureCode.mealImageRequired =>
+          'Please select a meal image first. An image is required along with the description to analyze your meal.',
         FailureCode.payloadTooLarge => 'The file is too large.',
         FailureCode.server =>
           'Server error. Please try again later.',
+        FailureCode.aiServiceUnavailable =>
+          'The AI service is busy or failed to respond. Please try again in a moment.',
 
         // Response
         FailureCode.invalidResponse =>
@@ -93,6 +101,7 @@ final class AppFailure extends Equatable {
         code,
         statusCode,
         retryAfter,
+        customMessage,
       ];
 
   @override

@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:nutrivision/core/error/app_failure.dart';
-import '../../domain/entities/nutrition_analysis.dart';
+import '../../data/models/meal_analysis.dart';
 
 sealed class AddMealState extends Equatable {
   const AddMealState();
@@ -32,7 +32,7 @@ final class AddMealSuccess extends AddMealState {
     this.imagePath,
   });
 
-  final NutritionAnalysis analysis;
+  final MealAnalysis analysis;
   final String? imagePath;
 
   @override

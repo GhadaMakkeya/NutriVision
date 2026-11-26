@@ -60,6 +60,9 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "يوجد حساب مسجل بطريقة تسجيل دخول أخرى.",
         ),
+    "errorAiServiceUnavailable": MessageLookupByLibrary.simpleMessage(
+      "خدمة الذكاء الاصطناعي مشغولة أو لم تستجب. يرجى المحاولة مرة أخرى بعد لحظات.",
+    ),
     "errorAuthenticationFailed": MessageLookupByLibrary.simpleMessage(
       "تعذر تسجيل الدخول. حاول مرة أخرى.",
     ),
@@ -93,6 +96,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "errorInvalidVerificationCode": MessageLookupByLibrary.simpleMessage(
       "رمز التحقق غير صالح.",
+    ),
+    "errorMealImageRequired": MessageLookupByLibrary.simpleMessage(
+      "يرجى اختيار صورة الوجبة أولًا. الصورة مطلوبة مع الوصف لتحليل وجبتك.",
     ),
     "errorNetwork": MessageLookupByLibrary.simpleMessage(
       "لا يوجد اتصال بالإنترنت. حاول مرة أخرى.",

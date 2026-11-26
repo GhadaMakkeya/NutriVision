@@ -689,6 +689,16 @@ class S {
     );
   }
 
+  /// `The AI service is busy or failed to respond. Please try again in a moment.`
+  String get errorAiServiceUnavailable {
+    return Intl.message(
+      'The AI service is busy or failed to respond. Please try again in a moment.',
+      name: 'errorAiServiceUnavailable',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Unexpected response from the server.`
   String get errorInvalidResponse {
     return Intl.message(
@@ -714,6 +724,16 @@ class S {
     return Intl.message(
       'Please check your input.',
       name: 'errorInvalidInput',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please select a meal image first. An image is required along with the description to analyze your meal.`
+  String get errorMealImageRequired {
+    return Intl.message(
+      'Please select a meal image first. An image is required along with the description to analyze your meal.',
+      name: 'errorMealImageRequired',
       desc: '',
       args: [],
     );

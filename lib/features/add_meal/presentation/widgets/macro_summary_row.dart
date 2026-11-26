@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nutrivision/core/theme/app_texts/app_text_styles.dart';
 import 'package:nutrivision/core/theme/theme_manager/theme_extensions.dart';
-import '../../domain/entities/nutrition_analysis.dart';
+import '../../data/models/meal_analysis.dart';
 
 /// Formats numeric nutrition values cleanly without unnecessary trailing `.0`.
 String formatNutritionValue(num value) {
@@ -15,12 +15,12 @@ String formatNutritionValue(num value) {
 /// Three compact cards displaying Protein, Carbs, and Fat in grams.
 class MacroSummaryRow extends StatelessWidget {
   const MacroSummaryRow({
-    required this.totals,
+    required this.macros,
     this.useTintedSurface = false,
     super.key,
   });
 
-  final NutritionTotals totals;
+  final Macros macros;
   final bool useTintedSurface;
 
   @override
@@ -37,7 +37,7 @@ class MacroSummaryRow extends StatelessWidget {
       children: [
         Expanded(
           child: _MacroCard(
-            value: '${formatNutritionValue(totals.proteinG)}g',
+            value: '${formatNutritionValue(macros.proteinG)}g',
             label: 'Protein',
             cardColor: cardColor,
           ),
@@ -45,7 +45,7 @@ class MacroSummaryRow extends StatelessWidget {
         SizedBox(width: 10.w),
         Expanded(
           child: _MacroCard(
-            value: '${formatNutritionValue(totals.carbsG)}g',
+            value: '${formatNutritionValue(macros.carbsG)}g',
             label: 'Carbs',
             cardColor: cardColor,
           ),
@@ -53,7 +53,7 @@ class MacroSummaryRow extends StatelessWidget {
         SizedBox(width: 10.w),
         Expanded(
           child: _MacroCard(
-            value: '${formatNutritionValue(totals.fatG)}g',
+            value: '${formatNutritionValue(macros.fatG)}g',
             label: 'Fat',
             cardColor: cardColor,
           ),

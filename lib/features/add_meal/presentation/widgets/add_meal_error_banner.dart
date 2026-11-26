@@ -33,7 +33,7 @@ class AddMealErrorBanner extends StatelessWidget {
             child: Text(
               message,
               style: AppTextStyles.font13Regular.copyWith(color: colors.error),
-              maxLines: 2,
+              maxLines: 3,
               overflow: TextOverflow.ellipsis,
             ),
           ),

@@ -39,27 +39,15 @@ class _AddMealView extends StatefulWidget {
 
 class _AddMealViewState extends State<_AddMealView> {
   late final TextEditingController _descriptionController;
-  bool _hasText = false;
 
   @override
   void initState() {
     super.initState();
     _descriptionController = TextEditingController();
-    _descriptionController.addListener(_onTextChanged);
-  }
-
-  void _onTextChanged() {
-    final hasText = _descriptionController.text.trim().isNotEmpty;
-    if (hasText != _hasText) {
-      setState(() {
-        _hasText = hasText;
-      });
-    }
   }
 
   @override
   void dispose() {
-    _descriptionController.removeListener(_onTextChanged);
     _descriptionController.dispose();
     super.dispose();
   }
@@ -107,7 +95,8 @@ class _AddMealViewState extends State<_AddMealView> {
         } else if (state is AddMealFailure) {
           AppSnackBar.showError(
             context,
-            state.failure.code.localizedMessage(S.of(context)),
+            state.failure.customMessage ??
+                state.failure.code.localizedMessage(S.of(context)),
           );
         }
       },
@@ -117,7 +106,7 @@ class _AddMealViewState extends State<_AddMealView> {
           final isLoading = state is AddMealLoading;
           final imagePath = cubit.currentImagePath;
           final hasImage = imagePath != null && imagePath.trim().isNotEmpty;
-          final isAnalyzeEnabled = (hasImage || _hasText) && !isLoading;
+          final isAnalyzeEnabled = !isLoading;
 
           return Scaffold(
             backgroundColor: colors.background,
@@ -164,9 +153,8 @@ class _AddMealViewState extends State<_AddMealView> {
                     if (state is AddMealFailure) ...[
                       SizedBox(height: 14.h),
                       AddMealErrorBanner(
-                        message: state.failure.code.localizedMessage(
-                          S.of(context),
-                        ),
+                        message: state.failure.customMessage ??
+                            state.failure.code.localizedMessage(S.of(context)),
                         onRetry: _submit,
                       ),
                     ],

@@ -22,7 +22,7 @@ class AddMealCubit extends Cubit<AddMealState> {
     try {
       final pickedFile = await _imagePicker.pickImage(
         source: source,
-        maxWidth: 1280,
+        maxWidth: 1024,
         imageQuality: 80,
       );
 
@@ -47,7 +47,14 @@ class AddMealCubit extends Cubit<AddMealState> {
     final hasDescription = description.trim().isNotEmpty;
 
     if (!hasImage && !hasDescription) {
-      emit(const AddMealFailure(AppFailure(code: FailureCode.invalidInput)));
+      emit(
+        const AddMealFailure(
+          AppFailure(
+            code: FailureCode.invalidInput,
+            customMessage: 'Describe your meal or add a photo',
+          ),
+        ),
+      );
       return;
     }
 
@@ -62,11 +69,7 @@ class AddMealCubit extends Cubit<AddMealState> {
 
     result.when(
       onSuccess: (analysis) {
-        if (!analysis.isFood) {
-          emit(const AddMealNotFood());
-        } else {
-          emit(AddMealSuccess(analysis: analysis, imagePath: _imagePath));
-        }
+        emit(AddMealSuccess(analysis: analysis, imagePath: _imagePath));
       },
       onError: (failure) {
         emit(AddMealFailure(failure));

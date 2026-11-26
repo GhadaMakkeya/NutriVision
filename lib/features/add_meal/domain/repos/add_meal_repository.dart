@@ -1,8 +1,8 @@
 import 'package:nutrivision/core/error/app_result.dart';
-import '../entities/nutrition_analysis.dart';
+import '../../data/models/meal_analysis.dart';
 
 abstract interface class AddMealRepository {
-  Future<AppResult<NutritionAnalysis>> analyzeMeal({
+  Future<AppResult<MealAnalysis>> analyzeMeal({
     String? imagePath,
     String? description,
   });
