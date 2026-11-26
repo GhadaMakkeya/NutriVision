@@ -99,5 +99,25 @@
   "errorCredentialAlreadyInUse": "بيانات تسجيل الدخول هذه مرتبطة بحساب آخر بالفعل.",
   "errorInvalidVerificationCode": "رمز التحقق غير صالح.",
   "errorExpiredActionCode": "انتهت صلاحية رابط التحقق.",
-  "errorUnknown": "حدث خطأ ما. حاول مرة أخرى."
+  "errorUnknown": "حدث خطأ ما. حاول مرة أخرى.",
+
+
+  "goodMorning": "صباح الخير",
+  "homeSubtitle": "خطوات صغيرة تصنع تغييرًا كبيرًا.",
+  "searchHint": "ابحث عن وجبات أو وصفات أو عناصر غذائية...",
+  "todaysCalories": "سعرات اليوم",
+  "kcal": "سعرة",
+  "protein": "البروتين",
+  "carbs": "الكربوهيدرات",
+  "fat": "الدهون",
+  "quickActions": "إجراءات سريعة",
+  "addMeal": "إضافة وجبة",
+  "aiAnalysis": "تحليل بالذكاء الاصطناعي",
+  "healthyAlternatives": "بدائل صحية",
+  "recentMeals": "الوجبات الأخيرة",
+  "viewAll": "عرض الكل",
+  "navHome": "الرئيسية",
+  "navHistory": "السجل",
+  "navCharts": "الرسوم البيانية",
+  "navProfile": "الملف الشخصي"
 }

@@ -30,6 +30,10 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "addMeal": MessageLookupByLibrary.simpleMessage("إضافة وجبة"),
+    "aiAnalysis": MessageLookupByLibrary.simpleMessage(
+      "تحليل بالذكاء الاصطناعي",
+    ),
     "alreadyHaveAccount": MessageLookupByLibrary.simpleMessage(
       "لديك حساب بالفعل؟",
     ),
@@ -37,6 +41,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "backToLogin": MessageLookupByLibrary.simpleMessage(
       "العودة إلى تسجيل الدخول",
     ),
+    "carbs": MessageLookupByLibrary.simpleMessage("الكربوهيدرات"),
     "continueWithGoogle": MessageLookupByLibrary.simpleMessage(
       "المتابعة باستخدام Google",
     ),
@@ -130,6 +135,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "errorWeakPassword": MessageLookupByLibrary.simpleMessage(
       "اختر كلمة مرور أقوى.",
     ),
+    "fat": MessageLookupByLibrary.simpleMessage("الدهون"),
     "forgotPassword": MessageLookupByLibrary.simpleMessage(
       "هل نسيت كلمة المرور؟",
     ),
@@ -142,7 +148,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "fullName": MessageLookupByLibrary.simpleMessage("الاسم الكامل"),
     "fullNameHint": MessageLookupByLibrary.simpleMessage("أدخل اسمك"),
     "getStarted": MessageLookupByLibrary.simpleMessage("ابدأ الآن"),
+    "goodMorning": MessageLookupByLibrary.simpleMessage("صباح الخير"),
+    "healthyAlternatives": MessageLookupByLibrary.simpleMessage("بدائل صحية"),
     "hidePassword": MessageLookupByLibrary.simpleMessage("إخفاء كلمة المرور"),
+    "homeSubtitle": MessageLookupByLibrary.simpleMessage(
+      "خطوات صغيرة تصنع تغييرًا كبيرًا.",
+    ),
+    "kcal": MessageLookupByLibrary.simpleMessage("سعرة"),
     "languageArabic": MessageLookupByLibrary.simpleMessage("العربية"),
     "languageEnglish": MessageLookupByLibrary.simpleMessage("English"),
     "languageLabel": MessageLookupByLibrary.simpleMessage("اللغة"),
@@ -151,6 +163,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "سجّل الدخول لمواصلة رحلتك نحو حياة صحية",
     ),
     "logout": MessageLookupByLibrary.simpleMessage("تسجيل الخروج"),
+    "navCharts": MessageLookupByLibrary.simpleMessage("الرسوم البيانية"),
+    "navHistory": MessageLookupByLibrary.simpleMessage("السجل"),
+    "navHome": MessageLookupByLibrary.simpleMessage("الرئيسية"),
+    "navProfile": MessageLookupByLibrary.simpleMessage("الملف الشخصي"),
     "next": MessageLookupByLibrary.simpleMessage("التالي"),
     "onboardingOneDescription": MessageLookupByLibrary.simpleMessage(
       "صِف وجبتك ببساطة لتحصل على تحليل فوري واقتراحات لبدائل صحية.",
@@ -173,11 +189,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "or": MessageLookupByLibrary.simpleMessage("أو"),
     "password": MessageLookupByLibrary.simpleMessage("كلمة المرور"),
     "passwordHint": MessageLookupByLibrary.simpleMessage("أدخل كلمة المرور"),
+    "protein": MessageLookupByLibrary.simpleMessage("البروتين"),
+    "quickActions": MessageLookupByLibrary.simpleMessage("إجراءات سريعة"),
+    "recentMeals": MessageLookupByLibrary.simpleMessage("الوجبات الأخيرة"),
     "resendVerificationLink": MessageLookupByLibrary.simpleMessage(
       "إعادة إرسال رابط التحقق",
     ),
     "resetLinkSent": MessageLookupByLibrary.simpleMessage(
       "إذا كان هذا البريد مسجلًا، فسيتم إرسال رابط إعادة التعيين.",
+    ),
+    "searchHint": MessageLookupByLibrary.simpleMessage(
+      "ابحث عن وجبات أو وصفات أو عناصر غذائية...",
     ),
     "sendResetLink": MessageLookupByLibrary.simpleMessage(
       "إرسال رابط إعادة التعيين",
@@ -196,6 +218,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "غذاء أفضل\nحياة أكثر إشراقًا",
     ),
     "testScreenTitle": MessageLookupByLibrary.simpleMessage("شاشة الاختبار"),
+    "todaysCalories": MessageLookupByLibrary.simpleMessage("سعرات اليوم"),
     "unknownUser": MessageLookupByLibrary.simpleMessage("مستخدم"),
     "useAnotherAccount": MessageLookupByLibrary.simpleMessage(
       "استخدام حساب آخر",
@@ -229,6 +252,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "verifyEmailTitle": MessageLookupByLibrary.simpleMessage(
       "تحقق من بريدك الإلكتروني",
     ),
+    "viewAll": MessageLookupByLibrary.simpleMessage("عرض الكل"),
     "welcomeBack": MessageLookupByLibrary.simpleMessage("مرحبًا بعودتك"),
     "yourEmailVerified": MessageLookupByLibrary.simpleMessage(
       "تم التحقق من بريدك الإلكتروني.",

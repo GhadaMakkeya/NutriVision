@@ -12,6 +12,7 @@ import 'package:nutrivision/features/auth/presentation/views/forget_password_scr
 import 'package:nutrivision/features/auth/presentation/views/login_screen.dart';
 import 'package:nutrivision/features/auth/presentation/views/signup_screen.dart';
 import 'package:nutrivision/features/auth/presentation/views/verify_email_screen.dart';
+import 'package:nutrivision/features/main_layout/presentation/view/main_layout.dart';
 import 'package:nutrivision/features/onboarding/presentation/view/onboarding_screen.dart';
 import 'package:nutrivision/features/splash/presentation/view/splash_screen.dart';
 import 'package:nutrivision/features/test_screen.dart';
@@ -92,6 +93,10 @@ abstract class AppRouter {
         builder: (context, state) => TestScreen(),
       ),
       GoRoute(
+        path: Routes.mainNavScreen,
+        builder: (context, state) => MainLayoutPage(),
+        ),
+      GoRoute(
         path: Routes.addMealScreen,
         builder: (context, state) => const AddMealScreen(),
       ),
@@ -130,6 +135,14 @@ abstract class AppRouter {
 
 //to do edit test screen to main nav screen
 abstract final class AuthRoutePolicy {
+  static const _authPages = {
+    Routes.splashScreen,
+    Routes.onboardingScreen,
+    Routes.loginScreen,
+    Routes.signupScreen,
+    Routes.forgetPasswordScreen,
+  };
+
   static String? resolve({
     required String location,
     required bool authReady,
@@ -141,7 +154,7 @@ abstract final class AuthRoutePolicy {
     }
 
     if (!isSignedIn) {
-      return location == Routes.testScreen ||
+      return location == Routes.mainNavScreen ||
               location == Routes.verifyEmailScreen
           ? Routes.loginScreen
           : null;
@@ -153,7 +166,9 @@ abstract final class AuthRoutePolicy {
           : Routes.verifyEmailScreen;
     }
 
-    return location == Routes.testScreen ? null : Routes.testScreen;
+    return _authPages.contains(location) || location == Routes.verifyEmailScreen
+        ? Routes.mainNavScreen
+        : null;
   }
 }
 
