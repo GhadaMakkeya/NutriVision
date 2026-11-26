@@ -12,6 +12,7 @@ class AppButton extends StatelessWidget {
     this.variant = AppButtonVariant.primary,
     this.icon,
     this.svgIcon,
+    this.backgroundColor,
     this.textColor,
     this.isLoading = false,
     this.width = double.infinity,
@@ -25,6 +26,7 @@ class AppButton extends StatelessWidget {
   final AppButtonVariant variant;
   final IconData? icon;
   final Widget? svgIcon;
+  final Color? backgroundColor;
   final Color? textColor;
   final bool isLoading;
   final double width;
@@ -41,15 +43,18 @@ class AppButton extends StatelessWidget {
         ? (isDark ? colors.background : colors.text)
         : (isDark ? colors.primary100 : colors.primary700);
 
+    final effectiveBackgroundColor =
+        backgroundColor ?? (isPrimary ? colors.primary500 : colors.surface);
+
     return SizedBox(
       width: width,
       height: height.h,
       child: ElevatedButton(
         onPressed: isLoading ? null : onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: isPrimary ? colors.primary500 : colors.surface,
+          backgroundColor: effectiveBackgroundColor,
           disabledBackgroundColor: isPrimary
-              ? colors.primary500.withValues(alpha: 0.55)
+              ? effectiveBackgroundColor.withValues(alpha: 0.55)
               : colors.surface,
           foregroundColor: foregroundColor,
           side: isPrimary ? BorderSide.none : BorderSide(color: colors.border),
