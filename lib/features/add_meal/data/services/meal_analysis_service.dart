@@ -4,16 +4,23 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:mime/mime.dart';
 import 'package:nutrivision/core/config/app_config.dart';
+import 'package:nutrivision/core/error/failure_code.dart';
 import '../models/meal_analysis.dart';
 
 class MealAnalysisException implements Exception {
-  const MealAnalysisException(this.message, {this.statusCode});
+  const MealAnalysisException({
+    required this.code,
+    this.serverMessage,
+    this.statusCode,
+  });
 
-  final String message;
+  final FailureCode code;
+  final String? serverMessage;
   final int? statusCode;
 
   @override
-  String toString() => 'MealAnalysisException($statusCode): $message';
+  String toString() =>
+      'MealAnalysisException($code, statusCode: $statusCode, serverMessage: $serverMessage)';
 }
 
 class MealAnalysisService {
@@ -35,21 +42,25 @@ class MealAnalysisService {
     String? description,
     File? image,
   }) async {
-    final body = <String, dynamic>{};
-
     final trimmedDescription = description?.trim();
-    if (trimmedDescription != null && trimmedDescription.isNotEmpty) {
-      body['description'] = trimmedDescription;
+    final hasDescription =
+        trimmedDescription != null && trimmedDescription.isNotEmpty;
+    final hasImage = image != null;
+
+    if (!hasDescription && !hasImage) {
+      throw const MealAnalysisException(code: FailureCode.invalidInput);
+    }
+    if (hasDescription && hasImage) {
+      throw const MealAnalysisException(code: FailureCode.invalidInput);
     }
 
-    if (image != null) {
+    final body = <String, dynamic>{};
+    if (hasDescription) {
+      body['description'] = trimmedDescription;
+    } else if (hasImage) {
       final bytes = await image.readAsBytes();
       body['image_base64'] = base64Encode(bytes);
       body['image_mime'] = lookupMimeType(image.path) ?? 'image/jpeg';
-    }
-
-    if (body.isEmpty) {
-      throw const MealAnalysisException('Describe your meal or add a photo');
     }
 
     try {
@@ -62,15 +73,15 @@ class MealAnalysisService {
       if (data['success'] != true) {
         final serverMessage = _extractErrorMessage(data);
         throw MealAnalysisException(
-          serverMessage ?? 'Could not analyze this meal. Please try again.',
+          code: FailureCode.invalidResponse,
+          serverMessage: serverMessage,
           statusCode: response.statusCode,
         );
       }
 
       final mealRaw = data['meal'];
-      final mealMap = mealRaw is Map
-          ? Map<String, dynamic>.from(mealRaw)
-          : data;
+      final mealMap =
+          mealRaw is Map ? Map<String, dynamic>.from(mealRaw) : data;
 
       return MealAnalysis.fromJson(mealMap);
     } on MealAnalysisException {
@@ -78,13 +89,9 @@ class MealAnalysisService {
     } on DioException catch (e) {
       throw _mapDioException(e);
     } on FormatException {
-      throw const MealAnalysisException(
-        'Unexpected response from the server. Please try again.',
-      );
+      throw const MealAnalysisException(code: FailureCode.invalidResponse);
     } catch (_) {
-      throw const MealAnalysisException(
-        'Something went wrong. Please try again.',
-      );
+      throw const MealAnalysisException(code: FailureCode.unknown);
     }
   }
 
@@ -111,7 +118,7 @@ class MealAnalysisService {
       final msg = map?['message']?.toString().trim();
       if (msg != null && msg.isNotEmpty) return msg;
     } catch (_) {
-      // Ignore malformed error body
+      // Ignore malformed error body.
     }
     return null;
   }
@@ -124,47 +131,58 @@ class MealAnalysisService {
       case DioExceptionType.sendTimeout:
       case DioExceptionType.receiveTimeout:
         return MealAnalysisException(
-          'Request timed out. Please try again.',
+          code: FailureCode.timeout,
           statusCode: statusCode,
         );
       case DioExceptionType.connectionError:
       case DioExceptionType.badCertificate:
         return MealAnalysisException(
-          'No internet connection. Please check your network and try again.',
+          code: FailureCode.network,
           statusCode: statusCode,
         );
       case DioExceptionType.cancel:
         return MealAnalysisException(
-          'Request was cancelled.',
+          code: FailureCode.cancelled,
           statusCode: statusCode,
         );
       case DioExceptionType.badResponse:
         final serverMessage = _extractErrorMessage(e.response?.data);
-        if (serverMessage != null) {
-          return MealAnalysisException(serverMessage, statusCode: statusCode);
-        }
-        if (statusCode == 400) {
-          return const MealAnalysisException(
-            'Describe your meal or add a photo',
-            statusCode: 400,
-          );
-        }
-        if (statusCode != null && statusCode >= 500) {
+        return MealAnalysisException(
+          code: _mapStatusCode(statusCode),
+          serverMessage: serverMessage,
+          statusCode: statusCode,
+        );
+      case DioExceptionType.unknown:
+        if (e.error is SocketException) {
           return MealAnalysisException(
-            'Server is temporarily unavailable. Please try again.',
+            code: FailureCode.network,
             statusCode: statusCode,
           );
         }
         return MealAnalysisException(
-          'Request failed. Please try again.',
+          code: FailureCode.unknown,
           statusCode: statusCode,
         );
-      case DioExceptionType.unknown:
       case DioExceptionType.transformTimeout:
         return MealAnalysisException(
-          'Something went wrong. Please try again.',
+          code: FailureCode.unknown,
           statusCode: statusCode,
         );
     }
+  }
+
+  FailureCode _mapStatusCode(int? statusCode) {
+    if (statusCode == null) return FailureCode.invalidResponse;
+    return switch (statusCode) {
+      400 || 422 => FailureCode.validation,
+      401 => FailureCode.unauthorized,
+      403 => FailureCode.forbidden,
+      404 => FailureCode.notFound,
+      413 => FailureCode.payloadTooLarge,
+      429 => FailureCode.rateLimited,
+      502 || 503 || 504 => FailureCode.aiServiceUnavailable,
+      >= 500 && < 600 => FailureCode.server,
+      _ => FailureCode.unknown,
+    };
   }
 }

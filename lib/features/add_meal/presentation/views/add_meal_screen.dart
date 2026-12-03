@@ -5,10 +5,9 @@ import 'package:go_router/go_router.dart';
 import 'package:nutrivision/core/common/widgets/app_button.dart';
 import 'package:nutrivision/core/common/widgets/app_text_form_field.dart';
 import 'package:nutrivision/core/di/service_locator.dart';
+import 'package:nutrivision/core/error/failure_code.dart';
 import 'package:nutrivision/core/localization/failure_localization.dart';
 import 'package:nutrivision/core/routing/routes.dart';
-import 'package:nutrivision/core/theme/app_texts/app_text_styles.dart';
-import 'package:nutrivision/core/theme/theme_manager/theme_extensions.dart';
 import 'package:nutrivision/core/utils/app_snackbar.dart';
 import 'package:nutrivision/generated/l10n.dart';
 import '../cubit/add_meal_cubit.dart';
@@ -16,7 +15,8 @@ import '../cubit/add_meal_state.dart';
 import '../models/meal_result_args.dart';
 import '../widgets/add_meal_error_banner.dart';
 import '../widgets/image_picker_bottom_sheet.dart';
-import '../widgets/selected_image_preview.dart';
+import '../widgets/meal_image_input_section.dart';
+import '../widgets/meal_input_mode_selector.dart';
 
 class AddMealScreen extends StatelessWidget {
   const AddMealScreen({super.key});
@@ -69,15 +69,17 @@ class _AddMealViewState extends State<_AddMealView> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.customAppColors;
+    final strings = S.of(context);
 
-    return BlocListener<AddMealCubit, AddMealState>(
+    return BlocConsumer<AddMealCubit, AddMealState>(
       listener: (context, state) {
         if (state is AddMealSuccess) {
           final analysis = state.analysis;
           final imagePath = state.imagePath;
 
-          // Reset cubit state so navigating back doesn't re-trigger navigation
+          AppSnackBar.showSuccess(context, strings.mealAnalyzedSuccess);
+
+          // Reset cubit state so navigating back doesn't re-trigger navigation.
           context.read<AddMealCubit>().resetStateAfterNavigation();
 
           context.push(
@@ -87,124 +89,93 @@ class _AddMealViewState extends State<_AddMealView> {
               imagePath: imagePath,
             ),
           );
-        } else if (state is AddMealNotFood) {
-          AppSnackBar.showInfo(
-            context,
-            'No food detected, try another photo',
-          );
         } else if (state is AddMealFailure) {
           AppSnackBar.showError(
             context,
             state.failure.customMessage ??
-                state.failure.code.localizedMessage(S.of(context)),
+                state.failure.code.localizedMessage(strings),
           );
         }
       },
-      child: BlocBuilder<AddMealCubit, AddMealState>(
-        builder: (context, state) {
-          final cubit = context.read<AddMealCubit>();
-          final isLoading = state is AddMealLoading;
-          final imagePath = cubit.currentImagePath;
-          final hasImage = imagePath != null && imagePath.trim().isNotEmpty;
-          final isAnalyzeEnabled = !isLoading;
+      builder: (context, state) {
+        final cubit = context.read<AddMealCubit>();
+        final isLoading = state is AddMealLoading;
+        final inputMethod = state.inputMethod;
+        final imagePath = state.imagePath;
+        final canPop = GoRouter.maybeOf(context)?.canPop() ??
+            Navigator.of(context).canPop();
 
-          return Scaffold(
-            backgroundColor: colors.background,
-            appBar: AppBar(
-              backgroundColor: Colors.transparent,
-              elevation: 0,
-              centerTitle: true,
-              leading: IconButton(
-                icon: Icon(
-                  Icons.arrow_back_ios_new,
-                  size: 20.r,
-                  color: colors.primary900,
-                ),
-                onPressed: () => context.pop(),
-              ),
-              title: Text(
-                'Add Meal',
-                style: AppTextStyles.font18SemiBold.copyWith(
-                  color: colors.primary900,
-                ),
-              ),
-            ),
-            body: SafeArea(
-              child: SingleChildScrollView(
-                padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
+        return Scaffold(
+          appBar: AppBar(
+            automaticallyImplyLeading: false,
+            leading: canPop
+                ? BackButton(
+                    onPressed: () {
+                      final router = GoRouter.maybeOf(context);
+                      if (router != null && router.canPop()) {
+                        router.pop();
+                      } else {
+                        Navigator.of(context).maybePop();
+                      }
+                    },
+                  )
+                : null,
+            title: Text(strings.addMealTitle),
+          ),
+          body: SafeArea(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  MealInputModeSelector(
+                    selectedMethod: inputMethod,
+                    isEnabled: !isLoading,
+                    onChanged: cubit.selectInputMethod,
+                  ),
+                  SizedBox(height: 20.h),
+                  if (inputMethod == MealInputMethod.text)
                     AppTextFormField(
-                      label: 'Describe your meal',
-                      hintText: '(e.g. grilled chicken with rice and vegetables)',
+                      label: strings.describeMealLabel,
+                      hintText: strings.describeMealHint,
                       controller: _descriptionController,
                       maxLines: 4,
                       enabled: !isLoading,
+                      onChanged: (_) => cubit.clearValidationError(),
+                    )
+                  else
+                    MealImageInputSection(
+                      imagePath: imagePath,
+                      isEnabled: !isLoading,
+                      onPickImage: _showPickerBottomSheet,
+                      onRemoveImage: cubit.removeImage,
                     ),
-                    if (hasImage) ...[
-                      SizedBox(height: 16.h),
-                      SelectedImagePreview(
-                        imagePath: imagePath,
-                        isEnabled: !isLoading,
-                        onRemove: () => cubit.removeImage(),
-                      ),
-                    ],
-                    if (state is AddMealFailure) ...[
-                      SizedBox(height: 14.h),
-                      AddMealErrorBanner(
-                        message: state.failure.customMessage ??
-                            state.failure.code.localizedMessage(S.of(context)),
-                        onRetry: _submit,
-                      ),
-                    ],
-                    SizedBox(height: 20.h),
-                    AppButton(
-                      label: 'Analyze with AI',
-                      variant: AppButtonVariant.primary,
-                      isLoading: isLoading,
-                      onPressed: isAnalyzeEnabled ? _submit : null,
-                    ),
+                  if (state is AddMealFailure) ...[
                     SizedBox(height: 14.h),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Divider(
-                            color: colors.divider,
-                            thickness: 1,
-                          ),
-                        ),
-                        Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 12.w),
-                          child: Text(
-                            'or',
-                            style: AppTextStyles.font14Regular.copyWith(
-                              color: colors.muted,
-                            ),
-                          ),
-                        ),
-                        Expanded(
-                          child: Divider(
-                            color: colors.divider,
-                            thickness: 1,
-                          ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 14.h),
-                    AppButton(
-                      label: 'Scan Image',
-                      variant: AppButtonVariant.secondary,
-                      icon: Icons.camera_alt_outlined,
-                      onPressed: isLoading ? null : _showPickerBottomSheet,
+                    AddMealErrorBanner(
+                      message: state.failure.customMessage ??
+                          state.failure.code.localizedMessage(strings),
+                      onRetry: state.failure.code ==
+                                  FailureCode.mealDescriptionRequired ||
+                              state.failure.code ==
+                                  FailureCode.mealImageRequired
+                          ? null
+                          : _submit,
                     ),
                   ],
-                ),
+                  SizedBox(height: 24.h),
+                  AppButton(
+                    label: strings.analyzeWithAi,
+                    variant: AppButtonVariant.primary,
+                    isLoading: isLoading,
+                    onPressed: isLoading ? null : _submit,
+                  ),
+                ],
               ),
             ),
-          );
-        },
-      ),
+          ),
+        );
+      },
     );
   }
 }

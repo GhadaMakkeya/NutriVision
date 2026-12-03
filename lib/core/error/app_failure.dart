@@ -50,7 +50,9 @@ final class AppFailure extends Equatable {
         FailureCode.invalidInput =>
           'Please check your input.',
         FailureCode.mealImageRequired =>
-          'Please select a meal image first. An image is required along with the description to analyze your meal.',
+          'Please select or take a meal photo first.',
+        FailureCode.mealDescriptionRequired =>
+          'Please describe your meal before analyzing.',
         FailureCode.payloadTooLarge => 'The file is too large.',
         FailureCode.server =>
           'Server error. Please try again later.',

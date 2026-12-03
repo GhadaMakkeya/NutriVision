@@ -2,52 +2,57 @@ import 'package:equatable/equatable.dart';
 import 'package:nutrivision/core/error/app_failure.dart';
 import '../../data/models/meal_analysis.dart';
 
+enum MealInputMethod { text, image }
+
 sealed class AddMealState extends Equatable {
-  const AddMealState();
+  const AddMealState({
+    required this.inputMethod,
+    this.imagePath,
+  });
+
+  final MealInputMethod inputMethod;
+  final String? imagePath;
 
   @override
-  List<Object?> get props => [];
+  List<Object?> get props => [inputMethod, imagePath];
 }
 
 final class AddMealInitial extends AddMealState {
-  const AddMealInitial();
-}
-
-final class AddMealImageSelected extends AddMealState {
-  const AddMealImageSelected(this.imagePath);
-
-  final String imagePath;
-
-  @override
-  List<Object?> get props => [imagePath];
+  const AddMealInitial({
+    super.inputMethod = MealInputMethod.text,
+    super.imagePath,
+  });
 }
 
 final class AddMealLoading extends AddMealState {
-  const AddMealLoading();
+  const AddMealLoading({
+    required super.inputMethod,
+    super.imagePath,
+  });
 }
 
 final class AddMealSuccess extends AddMealState {
   const AddMealSuccess({
+    required super.inputMethod,
     required this.analysis,
-    this.imagePath,
+    super.imagePath,
   });
 
   final MealAnalysis analysis;
-  final String? imagePath;
 
   @override
-  List<Object?> get props => [analysis, imagePath];
-}
-
-final class AddMealNotFood extends AddMealState {
-  const AddMealNotFood();
+  List<Object?> get props => [inputMethod, imagePath, analysis];
 }
 
 final class AddMealFailure extends AddMealState {
-  const AddMealFailure(this.failure);
+  const AddMealFailure({
+    required super.inputMethod,
+    required this.failure,
+    super.imagePath,
+  });
 
   final AppFailure failure;
 
   @override
-  List<Object?> get props => [failure];
+  List<Object?> get props => [inputMethod, imagePath, failure];
 }

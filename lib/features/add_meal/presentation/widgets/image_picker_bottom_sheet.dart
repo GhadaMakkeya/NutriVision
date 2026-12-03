@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:nutrivision/core/theme/app_texts/app_text_styles.dart';
 import 'package:nutrivision/core/theme/theme_manager/theme_extensions.dart';
+import 'package:nutrivision/generated/l10n.dart';
 
 class ImagePickerBottomSheet extends StatelessWidget {
   const ImagePickerBottomSheet({
@@ -31,6 +31,8 @@ class ImagePickerBottomSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.customAppColors;
+    final theme = Theme.of(context);
+    final strings = S.of(context);
 
     return SafeArea(
       child: Padding(
@@ -48,16 +50,13 @@ class ImagePickerBottomSheet extends StatelessWidget {
             ),
             SizedBox(height: 16.h),
             Text(
-              'Select Image Source',
-              style: AppTextStyles.font16SemiBold.copyWith(color: colors.text),
+              strings.selectImageSource,
+              style: theme.textTheme.titleMedium,
             ),
             SizedBox(height: 16.h),
             ListTile(
               leading: Icon(Icons.camera_alt_outlined, color: colors.primary600),
-              title: Text(
-                'Take Photo',
-                style: AppTextStyles.font14Medium.copyWith(color: colors.text),
-              ),
+              title: Text(strings.takePhoto),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12.r),
               ),
@@ -68,11 +67,9 @@ class ImagePickerBottomSheet extends StatelessWidget {
             ),
             SizedBox(height: 8.h),
             ListTile(
-              leading: Icon(Icons.photo_library_outlined, color: colors.primary600),
-              title: Text(
-                'Choose from Gallery',
-                style: AppTextStyles.font14Medium.copyWith(color: colors.text),
-              ),
+              leading:
+                  Icon(Icons.photo_library_outlined, color: colors.primary600),
+              title: Text(strings.chooseFromGallery),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12.r),
               ),

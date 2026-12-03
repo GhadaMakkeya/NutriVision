@@ -22,26 +22,26 @@ class AddMealRepositoryImpl implements AddMealRepository {
         description != null && description.trim().isNotEmpty;
 
     if (!hasImage && !hasDescription) {
-      return const Err(
-        AppFailure(
-          code: FailureCode.invalidInput,
-          customMessage: 'Describe your meal or add a photo',
-        ),
-      );
+      return const Err(AppFailure(code: FailureCode.invalidInput));
+    }
+
+    // Enforce one input method per request.
+    if (hasImage && hasDescription) {
+      return const Err(AppFailure(code: FailureCode.invalidInput));
     }
 
     try {
       final result = await _service.analyze(
-        description: hasDescription ? description : null,
+        description: hasDescription ? description.trim() : null,
         image: hasImage ? File(imagePath) : null,
       );
       return Success(result);
     } on MealAnalysisException catch (e) {
       return Err(
         AppFailure(
-          code: _mapStatusCode(e.statusCode),
+          code: e.code,
           statusCode: e.statusCode,
-          customMessage: e.message,
+          customMessage: e.serverMessage,
         ),
       );
     } catch (e) {
@@ -49,15 +49,8 @@ class AddMealRepositoryImpl implements AddMealRepository {
         AppFailure(
           code: FailureCode.unknown,
           debugDetails: e.toString(),
-          customMessage: 'Something went wrong. Please try again.',
         ),
       );
     }
-  }
-
-  FailureCode _mapStatusCode(int? statusCode) {
-    if (statusCode == 400) return FailureCode.validation;
-    if (statusCode != null && statusCode >= 500) return FailureCode.server;
-    return FailureCode.unknown;
   }
 }

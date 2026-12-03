@@ -22,6 +22,7 @@ enum FailureCode {
   notConfigured,
   invalidInput,
   mealImageRequired,
+  mealDescriptionRequired,
 
   // Authentication
   emailAlreadyInUse,
@@ -65,6 +66,7 @@ extension FailureCodeMessageKey on FailureCode {
         FailureCode.notConfigured => 'errors.notConfigured',
         FailureCode.invalidInput => 'errors.invalidInput',
         FailureCode.mealImageRequired => 'errors.mealImageRequired',
+        FailureCode.mealDescriptionRequired => 'errors.mealDescriptionRequired',
 
         // Authentication
         FailureCode.emailAlreadyInUse => 'errors.emailAlreadyInUse',

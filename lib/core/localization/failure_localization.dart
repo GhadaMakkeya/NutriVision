@@ -18,6 +18,7 @@ extension FailureCodeLocalization on FailureCode {
     FailureCode.notConfigured => strings.errorNotConfigured,
     FailureCode.invalidInput => strings.errorInvalidInput,
     FailureCode.mealImageRequired => strings.errorMealImageRequired,
+    FailureCode.mealDescriptionRequired => strings.errorMealDescriptionRequired,
     FailureCode.emailAlreadyInUse => strings.errorEmailAlreadyInUse,
     FailureCode.invalidEmail => strings.errorInvalidEmail,
     FailureCode.weakPassword => strings.errorWeakPassword,

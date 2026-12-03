@@ -236,9 +236,9 @@ Future<void> showFullscreenMealImage(
                 ),
               ),
             ),
-            Positioned(
+            PositionedDirectional(
               top: 12.h,
-              right: 12.w,
+              end: 12.w,
               child: IconButton(
                 onPressed: () => Navigator.of(dialogContext).pop(),
                 style: IconButton.styleFrom(

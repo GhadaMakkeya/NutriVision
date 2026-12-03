@@ -34,7 +34,7 @@ class MealAnalysis extends Equatable {
     final alternativesRaw = json['alternatives'];
 
     return MealAnalysis(
-      name: _parseString(json['name'], fallback: 'Analyzed Meal'),
+      name: _parseString(json['name']),
       calories: _parseNum(json['calories']),
       healthLabel: _parseString(json['health_label']),
       imageQuery: _parseString(json['image_query']),

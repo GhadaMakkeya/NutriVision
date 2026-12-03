@@ -3,8 +3,9 @@ import 'package:nutrivision/core/config/app_config.dart';
 
 /// Fetches and caches meal photo URLs from the Pexels API by search query.
 class PexelsImageService {
-  PexelsImageService({Dio? dio})
-      : _dio = dio ??
+  PexelsImageService({Dio? dio, String? apiKey})
+      : _apiKey = apiKey ?? pexelsApiKey,
+        _dio = dio ??
             Dio(
               BaseOptions(
                 baseUrl: 'https://api.pexels.com/v1',
@@ -14,11 +15,12 @@ class PexelsImageService {
             );
 
   final Dio _dio;
+  final String _apiKey;
   final Map<String, String?> _cache = {};
 
   Future<String?> fetchImageUrl(String query) async {
     final normalized = query.trim().toLowerCase();
-    if (normalized.isEmpty || pexelsApiKey.trim().isEmpty) {
+    if (normalized.isEmpty || _apiKey.trim().isEmpty) {
       return null;
     }
 
@@ -35,7 +37,7 @@ class PexelsImageService {
         },
         options: Options(
           headers: {
-            'Authorization': pexelsApiKey.trim(),
+            'Authorization': _apiKey.trim(),
           },
         ),
       );

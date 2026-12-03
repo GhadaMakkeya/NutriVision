@@ -20,27 +20,57 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'ar';
 
-  static String m0(email) => "تم تسجيل الدخول باسم ${email}";
+  static String m0(value) => "${value} سعرة";
 
-  static String m1(count) =>
+  static String m1(grams, percent) => "${grams} جم (${percent}%)";
+
+  static String m2(value) => "${value} جم";
+
+  static String m3(email) => "تم تسجيل الدخول باسم ${email}";
+
+  static String m4(count) =>
       "${Intl.plural(count, zero: 'يجب أن يكون الطول أقل من صفر أحرف', one: 'يجب أن يكون الطول أقل من حرف واحد', two: 'يجب أن يكون الطول أقل من حرفين', few: 'يجب أن يكون الطول أقل من ${count} أحرف', many: 'يجب أن يكون الطول أقل من ${count} حرفًا', other: 'يجب أن يكون الطول أقل من ${count} حرف')}";
 
-  static String m2(count) =>
+  static String m5(count) =>
       "${Intl.plural(count, zero: 'يجب ألا يقل الطول عن صفر أحرف', one: 'يجب أن يتكون من حرف واحد على الأقل', two: 'يجب أن يتكون من حرفين على الأقل', few: 'يجب أن يتكون من ${count} أحرف على الأقل', many: 'يجب أن يتكون من ${count} حرفًا على الأقل', other: 'يجب أن يتكون من ${count} حرف على الأقل')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "addMealTitle": MessageLookupByLibrary.simpleMessage("إضافة وجبة"),
+    "aiAdviceTitle": MessageLookupByLibrary.simpleMessage(
+      "نصائح الذكاء الاصطناعي",
+    ),
+    "aiAnalysisResultTitle": MessageLookupByLibrary.simpleMessage(
+      "نتيجة التحليل الذكي",
+    ),
     "alreadyHaveAccount": MessageLookupByLibrary.simpleMessage(
       "لديك حساب بالفعل؟",
+    ),
+    "analyzeWithAi": MessageLookupByLibrary.simpleMessage(
+      "تحليل بالذكاء الاصطناعي",
     ),
     "appName": MessageLookupByLibrary.simpleMessage("NutriVision"),
     "backToLogin": MessageLookupByLibrary.simpleMessage(
       "العودة إلى تسجيل الدخول",
     ),
+    "caloriesWithUnit": m0,
+    "carbsLabel": MessageLookupByLibrary.simpleMessage("الكربوهيدرات"),
+    "changePhoto": MessageLookupByLibrary.simpleMessage("تغيير الصورة"),
+    "chooseFromGallery": MessageLookupByLibrary.simpleMessage(
+      "الاختيار من المعرض",
+    ),
     "continueWithGoogle": MessageLookupByLibrary.simpleMessage(
       "المتابعة باستخدام Google",
     ),
     "createAccount": MessageLookupByLibrary.simpleMessage("إنشاء حساب"),
+    "defaultMealName": MessageLookupByLibrary.simpleMessage("وجبة محللة"),
+    "describeMealHint": MessageLookupByLibrary.simpleMessage(
+      "(مثال: دجاج مشوي مع أرز وخضروات)",
+    ),
+    "describeMealLabel": MessageLookupByLibrary.simpleMessage("صف وجبتك"),
+    "detailedNutritionTitle": MessageLookupByLibrary.simpleMessage(
+      "التغذية التفصيلية",
+    ),
     "dontHaveAccount": MessageLookupByLibrary.simpleMessage("ليس لديك حساب؟"),
     "emailAddress": MessageLookupByLibrary.simpleMessage("البريد الإلكتروني"),
     "emailHint": MessageLookupByLibrary.simpleMessage("you@example.com"),
@@ -97,8 +127,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "errorInvalidVerificationCode": MessageLookupByLibrary.simpleMessage(
       "رمز التحقق غير صالح.",
     ),
+    "errorMealDescriptionRequired": MessageLookupByLibrary.simpleMessage(
+      "يرجى وصف وجبتك قبل التحليل.",
+    ),
     "errorMealImageRequired": MessageLookupByLibrary.simpleMessage(
-      "يرجى اختيار صورة الوجبة أولًا. الصورة مطلوبة مع الوصف لتحليل وجبتك.",
+      "يرجى اختيار صورة للوجبة أو التقاطها أولًا.",
     ),
     "errorNetwork": MessageLookupByLibrary.simpleMessage(
       "لا يوجد اتصال بالإنترنت. حاول مرة أخرى.",
@@ -136,6 +169,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "errorWeakPassword": MessageLookupByLibrary.simpleMessage(
       "اختر كلمة مرور أقوى.",
     ),
+    "fatLabel": MessageLookupByLibrary.simpleMessage("الدهون"),
     "forgotPassword": MessageLookupByLibrary.simpleMessage(
       "هل نسيت كلمة المرور؟",
     ),
@@ -148,6 +182,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "fullName": MessageLookupByLibrary.simpleMessage("الاسم الكامل"),
     "fullNameHint": MessageLookupByLibrary.simpleMessage("أدخل اسمك"),
     "getStarted": MessageLookupByLibrary.simpleMessage("ابدأ الآن"),
+    "gramsWithPercent": m1,
+    "gramsWithUnit": m2,
+    "healthScoreTitle": MessageLookupByLibrary.simpleMessage("مؤشر الصحة"),
+    "healthyAlternativesTitle": MessageLookupByLibrary.simpleMessage(
+      "بدائل صحية",
+    ),
     "hidePassword": MessageLookupByLibrary.simpleMessage("إخفاء كلمة المرور"),
     "languageArabic": MessageLookupByLibrary.simpleMessage("العربية"),
     "languageEnglish": MessageLookupByLibrary.simpleMessage("English"),
@@ -157,7 +197,29 @@ class MessageLookup extends MessageLookupByLibrary {
       "سجّل الدخول لمواصلة رحلتك نحو حياة صحية",
     ),
     "logout": MessageLookupByLibrary.simpleMessage("تسجيل الخروج"),
+    "mealAnalyzedSuccess": MessageLookupByLibrary.simpleMessage(
+      "تم تحليل الوجبة بنجاح.",
+    ),
+    "mealDetailsTitle": MessageLookupByLibrary.simpleMessage("تفاصيل الوجبة"),
+    "mealInputImageTab": MessageLookupByLibrary.simpleMessage("صورة الوجبة"),
+    "mealInputTextTab": MessageLookupByLibrary.simpleMessage("وصف الوجبة"),
+    "mealPhotoPromptSubtitle": MessageLookupByLibrary.simpleMessage(
+      "اختر صورة واضحة لوجبتك للحصول على تحليل غذائي دقيق بالذكاء الاصطناعي.",
+    ),
+    "mealPhotoPromptTitle": MessageLookupByLibrary.simpleMessage(
+      "ارفع صورة للوجبة أو التقطها",
+    ),
     "next": MessageLookupByLibrary.simpleMessage("التالي"),
+    "noAnalysisData": MessageLookupByLibrary.simpleMessage(
+      "لا توجد بيانات تحليل متاحة.",
+    ),
+    "noMealDetails": MessageLookupByLibrary.simpleMessage(
+      "لا توجد تفاصيل متاحة للوجبة.",
+    ),
+    "notesHint": MessageLookupByLibrary.simpleMessage(
+      "أضف ملاحظة (اختياري)...",
+    ),
+    "notesLabel": MessageLookupByLibrary.simpleMessage("ملاحظات"),
     "onboardingOneDescription": MessageLookupByLibrary.simpleMessage(
       "صِف وجبتك ببساطة لتحصل على تحليل فوري واقتراحات لبدائل صحية.",
     ),
@@ -179,18 +241,27 @@ class MessageLookup extends MessageLookupByLibrary {
     "or": MessageLookupByLibrary.simpleMessage("أو"),
     "password": MessageLookupByLibrary.simpleMessage("كلمة المرور"),
     "passwordHint": MessageLookupByLibrary.simpleMessage("أدخل كلمة المرور"),
+    "proteinLabel": MessageLookupByLibrary.simpleMessage("البروتين"),
+    "removePhoto": MessageLookupByLibrary.simpleMessage("إزالة الصورة"),
     "resendVerificationLink": MessageLookupByLibrary.simpleMessage(
       "إعادة إرسال رابط التحقق",
     ),
     "resetLinkSent": MessageLookupByLibrary.simpleMessage(
       "إذا كان هذا البريد مسجلًا، فسيتم إرسال رابط إعادة التعيين.",
     ),
+    "retry": MessageLookupByLibrary.simpleMessage("إعادة المحاولة"),
+    "saveChanges": MessageLookupByLibrary.simpleMessage("حفظ التغييرات"),
+    "saveMeal": MessageLookupByLibrary.simpleMessage("حفظ الوجبة"),
+    "scanImage": MessageLookupByLibrary.simpleMessage("اختيار صورة"),
+    "selectImageSource": MessageLookupByLibrary.simpleMessage(
+      "اختر مصدر الصورة",
+    ),
     "sendResetLink": MessageLookupByLibrary.simpleMessage(
       "إرسال رابط إعادة التعيين",
     ),
     "showPassword": MessageLookupByLibrary.simpleMessage("إظهار كلمة المرور"),
     "signUp": MessageLookupByLibrary.simpleMessage("إنشاء حساب"),
-    "signedInAs": m0,
+    "signedInAs": m3,
     "signedInSuccessfully": MessageLookupByLibrary.simpleMessage(
       "تم تسجيل الدخول بنجاح.",
     ),
@@ -201,6 +272,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "splashTagline": MessageLookupByLibrary.simpleMessage(
       "غذاء أفضل\nحياة أكثر إشراقًا",
     ),
+    "takePhoto": MessageLookupByLibrary.simpleMessage("التقاط صورة"),
     "testScreenTitle": MessageLookupByLibrary.simpleMessage("شاشة الاختبار"),
     "unknownUser": MessageLookupByLibrary.simpleMessage("مستخدم"),
     "useAnotherAccount": MessageLookupByLibrary.simpleMessage(
@@ -212,8 +284,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "validationInvalidEmail": MessageLookupByLibrary.simpleMessage(
       "البريد الإلكتروني غير صالح",
     ),
-    "validationMaxLength": m1,
-    "validationMinLength": m2,
+    "validationMaxLength": m4,
+    "validationMinLength": m5,
     "validationNumber": MessageLookupByLibrary.simpleMessage(
       "يجب أن تحتوي كلمة المرور على رقم واحد على الأقل",
     ),
@@ -235,6 +307,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "verifyEmailTitle": MessageLookupByLibrary.simpleMessage(
       "تحقق من بريدك الإلكتروني",
     ),
+    "viewFullImage": MessageLookupByLibrary.simpleMessage("عرض الصورة كاملة"),
     "welcomeBack": MessageLookupByLibrary.simpleMessage("مرحبًا بعودتك"),
     "yourEmailVerified": MessageLookupByLibrary.simpleMessage(
       "تم التحقق من بريدك الإلكتروني.",
