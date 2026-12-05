@@ -154,5 +154,27 @@
   "errorCredentialAlreadyInUse": "This sign-in credential is already associated with another account.",
   "errorInvalidVerificationCode": "The verification code is invalid.",
   "errorExpiredActionCode": "This verification link has expired.",
-  "errorUnknown": "Something went wrong. Please try again."
+  "errorUnknown": "Something went wrong. Please try again.",
+
+
+
+
+  "goodMorning": "Good morning",
+  "homeSubtitle": "Small steps make big changes.",
+  "searchHint": "Search for meals, recipes or nutrients...",
+  "todaysCalories": "Today's Calories",
+  "kcal": "kcal",
+  "protein": "Protein",
+  "carbs": "Carbs",
+  "fat": "Fat",
+  "quickActions": "Quick Actions",
+  "addMeal": "Add Meal",
+  "aiAnalysis": "AI Analysis",
+  "healthyAlternatives": "Healthy Alternatives",
+  "recentMeals": "Recent Meals",
+  "viewAll": "View All",
+  "navHome": "Home",
+  "navHistory": "History",
+  "navCharts": "Charts",
+  "navProfile": "Profile"
 }

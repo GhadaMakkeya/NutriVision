@@ -77,7 +77,7 @@ class _SignupScreenState extends State<SignupScreen> {
               context,
               S.of(context).signedInSuccessfully,
             );
-            context.go(Routes.testScreen);
+            context.go(Routes.mainNavScreen);
           default:
             break;
         }

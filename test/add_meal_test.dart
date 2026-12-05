@@ -454,6 +454,10 @@ void main() {
       expect(find.text(enStrings.errorMealDescriptionRequired), findsWidgets);
       expect(find.text(enStrings.retry), findsNothing);
 
+      // Wait for the top snackbar to dismiss before tapping the tab
+      await tester.pump(const Duration(seconds: 4));
+      await tester.pumpAndSettle();
+
       // Switch to image mode, tap Analyze without photo -> local validation, no Retry button
       await tester.tap(find.text(enStrings.mealInputImageTab));
       await tester.pumpAndSettle();
@@ -461,6 +465,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text(enStrings.errorMealImageRequired), findsWidgets);
       expect(find.text(enStrings.retry), findsNothing);
+
+      // Wait for the top snackbar to dismiss before tapping the tab
+      await tester.pump(const Duration(seconds: 4));
+      await tester.pumpAndSettle();
 
       // Simulate network failure in text mode -> Retry button appears
       repo.nextResult = const Err(AppFailure(code: FailureCode.network));
@@ -661,5 +669,16 @@ void main() {
     expect(parsed.alternatives.single.name, 'Legacy Alt');
     expect(parsed.alternatives.single.healthScore, 0);
     expect(parsed.alternatives.single.advice, isEmpty);
+
+
+
+
+
+
+
+
+
+
+
   });
 }

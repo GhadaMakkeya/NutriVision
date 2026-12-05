@@ -36,8 +36,10 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "addMeal": MessageLookupByLibrary.simpleMessage("Add Meal"),
     "addMealTitle": MessageLookupByLibrary.simpleMessage("Add Meal"),
     "aiAdviceTitle": MessageLookupByLibrary.simpleMessage("AI Advice"),
+    "aiAnalysis": MessageLookupByLibrary.simpleMessage("AI Analysis"),
     "aiAnalysisResultTitle": MessageLookupByLibrary.simpleMessage(
       "AI Analysis Result",
     ),
@@ -48,6 +50,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "appName": MessageLookupByLibrary.simpleMessage("NutriVision"),
     "backToLogin": MessageLookupByLibrary.simpleMessage("Back to log in"),
     "caloriesWithUnit": m0,
+    "carbs": MessageLookupByLibrary.simpleMessage("Carbs"),
     "carbsLabel": MessageLookupByLibrary.simpleMessage("Carbs"),
     "changePhoto": MessageLookupByLibrary.simpleMessage("Change Photo"),
     "chooseFromGallery": MessageLookupByLibrary.simpleMessage(
@@ -165,6 +168,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "errorWeakPassword": MessageLookupByLibrary.simpleMessage(
       "Please choose a stronger password.",
     ),
+    "fat": MessageLookupByLibrary.simpleMessage("Fat"),
     "fatLabel": MessageLookupByLibrary.simpleMessage("Fat"),
     "forgotPassword": MessageLookupByLibrary.simpleMessage("Forgot Password?"),
     "forgotPasswordSubtitle": MessageLookupByLibrary.simpleMessage(
@@ -176,13 +180,21 @@ class MessageLookup extends MessageLookupByLibrary {
     "fullName": MessageLookupByLibrary.simpleMessage("Full Name"),
     "fullNameHint": MessageLookupByLibrary.simpleMessage("Enter your name"),
     "getStarted": MessageLookupByLibrary.simpleMessage("Get Started"),
+    "goodMorning": MessageLookupByLibrary.simpleMessage("Good morning"),
     "gramsWithPercent": m1,
     "gramsWithUnit": m2,
     "healthScoreTitle": MessageLookupByLibrary.simpleMessage("Health Score"),
+    "healthyAlternatives": MessageLookupByLibrary.simpleMessage(
+      "Healthy Alternatives",
+    ),
     "healthyAlternativesTitle": MessageLookupByLibrary.simpleMessage(
       "Healthy Alternatives",
     ),
     "hidePassword": MessageLookupByLibrary.simpleMessage("Hide password"),
+    "homeSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Small steps make big changes.",
+    ),
+    "kcal": MessageLookupByLibrary.simpleMessage("kcal"),
     "languageArabic": MessageLookupByLibrary.simpleMessage("العربية"),
     "languageEnglish": MessageLookupByLibrary.simpleMessage("English"),
     "languageLabel": MessageLookupByLibrary.simpleMessage("Language"),
@@ -203,6 +215,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "mealPhotoPromptTitle": MessageLookupByLibrary.simpleMessage(
       "Upload or take a meal photo",
     ),
+    "navCharts": MessageLookupByLibrary.simpleMessage("Charts"),
+    "navHistory": MessageLookupByLibrary.simpleMessage("History"),
+    "navHome": MessageLookupByLibrary.simpleMessage("Home"),
+    "navProfile": MessageLookupByLibrary.simpleMessage("Profile"),
     "next": MessageLookupByLibrary.simpleMessage("Next"),
     "noAnalysisData": MessageLookupByLibrary.simpleMessage(
       "No analysis data available.",
@@ -235,7 +251,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "or": MessageLookupByLibrary.simpleMessage("OR"),
     "password": MessageLookupByLibrary.simpleMessage("Password"),
     "passwordHint": MessageLookupByLibrary.simpleMessage("Enter password"),
+    "protein": MessageLookupByLibrary.simpleMessage("Protein"),
     "proteinLabel": MessageLookupByLibrary.simpleMessage("Protein"),
+    "quickActions": MessageLookupByLibrary.simpleMessage("Quick Actions"),
+    "recentMeals": MessageLookupByLibrary.simpleMessage("Recent Meals"),
     "removePhoto": MessageLookupByLibrary.simpleMessage("Remove photo"),
     "resendVerificationLink": MessageLookupByLibrary.simpleMessage(
       "Resend verification link",
@@ -247,6 +266,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "saveChanges": MessageLookupByLibrary.simpleMessage("Save Changes"),
     "saveMeal": MessageLookupByLibrary.simpleMessage("Save Meal"),
     "scanImage": MessageLookupByLibrary.simpleMessage("Scan Image"),
+    "searchHint": MessageLookupByLibrary.simpleMessage(
+      "Search for meals, recipes or nutrients...",
+    ),
     "selectImageSource": MessageLookupByLibrary.simpleMessage(
       "Select Image Source",
     ),
@@ -266,6 +288,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "takePhoto": MessageLookupByLibrary.simpleMessage("Take Photo"),
     "testScreenTitle": MessageLookupByLibrary.simpleMessage("Test Screen"),
+    "todaysCalories": MessageLookupByLibrary.simpleMessage("Today\'s Calories"),
     "unknownUser": MessageLookupByLibrary.simpleMessage("user"),
     "useAnotherAccount": MessageLookupByLibrary.simpleMessage(
       "Use another account",
@@ -299,6 +322,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "verifyEmailTitle": MessageLookupByLibrary.simpleMessage(
       "Verify your email",
     ),
+    "viewAll": MessageLookupByLibrary.simpleMessage("View All"),
     "viewFullImage": MessageLookupByLibrary.simpleMessage("View full image"),
     "welcomeBack": MessageLookupByLibrary.simpleMessage("Welcome Back"),
     "yourEmailVerified": MessageLookupByLibrary.simpleMessage(

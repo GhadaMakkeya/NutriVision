@@ -36,9 +36,13 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "addMeal": MessageLookupByLibrary.simpleMessage("إضافة وجبة"),
     "addMealTitle": MessageLookupByLibrary.simpleMessage("إضافة وجبة"),
     "aiAdviceTitle": MessageLookupByLibrary.simpleMessage(
       "نصائح الذكاء الاصطناعي",
+    ),
+    "aiAnalysis": MessageLookupByLibrary.simpleMessage(
+      "تحليل بالذكاء الاصطناعي",
     ),
     "aiAnalysisResultTitle": MessageLookupByLibrary.simpleMessage(
       "نتيجة التحليل الذكي",
@@ -54,6 +58,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "العودة إلى تسجيل الدخول",
     ),
     "caloriesWithUnit": m0,
+    "carbs": MessageLookupByLibrary.simpleMessage("الكربوهيدرات"),
     "carbsLabel": MessageLookupByLibrary.simpleMessage("الكربوهيدرات"),
     "changePhoto": MessageLookupByLibrary.simpleMessage("تغيير الصورة"),
     "chooseFromGallery": MessageLookupByLibrary.simpleMessage(
@@ -169,6 +174,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "errorWeakPassword": MessageLookupByLibrary.simpleMessage(
       "اختر كلمة مرور أقوى.",
     ),
+    "fat": MessageLookupByLibrary.simpleMessage("الدهون"),
     "fatLabel": MessageLookupByLibrary.simpleMessage("الدهون"),
     "forgotPassword": MessageLookupByLibrary.simpleMessage(
       "هل نسيت كلمة المرور؟",
@@ -182,13 +188,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "fullName": MessageLookupByLibrary.simpleMessage("الاسم الكامل"),
     "fullNameHint": MessageLookupByLibrary.simpleMessage("أدخل اسمك"),
     "getStarted": MessageLookupByLibrary.simpleMessage("ابدأ الآن"),
+    "goodMorning": MessageLookupByLibrary.simpleMessage("صباح الخير"),
     "gramsWithPercent": m1,
     "gramsWithUnit": m2,
     "healthScoreTitle": MessageLookupByLibrary.simpleMessage("مؤشر الصحة"),
+    "healthyAlternatives": MessageLookupByLibrary.simpleMessage("بدائل صحية"),
     "healthyAlternativesTitle": MessageLookupByLibrary.simpleMessage(
       "بدائل صحية",
     ),
     "hidePassword": MessageLookupByLibrary.simpleMessage("إخفاء كلمة المرور"),
+    "homeSubtitle": MessageLookupByLibrary.simpleMessage(
+      "خطوات صغيرة تصنع تغييرًا كبيرًا.",
+    ),
+    "kcal": MessageLookupByLibrary.simpleMessage("سعرة"),
     "languageArabic": MessageLookupByLibrary.simpleMessage("العربية"),
     "languageEnglish": MessageLookupByLibrary.simpleMessage("English"),
     "languageLabel": MessageLookupByLibrary.simpleMessage("اللغة"),
@@ -209,6 +221,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "mealPhotoPromptTitle": MessageLookupByLibrary.simpleMessage(
       "ارفع صورة للوجبة أو التقطها",
     ),
+    "navCharts": MessageLookupByLibrary.simpleMessage("الرسوم البيانية"),
+    "navHistory": MessageLookupByLibrary.simpleMessage("السجل"),
+    "navHome": MessageLookupByLibrary.simpleMessage("الرئيسية"),
+    "navProfile": MessageLookupByLibrary.simpleMessage("الملف الشخصي"),
     "next": MessageLookupByLibrary.simpleMessage("التالي"),
     "noAnalysisData": MessageLookupByLibrary.simpleMessage(
       "لا توجد بيانات تحليل متاحة.",
@@ -241,7 +257,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "or": MessageLookupByLibrary.simpleMessage("أو"),
     "password": MessageLookupByLibrary.simpleMessage("كلمة المرور"),
     "passwordHint": MessageLookupByLibrary.simpleMessage("أدخل كلمة المرور"),
+    "protein": MessageLookupByLibrary.simpleMessage("البروتين"),
     "proteinLabel": MessageLookupByLibrary.simpleMessage("البروتين"),
+    "quickActions": MessageLookupByLibrary.simpleMessage("إجراءات سريعة"),
+    "recentMeals": MessageLookupByLibrary.simpleMessage("الوجبات الأخيرة"),
     "removePhoto": MessageLookupByLibrary.simpleMessage("إزالة الصورة"),
     "resendVerificationLink": MessageLookupByLibrary.simpleMessage(
       "إعادة إرسال رابط التحقق",
@@ -253,6 +272,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "saveChanges": MessageLookupByLibrary.simpleMessage("حفظ التغييرات"),
     "saveMeal": MessageLookupByLibrary.simpleMessage("حفظ الوجبة"),
     "scanImage": MessageLookupByLibrary.simpleMessage("اختيار صورة"),
+    "searchHint": MessageLookupByLibrary.simpleMessage(
+      "ابحث عن وجبات أو وصفات أو عناصر غذائية...",
+    ),
     "selectImageSource": MessageLookupByLibrary.simpleMessage(
       "اختر مصدر الصورة",
     ),
@@ -274,6 +296,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "takePhoto": MessageLookupByLibrary.simpleMessage("التقاط صورة"),
     "testScreenTitle": MessageLookupByLibrary.simpleMessage("شاشة الاختبار"),
+    "todaysCalories": MessageLookupByLibrary.simpleMessage("سعرات اليوم"),
     "unknownUser": MessageLookupByLibrary.simpleMessage("مستخدم"),
     "useAnotherAccount": MessageLookupByLibrary.simpleMessage(
       "استخدام حساب آخر",
@@ -307,6 +330,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "verifyEmailTitle": MessageLookupByLibrary.simpleMessage(
       "تحقق من بريدك الإلكتروني",
     ),
+    "viewAll": MessageLookupByLibrary.simpleMessage("عرض الكل"),
     "viewFullImage": MessageLookupByLibrary.simpleMessage("عرض الصورة كاملة"),
     "welcomeBack": MessageLookupByLibrary.simpleMessage("مرحبًا بعودتك"),
     "yourEmailVerified": MessageLookupByLibrary.simpleMessage(
