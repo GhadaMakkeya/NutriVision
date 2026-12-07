@@ -1,6 +1,6 @@
 const String analyzeMealUrl = String.fromEnvironment(
   'ANALYZE_MEAL_URL',
-  defaultValue: 'https://ayaahmeed.app.n8n.cloud/webhook/nutrivision-analyze',
+  defaultValue: 'https://ayaahmedd.app.n8n.cloud/webhook/nutrivision-analyze',
 );
 
 const String pexelsApiKey = String.fromEnvironment(
