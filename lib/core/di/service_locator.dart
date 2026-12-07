@@ -1,6 +1,10 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:nutrivision/core/config/app_config.dart';
+import 'package:nutrivision/core/services/firebase/firestore_service.dart';
 import 'package:nutrivision/core/services/firebase/firebase_auth_service.dart';
 import 'package:nutrivision/core/services/firebase/google_sign_in_service.dart';
+import 'package:nutrivision/core/services/imagebb/imagebb_service.dart';
 import 'package:nutrivision/core/utils/cach_helper.dart';
 import 'package:get_it/get_it.dart';
 import 'package:nutrivision/core/localization/locale_cubit.dart';
@@ -22,6 +26,18 @@ Future<void> configureDependencies() async {
     () => FirebaseAuthService(FirebaseAuth.instance),
   );
 
+  if (!getIt.isRegistered<FirestoreService>()) {
+    getIt.registerLazySingleton<FirestoreService>(
+      () => FirestoreService(firestore: FirebaseFirestore.instance),
+    );
+  }
+
+  if (!getIt.isRegistered<ImageBBService>()) {
+    getIt.registerLazySingleton<ImageBBService>(
+      () => ImageBBService(apiKey: imagebbApiKey),
+    );
+  }
+
   // Google Sign-In Service
   getIt.registerLazySingleton<GoogleSignInService>(() => GoogleSignInService());
 
@@ -30,6 +46,7 @@ Future<void> configureDependencies() async {
     () => AuthRepositoryImpl(
       firebaseAuthService: getIt<FirebaseAuthService>(),
       googleSignInService: getIt<GoogleSignInService>(),
+      firestoreService: getIt<FirestoreService>(),
     ),
   );
 

@@ -7,3 +7,8 @@ const String pexelsApiKey = String.fromEnvironment(
   'PEXELS_API_KEY',
   defaultValue: '',
 );
+
+const String imagebbApiKey = String.fromEnvironment(
+  'IMAGEBB_API_KEY',
+  defaultValue: '',
+);
