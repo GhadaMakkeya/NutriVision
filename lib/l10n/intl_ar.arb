@@ -84,9 +84,64 @@
   "errorValidation": "يرجى مراجعة البيانات المدخلة.",
   "errorPayloadTooLarge": "حجم الملف كبير جدًا.",
   "errorServer": "حدث خطأ في الخادم. حاول مرة أخرى لاحقًا.",
+  "errorAiServiceUnavailable": "خدمة الذكاء الاصطناعي مشغولة أو لم تستجب. يرجى المحاولة مرة أخرى بعد لحظات.",
   "errorInvalidResponse": "استجابة غير متوقعة من الخادم.",
   "errorNotConfigured": "طريقة تسجيل الدخول هذه غير متاحة حاليًا.",
   "errorInvalidInput": "يرجى مراجعة البيانات المدخلة.",
+  "errorMealImageRequired": "يرجى اختيار صورة للوجبة أو التقاطها أولًا.",
+  "errorMealDescriptionRequired": "يرجى وصف وجبتك قبل التحليل.",
+  "addMealTitle": "إضافة وجبة",
+  "mealInputTextTab": "وصف الوجبة",
+  "mealInputImageTab": "صورة الوجبة",
+  "describeMealLabel": "صف وجبتك",
+  "describeMealHint": "(مثال: دجاج مشوي مع أرز وخضروات)",
+  "mealPhotoPromptTitle": "ارفع صورة للوجبة أو التقطها",
+  "mealPhotoPromptSubtitle": "اختر صورة واضحة لوجبتك للحصول على تحليل غذائي دقيق بالذكاء الاصطناعي.",
+  "changePhoto": "تغيير الصورة",
+  "removePhoto": "إزالة الصورة",
+  "analyzeWithAi": "تحليل بالذكاء الاصطناعي",
+  "scanImage": "اختيار صورة",
+  "selectImageSource": "اختر مصدر الصورة",
+  "takePhoto": "التقاط صورة",
+  "chooseFromGallery": "الاختيار من المعرض",
+  "retry": "إعادة المحاولة",
+  "mealAnalyzedSuccess": "تم تحليل الوجبة بنجاح.",
+  "aiAnalysisResultTitle": "نتيجة التحليل الذكي",
+  "viewFullImage": "عرض الصورة كاملة",
+  "noAnalysisData": "لا توجد بيانات تحليل متاحة.",
+  "caloriesWithUnit": "{value} سعرة",
+  "@caloriesWithUnit": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "gramsWithUnit": "{value} جم",
+  "@gramsWithUnit": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "gramsWithPercent": "{grams} جم ({percent}%)",
+  "@gramsWithPercent": {
+    "placeholders": {
+      "grams": { "type": "String" },
+      "percent": { "type": "String" }
+    }
+  },
+  "proteinLabel": "البروتين",
+  "carbsLabel": "الكربوهيدرات",
+  "fatLabel": "الدهون",
+  "healthScoreTitle": "مؤشر الصحة",
+  "aiAdviceTitle": "نصائح الذكاء الاصطناعي",
+  "healthyAlternativesTitle": "بدائل صحية",
+  "saveMeal": "حفظ الوجبة",
+  "mealDetailsTitle": "تفاصيل الوجبة",
+  "noMealDetails": "لا توجد تفاصيل متاحة للوجبة.",
+  "detailedNutritionTitle": "التغذية التفصيلية",
+  "notesLabel": "ملاحظات",
+  "notesHint": "أضف ملاحظة (اختياري)...",
+  "saveChanges": "حفظ التغييرات",
+  "defaultMealName": "وجبة محللة",
   "errorEmailAlreadyInUse": "يوجد حساب مسجل بهذا البريد الإلكتروني بالفعل.",
   "errorInvalidEmail": "أدخل بريدًا إلكترونيًا صالحًا.",
   "errorWeakPassword": "اختر كلمة مرور أقوى.",

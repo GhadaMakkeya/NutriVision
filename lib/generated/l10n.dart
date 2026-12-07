@@ -689,6 +689,16 @@ class S {
     );
   }
 
+  /// `The AI service is busy or failed to respond. Please try again in a moment.`
+  String get errorAiServiceUnavailable {
+    return Intl.message(
+      'The AI service is busy or failed to respond. Please try again in a moment.',
+      name: 'errorAiServiceUnavailable',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Unexpected response from the server.`
   String get errorInvalidResponse {
     return Intl.message(
@@ -714,6 +724,336 @@ class S {
     return Intl.message(
       'Please check your input.',
       name: 'errorInvalidInput',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please select or take a meal photo first.`
+  String get errorMealImageRequired {
+    return Intl.message(
+      'Please select or take a meal photo first.',
+      name: 'errorMealImageRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please describe your meal before analyzing.`
+  String get errorMealDescriptionRequired {
+    return Intl.message(
+      'Please describe your meal before analyzing.',
+      name: 'errorMealDescriptionRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add Meal`
+  String get addMealTitle {
+    return Intl.message('Add Meal', name: 'addMealTitle', desc: '', args: []);
+  }
+
+  /// `Describe Meal`
+  String get mealInputTextTab {
+    return Intl.message(
+      'Describe Meal',
+      name: 'mealInputTextTab',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Meal Photo`
+  String get mealInputImageTab {
+    return Intl.message(
+      'Meal Photo',
+      name: 'mealInputImageTab',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Describe your meal`
+  String get describeMealLabel {
+    return Intl.message(
+      'Describe your meal',
+      name: 'describeMealLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `(e.g. grilled chicken with rice and vegetables)`
+  String get describeMealHint {
+    return Intl.message(
+      '(e.g. grilled chicken with rice and vegetables)',
+      name: 'describeMealHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Upload or take a meal photo`
+  String get mealPhotoPromptTitle {
+    return Intl.message(
+      'Upload or take a meal photo',
+      name: 'mealPhotoPromptTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose a clear photo of your meal for accurate AI nutrition analysis.`
+  String get mealPhotoPromptSubtitle {
+    return Intl.message(
+      'Choose a clear photo of your meal for accurate AI nutrition analysis.',
+      name: 'mealPhotoPromptSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Change Photo`
+  String get changePhoto {
+    return Intl.message(
+      'Change Photo',
+      name: 'changePhoto',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Remove photo`
+  String get removePhoto {
+    return Intl.message(
+      'Remove photo',
+      name: 'removePhoto',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Analyze with AI`
+  String get analyzeWithAi {
+    return Intl.message(
+      'Analyze with AI',
+      name: 'analyzeWithAi',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Scan Image`
+  String get scanImage {
+    return Intl.message('Scan Image', name: 'scanImage', desc: '', args: []);
+  }
+
+  /// `Select Image Source`
+  String get selectImageSource {
+    return Intl.message(
+      'Select Image Source',
+      name: 'selectImageSource',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Take Photo`
+  String get takePhoto {
+    return Intl.message('Take Photo', name: 'takePhoto', desc: '', args: []);
+  }
+
+  /// `Choose from Gallery`
+  String get chooseFromGallery {
+    return Intl.message(
+      'Choose from Gallery',
+      name: 'chooseFromGallery',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Retry`
+  String get retry {
+    return Intl.message('Retry', name: 'retry', desc: '', args: []);
+  }
+
+  /// `Meal analyzed successfully.`
+  String get mealAnalyzedSuccess {
+    return Intl.message(
+      'Meal analyzed successfully.',
+      name: 'mealAnalyzedSuccess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `AI Analysis Result`
+  String get aiAnalysisResultTitle {
+    return Intl.message(
+      'AI Analysis Result',
+      name: 'aiAnalysisResultTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `View full image`
+  String get viewFullImage {
+    return Intl.message(
+      'View full image',
+      name: 'viewFullImage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No analysis data available.`
+  String get noAnalysisData {
+    return Intl.message(
+      'No analysis data available.',
+      name: 'noAnalysisData',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{value} kcal`
+  String caloriesWithUnit(String value) {
+    return Intl.message(
+      '$value kcal',
+      name: 'caloriesWithUnit',
+      desc: '',
+      args: [value],
+    );
+  }
+
+  /// `{value}g`
+  String gramsWithUnit(String value) {
+    return Intl.message(
+      '${value}g',
+      name: 'gramsWithUnit',
+      desc: '',
+      args: [value],
+    );
+  }
+
+  /// `{grams}g ({percent}%)`
+  String gramsWithPercent(String grams, String percent) {
+    return Intl.message(
+      '${grams}g ($percent%)',
+      name: 'gramsWithPercent',
+      desc: '',
+      args: [grams, percent],
+    );
+  }
+
+  /// `Protein`
+  String get proteinLabel {
+    return Intl.message('Protein', name: 'proteinLabel', desc: '', args: []);
+  }
+
+  /// `Carbs`
+  String get carbsLabel {
+    return Intl.message('Carbs', name: 'carbsLabel', desc: '', args: []);
+  }
+
+  /// `Fat`
+  String get fatLabel {
+    return Intl.message('Fat', name: 'fatLabel', desc: '', args: []);
+  }
+
+  /// `Health Score`
+  String get healthScoreTitle {
+    return Intl.message(
+      'Health Score',
+      name: 'healthScoreTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `AI Advice`
+  String get aiAdviceTitle {
+    return Intl.message('AI Advice', name: 'aiAdviceTitle', desc: '', args: []);
+  }
+
+  /// `Healthy Alternatives`
+  String get healthyAlternativesTitle {
+    return Intl.message(
+      'Healthy Alternatives',
+      name: 'healthyAlternativesTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save Meal`
+  String get saveMeal {
+    return Intl.message('Save Meal', name: 'saveMeal', desc: '', args: []);
+  }
+
+  /// `Meal Details`
+  String get mealDetailsTitle {
+    return Intl.message(
+      'Meal Details',
+      name: 'mealDetailsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No meal details available.`
+  String get noMealDetails {
+    return Intl.message(
+      'No meal details available.',
+      name: 'noMealDetails',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Detailed Nutrition`
+  String get detailedNutritionTitle {
+    return Intl.message(
+      'Detailed Nutrition',
+      name: 'detailedNutritionTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Notes`
+  String get notesLabel {
+    return Intl.message('Notes', name: 'notesLabel', desc: '', args: []);
+  }
+
+  /// `Add a note (optional)...`
+  String get notesHint {
+    return Intl.message(
+      'Add a note (optional)...',
+      name: 'notesHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save Changes`
+  String get saveChanges {
+    return Intl.message(
+      'Save Changes',
+      name: 'saveChanges',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Analyzed Meal`
+  String get defaultMealName {
+    return Intl.message(
+      'Analyzed Meal',
+      name: 'defaultMealName',
       desc: '',
       args: [],
     );

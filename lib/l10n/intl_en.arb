@@ -84,9 +84,64 @@
   "errorValidation": "Please check your input.",
   "errorPayloadTooLarge": "The file is too large.",
   "errorServer": "Server error. Please try again later.",
+  "errorAiServiceUnavailable": "The AI service is busy or failed to respond. Please try again in a moment.",
   "errorInvalidResponse": "Unexpected response from the server.",
   "errorNotConfigured": "This sign-in method is currently unavailable.",
   "errorInvalidInput": "Please check your input.",
+  "errorMealImageRequired": "Please select or take a meal photo first.",
+  "errorMealDescriptionRequired": "Please describe your meal before analyzing.",
+  "addMealTitle": "Add Meal",
+  "mealInputTextTab": "Describe Meal",
+  "mealInputImageTab": "Meal Photo",
+  "describeMealLabel": "Describe your meal",
+  "describeMealHint": "(e.g. grilled chicken with rice and vegetables)",
+  "mealPhotoPromptTitle": "Upload or take a meal photo",
+  "mealPhotoPromptSubtitle": "Choose a clear photo of your meal for accurate AI nutrition analysis.",
+  "changePhoto": "Change Photo",
+  "removePhoto": "Remove photo",
+  "analyzeWithAi": "Analyze with AI",
+  "scanImage": "Scan Image",
+  "selectImageSource": "Select Image Source",
+  "takePhoto": "Take Photo",
+  "chooseFromGallery": "Choose from Gallery",
+  "retry": "Retry",
+  "mealAnalyzedSuccess": "Meal analyzed successfully.",
+  "aiAnalysisResultTitle": "AI Analysis Result",
+  "viewFullImage": "View full image",
+  "noAnalysisData": "No analysis data available.",
+  "caloriesWithUnit": "{value} kcal",
+  "@caloriesWithUnit": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "gramsWithUnit": "{value}g",
+  "@gramsWithUnit": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "gramsWithPercent": "{grams}g ({percent}%)",
+  "@gramsWithPercent": {
+    "placeholders": {
+      "grams": { "type": "String" },
+      "percent": { "type": "String" }
+    }
+  },
+  "proteinLabel": "Protein",
+  "carbsLabel": "Carbs",
+  "fatLabel": "Fat",
+  "healthScoreTitle": "Health Score",
+  "aiAdviceTitle": "AI Advice",
+  "healthyAlternativesTitle": "Healthy Alternatives",
+  "saveMeal": "Save Meal",
+  "mealDetailsTitle": "Meal Details",
+  "noMealDetails": "No meal details available.",
+  "detailedNutritionTitle": "Detailed Nutrition",
+  "notesLabel": "Notes",
+  "notesHint": "Add a note (optional)...",
+  "saveChanges": "Save Changes",
+  "defaultMealName": "Analyzed Meal",
   "errorEmailAlreadyInUse": "An account with this email already exists.",
   "errorInvalidEmail": "Please enter a valid email address.",
   "errorWeakPassword": "Please choose a stronger password.",

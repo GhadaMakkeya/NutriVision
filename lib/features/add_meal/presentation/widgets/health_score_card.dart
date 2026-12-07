@@ -28,81 +28,74 @@ class HealthScoreCard extends StatelessWidget {
     final ringColor = isDark ? colors.primary400 : colors.primary700;
     final trackColor = isDark ? colors.divider : colors.primary100;
 
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.all(16.r),
-      decoration: BoxDecoration(
-        color: colors.surface,
+    return Card(
+      shape: RoundedRectangleBorder(
+        side: BorderSide(color: colors.border),
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: colors.border),
-        boxShadow: [
-          BoxShadow(
-            color: colors.text.withValues(alpha: 0.03),
-            blurRadius: 8.r,
-            offset: Offset(0, 2.h),
-          ),
-        ],
       ),
-      child: Row(
-        children: [
-          SizedBox.square(
-            dimension: 68.r,
-            child: CustomPaint(
-              painter: _ScoreRingPainter(
-                progress: progress,
-                ringColor: ringColor,
-                trackColor: trackColor,
-                strokeWidth: 6.r,
-              ),
-              child: Center(
-                child: RichText(
-                  textAlign: TextAlign.center,
-                  text: TextSpan(
-                    children: [
-                      TextSpan(
-                        text: formatNutritionValue(score),
-                        style: AppTextStyles.font16Bold.copyWith(
-                          color: colors.text,
+      child: Padding(
+        padding: EdgeInsets.all(16.r),
+        child: Row(
+          children: [
+            SizedBox.square(
+              dimension: 68.r,
+              child: CustomPaint(
+                painter: _ScoreRingPainter(
+                  progress: progress,
+                  ringColor: ringColor,
+                  trackColor: trackColor,
+                  strokeWidth: 6.r,
+                ),
+                child: Center(
+                  child: RichText(
+                    textAlign: TextAlign.center,
+                    text: TextSpan(
+                      children: [
+                        TextSpan(
+                          text: formatNutritionValue(score),
+                          style: AppTextStyles.font16Bold.copyWith(
+                            color: colors.text,
+                          ),
                         ),
-                      ),
-                      TextSpan(
-                        text: '/$maxScore',
-                        style: AppTextStyles.labelSmall.copyWith(
-                          color: colors.muted,
+                        TextSpan(
+                          text: '/$maxScore',
+                          style: AppTextStyles.labelSmall.copyWith(
+                            color: colors.muted,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-          SizedBox(width: 16.w),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (label.trim().isNotEmpty)
-                  Text(
-                    label.trim(),
-                    style: AppTextStyles.font16Bold.copyWith(
-                      color: colors.text,
+            SizedBox(width: 16.w),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (label.trim().isNotEmpty)
+                    Text(
+                      label.trim(),
+                      style: AppTextStyles.font16Bold.copyWith(
+                        color: colors.text,
+                      ),
                     ),
-                  ),
-                if (label.trim().isNotEmpty && assessment.trim().isNotEmpty)
-                  SizedBox(height: 4.h),
-                if (assessment.trim().isNotEmpty)
-                  Text(
-                    assessment.trim(),
-                    style: AppTextStyles.font13Regular.copyWith(
-                      color: colors.muted,
-                      height: 1.4,
+                  if (label.trim().isNotEmpty && assessment.trim().isNotEmpty)
+                    SizedBox(height: 4.h),
+                  if (assessment.trim().isNotEmpty)
+                    Text(
+                      assessment.trim(),
+                      style: AppTextStyles.font13Regular.copyWith(
+                        color: colors.muted,
+                        height: 1.4,
+                      ),
                     ),
-                  ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

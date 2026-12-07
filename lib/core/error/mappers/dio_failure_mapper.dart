@@ -13,9 +13,11 @@ abstract final class DioFailureMapper {
         : switch (exception.type) {
             DioExceptionType.connectionTimeout ||
             DioExceptionType.sendTimeout ||
-            DioExceptionType.receiveTimeout ||
-            DioExceptionType.transformTimeout =>
+            DioExceptionType.receiveTimeout =>
               FailureCode.timeout,
+
+            DioExceptionType.transformTimeout =>
+              FailureCode.unknown,
 
             DioExceptionType.connectionError ||
             DioExceptionType.badCertificate =>
@@ -49,9 +51,10 @@ abstract final class DioFailureMapper {
       401 => FailureCode.unauthorized,
       403 => FailureCode.forbidden,
       404 => FailureCode.notFound,
-      408 => FailureCode.timeout,
+      408 => FailureCode.server,
       413 => FailureCode.payloadTooLarge,
       429 => FailureCode.rateLimited,
+      502 || 503 || 504 => FailureCode.aiServiceUnavailable,
       >= 500 && < 600 => FailureCode.server,
       _ => FailureCode.unknown,
     };

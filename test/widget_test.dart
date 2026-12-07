@@ -239,9 +239,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Skip'), findsOneWidget);
 
-    await tester.tap(find.byIcon(Icons.language));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('العربية'));
+    await localeCubit.setLocale(const Locale('ar'));
     await tester.pumpAndSettle();
 
     expect(find.text('تخطي'), findsOneWidget);

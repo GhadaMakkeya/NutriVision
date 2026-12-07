@@ -20,28 +20,56 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'en';
 
-  static String m0(email) => "Signed in as ${email}";
+  static String m0(value) => "${value} kcal";
 
-  static String m1(count) =>
+  static String m1(grams, percent) => "${grams}g (${percent}%)";
+
+  static String m2(value) => "${value}g";
+
+  static String m3(email) => "Signed in as ${email}";
+
+  static String m4(count) =>
       "${Intl.plural(count, one: 'Must be less than one character', other: 'Must be less than ${count} characters')}";
 
-  static String m2(count) =>
+  static String m5(count) =>
       "${Intl.plural(count, one: 'Must be at least one character', other: 'Must be at least ${count} characters')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "addMeal": MessageLookupByLibrary.simpleMessage("Add Meal"),
+    "addMealTitle": MessageLookupByLibrary.simpleMessage("Add Meal"),
+    "aiAdviceTitle": MessageLookupByLibrary.simpleMessage("AI Advice"),
     "aiAnalysis": MessageLookupByLibrary.simpleMessage("AI Analysis"),
+    "aiAnalysisResultTitle": MessageLookupByLibrary.simpleMessage(
+      "AI Analysis Result",
+    ),
     "alreadyHaveAccount": MessageLookupByLibrary.simpleMessage(
       "Already have an account?",
     ),
+    "analyzeWithAi": MessageLookupByLibrary.simpleMessage("Analyze with AI"),
     "appName": MessageLookupByLibrary.simpleMessage("NutriVision"),
     "backToLogin": MessageLookupByLibrary.simpleMessage("Back to log in"),
+    "caloriesWithUnit": m0,
     "carbs": MessageLookupByLibrary.simpleMessage("Carbs"),
+    "carbsLabel": MessageLookupByLibrary.simpleMessage("Carbs"),
+    "changePhoto": MessageLookupByLibrary.simpleMessage("Change Photo"),
+    "chooseFromGallery": MessageLookupByLibrary.simpleMessage(
+      "Choose from Gallery",
+    ),
     "continueWithGoogle": MessageLookupByLibrary.simpleMessage(
       "Continue with Google",
     ),
     "createAccount": MessageLookupByLibrary.simpleMessage("Create Account"),
+    "defaultMealName": MessageLookupByLibrary.simpleMessage("Analyzed Meal"),
+    "describeMealHint": MessageLookupByLibrary.simpleMessage(
+      "(e.g. grilled chicken with rice and vegetables)",
+    ),
+    "describeMealLabel": MessageLookupByLibrary.simpleMessage(
+      "Describe your meal",
+    ),
+    "detailedNutritionTitle": MessageLookupByLibrary.simpleMessage(
+      "Detailed Nutrition",
+    ),
     "dontHaveAccount": MessageLookupByLibrary.simpleMessage(
       "Don\'t have an account?",
     ),
@@ -61,6 +89,9 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "An account already exists with a different sign-in method.",
         ),
+    "errorAiServiceUnavailable": MessageLookupByLibrary.simpleMessage(
+      "The AI service is busy or failed to respond. Please try again in a moment.",
+    ),
     "errorAuthenticationFailed": MessageLookupByLibrary.simpleMessage(
       "Authentication failed. Please try again.",
     ),
@@ -94,6 +125,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "errorInvalidVerificationCode": MessageLookupByLibrary.simpleMessage(
       "The verification code is invalid.",
+    ),
+    "errorMealDescriptionRequired": MessageLookupByLibrary.simpleMessage(
+      "Please describe your meal before analyzing.",
+    ),
+    "errorMealImageRequired": MessageLookupByLibrary.simpleMessage(
+      "Please select or take a meal photo first.",
     ),
     "errorNetwork": MessageLookupByLibrary.simpleMessage(
       "No internet connection. Please try again.",
@@ -132,6 +169,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Please choose a stronger password.",
     ),
     "fat": MessageLookupByLibrary.simpleMessage("Fat"),
+    "fatLabel": MessageLookupByLibrary.simpleMessage("Fat"),
     "forgotPassword": MessageLookupByLibrary.simpleMessage("Forgot Password?"),
     "forgotPasswordSubtitle": MessageLookupByLibrary.simpleMessage(
       "Enter the email linked to your account. We\'ll send you a link to reset your password.",
@@ -143,7 +181,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "fullNameHint": MessageLookupByLibrary.simpleMessage("Enter your name"),
     "getStarted": MessageLookupByLibrary.simpleMessage("Get Started"),
     "goodMorning": MessageLookupByLibrary.simpleMessage("Good morning"),
+    "gramsWithPercent": m1,
+    "gramsWithUnit": m2,
+    "healthScoreTitle": MessageLookupByLibrary.simpleMessage("Health Score"),
     "healthyAlternatives": MessageLookupByLibrary.simpleMessage(
+      "Healthy Alternatives",
+    ),
+    "healthyAlternativesTitle": MessageLookupByLibrary.simpleMessage(
       "Healthy Alternatives",
     ),
     "hidePassword": MessageLookupByLibrary.simpleMessage("Hide password"),
@@ -159,11 +203,33 @@ class MessageLookup extends MessageLookupByLibrary {
       "Log in to continue your healthy journey",
     ),
     "logout": MessageLookupByLibrary.simpleMessage("Log out"),
+    "mealAnalyzedSuccess": MessageLookupByLibrary.simpleMessage(
+      "Meal analyzed successfully.",
+    ),
+    "mealDetailsTitle": MessageLookupByLibrary.simpleMessage("Meal Details"),
+    "mealInputImageTab": MessageLookupByLibrary.simpleMessage("Meal Photo"),
+    "mealInputTextTab": MessageLookupByLibrary.simpleMessage("Describe Meal"),
+    "mealPhotoPromptSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Choose a clear photo of your meal for accurate AI nutrition analysis.",
+    ),
+    "mealPhotoPromptTitle": MessageLookupByLibrary.simpleMessage(
+      "Upload or take a meal photo",
+    ),
     "navCharts": MessageLookupByLibrary.simpleMessage("Charts"),
     "navHistory": MessageLookupByLibrary.simpleMessage("History"),
     "navHome": MessageLookupByLibrary.simpleMessage("Home"),
     "navProfile": MessageLookupByLibrary.simpleMessage("Profile"),
     "next": MessageLookupByLibrary.simpleMessage("Next"),
+    "noAnalysisData": MessageLookupByLibrary.simpleMessage(
+      "No analysis data available.",
+    ),
+    "noMealDetails": MessageLookupByLibrary.simpleMessage(
+      "No meal details available.",
+    ),
+    "notesHint": MessageLookupByLibrary.simpleMessage(
+      "Add a note (optional)...",
+    ),
+    "notesLabel": MessageLookupByLibrary.simpleMessage("Notes"),
     "onboardingOneDescription": MessageLookupByLibrary.simpleMessage(
       "Simply describe your meal, and get instant analysis, plus healthy alternatives.",
     ),
@@ -186,21 +252,30 @@ class MessageLookup extends MessageLookupByLibrary {
     "password": MessageLookupByLibrary.simpleMessage("Password"),
     "passwordHint": MessageLookupByLibrary.simpleMessage("Enter password"),
     "protein": MessageLookupByLibrary.simpleMessage("Protein"),
+    "proteinLabel": MessageLookupByLibrary.simpleMessage("Protein"),
     "quickActions": MessageLookupByLibrary.simpleMessage("Quick Actions"),
     "recentMeals": MessageLookupByLibrary.simpleMessage("Recent Meals"),
+    "removePhoto": MessageLookupByLibrary.simpleMessage("Remove photo"),
     "resendVerificationLink": MessageLookupByLibrary.simpleMessage(
       "Resend verification link",
     ),
     "resetLinkSent": MessageLookupByLibrary.simpleMessage(
       "If this email is registered, a reset link has been sent.",
     ),
+    "retry": MessageLookupByLibrary.simpleMessage("Retry"),
+    "saveChanges": MessageLookupByLibrary.simpleMessage("Save Changes"),
+    "saveMeal": MessageLookupByLibrary.simpleMessage("Save Meal"),
+    "scanImage": MessageLookupByLibrary.simpleMessage("Scan Image"),
     "searchHint": MessageLookupByLibrary.simpleMessage(
       "Search for meals, recipes or nutrients...",
+    ),
+    "selectImageSource": MessageLookupByLibrary.simpleMessage(
+      "Select Image Source",
     ),
     "sendResetLink": MessageLookupByLibrary.simpleMessage("Send reset link"),
     "showPassword": MessageLookupByLibrary.simpleMessage("Show password"),
     "signUp": MessageLookupByLibrary.simpleMessage("Sign Up"),
-    "signedInAs": m0,
+    "signedInAs": m3,
     "signedInSuccessfully": MessageLookupByLibrary.simpleMessage(
       "Signed in successfully.",
     ),
@@ -211,6 +286,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "splashTagline": MessageLookupByLibrary.simpleMessage(
       "Better Food\nBrighter You",
     ),
+    "takePhoto": MessageLookupByLibrary.simpleMessage("Take Photo"),
     "testScreenTitle": MessageLookupByLibrary.simpleMessage("Test Screen"),
     "todaysCalories": MessageLookupByLibrary.simpleMessage("Today\'s Calories"),
     "unknownUser": MessageLookupByLibrary.simpleMessage("user"),
@@ -223,8 +299,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "validationInvalidEmail": MessageLookupByLibrary.simpleMessage(
       "Invalid email address",
     ),
-    "validationMaxLength": m1,
-    "validationMinLength": m2,
+    "validationMaxLength": m4,
+    "validationMinLength": m5,
     "validationNumber": MessageLookupByLibrary.simpleMessage(
       "Must contain at least one number",
     ),
@@ -247,6 +323,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Verify your email",
     ),
     "viewAll": MessageLookupByLibrary.simpleMessage("View All"),
+    "viewFullImage": MessageLookupByLibrary.simpleMessage("View full image"),
     "welcomeBack": MessageLookupByLibrary.simpleMessage("Welcome Back"),
     "yourEmailVerified": MessageLookupByLibrary.simpleMessage(
       "Your email is verified.",

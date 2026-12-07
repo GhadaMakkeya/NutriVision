@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nutrivision/core/theme/app_texts/app_text_styles.dart';
 import 'package:nutrivision/core/theme/theme_manager/theme_extensions.dart';
-import '../../domain/entities/nutrition_analysis.dart';
+import 'package:nutrivision/generated/l10n.dart';
+import '../../data/models/meal_analysis.dart';
 
 /// Formats numeric nutrition values cleanly without unnecessary trailing `.0`.
 String formatNutritionValue(num value) {
@@ -15,46 +16,47 @@ String formatNutritionValue(num value) {
 /// Three compact cards displaying Protein, Carbs, and Fat in grams.
 class MacroSummaryRow extends StatelessWidget {
   const MacroSummaryRow({
-    required this.totals,
+    required this.macros,
     this.useTintedSurface = false,
     super.key,
   });
 
-  final NutritionTotals totals;
+  final Macros macros;
   final bool useTintedSurface;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.customAppColors;
     final isDark = context.isDarkMode;
+    final strings = S.of(context);
     final cardColor = useTintedSurface
         ? (isDark
             ? colors.surface
             : colors.secondary100.withValues(alpha: 0.6))
-        : colors.surface;
+        : null;
 
     return Row(
       children: [
         Expanded(
           child: _MacroCard(
-            value: '${formatNutritionValue(totals.proteinG)}g',
-            label: 'Protein',
+            value: strings.gramsWithUnit(formatNutritionValue(macros.proteinG)),
+            label: strings.proteinLabel,
             cardColor: cardColor,
           ),
         ),
         SizedBox(width: 10.w),
         Expanded(
           child: _MacroCard(
-            value: '${formatNutritionValue(totals.carbsG)}g',
-            label: 'Carbs',
+            value: strings.gramsWithUnit(formatNutritionValue(macros.carbsG)),
+            label: strings.carbsLabel,
             cardColor: cardColor,
           ),
         ),
         SizedBox(width: 10.w),
         Expanded(
           child: _MacroCard(
-            value: '${formatNutritionValue(totals.fatG)}g',
-            label: 'Fat',
+            value: strings.gramsWithUnit(formatNutritionValue(macros.fatG)),
+            label: strings.fatLabel,
             cardColor: cardColor,
           ),
         ),
@@ -67,52 +69,47 @@ class _MacroCard extends StatelessWidget {
   const _MacroCard({
     required this.value,
     required this.label,
-    required this.cardColor,
+    this.cardColor,
   });
 
   final String value;
   final String label;
-  final Color cardColor;
+  final Color? cardColor;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.customAppColors;
 
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 14.h),
-      decoration: BoxDecoration(
-        color: cardColor,
+    return Card(
+      color: cardColor,
+      shape: RoundedRectangleBorder(
+        side: BorderSide(color: colors.border),
         borderRadius: BorderRadius.circular(14.r),
-        border: Border.all(color: colors.border),
-        boxShadow: [
-          BoxShadow(
-            color: colors.text.withValues(alpha: 0.03),
-            blurRadius: 8.r,
-            offset: Offset(0, 2.h),
-          ),
-        ],
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            value,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: AppTextStyles.font18Bold.copyWith(
-              color: colors.text,
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 14.h),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              value,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTextStyles.font18Bold.copyWith(
+                color: colors.text,
+              ),
             ),
-          ),
-          SizedBox(height: 2.h),
-          Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: AppTextStyles.font12Regular.copyWith(
-              color: colors.muted,
+            SizedBox(height: 2.h),
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTextStyles.font12Regular.copyWith(
+                color: colors.muted,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

@@ -15,46 +15,92 @@ class AddMealCubit extends Cubit<AddMealState> {
   final AddMealRepository _repository;
   final ImagePicker _imagePicker;
 
+  MealInputMethod _inputMethod = MealInputMethod.text;
   String? _imagePath;
+
+  MealInputMethod get inputMethod => _inputMethod;
   String? get currentImagePath => _imagePath;
 
+  void selectInputMethod(MealInputMethod method) {
+    if (isClosed || state is AddMealLoading || _inputMethod == method) return;
+    _inputMethod = method;
+    emit(AddMealInitial(inputMethod: _inputMethod, imagePath: _imagePath));
+  }
+
+  void clearValidationError() {
+    if (isClosed || state is! AddMealFailure) return;
+    emit(AddMealInitial(inputMethod: _inputMethod, imagePath: _imagePath));
+  }
+
   Future<void> pickImage(ImageSource source) async {
+    if (isClosed || state is AddMealLoading) return;
     try {
       final pickedFile = await _imagePicker.pickImage(
         source: source,
-        maxWidth: 1280,
+        maxWidth: 1024,
         imageQuality: 80,
       );
 
-      if (pickedFile == null) return;
+      if (pickedFile == null || isClosed) return;
 
+      _inputMethod = MealInputMethod.image;
       _imagePath = pickedFile.path;
-      emit(AddMealImageSelected(_imagePath!));
+      emit(AddMealInitial(inputMethod: _inputMethod, imagePath: _imagePath));
     } catch (_) {
-      // Gracefully handle permission denials or platform cancels without crashing
+      // Gracefully handle permission denials or platform cancels without crashing.
     }
   }
 
   void removeImage() {
+    if (isClosed || state is AddMealLoading) return;
     _imagePath = null;
-    emit(const AddMealInitial());
+    emit(AddMealInitial(inputMethod: _inputMethod, imagePath: _imagePath));
   }
 
   Future<void> analyzeMeal({required String description}) async {
     if (isClosed || state is AddMealLoading) return;
 
-    final hasImage = _imagePath != null && _imagePath!.trim().isNotEmpty;
-    final hasDescription = description.trim().isNotEmpty;
+    switch (_inputMethod) {
+      case MealInputMethod.text:
+        final trimmed = description.trim();
+        if (trimmed.isEmpty) {
+          emit(
+            AddMealFailure(
+              inputMethod: _inputMethod,
+              imagePath: _imagePath,
+              failure: const AppFailure(
+                code: FailureCode.mealDescriptionRequired,
+              ),
+            ),
+          );
+          return;
+        }
+        await _runAnalysis(description: trimmed);
 
-    if (!hasImage && !hasDescription) {
-      emit(const AddMealFailure(AppFailure(code: FailureCode.invalidInput)));
-      return;
+      case MealInputMethod.image:
+        final hasImage = _imagePath != null && _imagePath!.trim().isNotEmpty;
+        if (!hasImage) {
+          emit(
+            AddMealFailure(
+              inputMethod: _inputMethod,
+              imagePath: _imagePath,
+              failure: const AppFailure(code: FailureCode.mealImageRequired),
+            ),
+          );
+          return;
+        }
+        await _runAnalysis(imagePath: _imagePath);
     }
+  }
 
-    emit(const AddMealLoading());
+  Future<void> _runAnalysis({
+    String? description,
+    String? imagePath,
+  }) async {
+    emit(AddMealLoading(inputMethod: _inputMethod, imagePath: _imagePath));
 
     final result = await _repository.analyzeMeal(
-      imagePath: _imagePath,
+      imagePath: imagePath,
       description: description,
     );
 
@@ -62,23 +108,28 @@ class AddMealCubit extends Cubit<AddMealState> {
 
     result.when(
       onSuccess: (analysis) {
-        if (!analysis.isFood) {
-          emit(const AddMealNotFood());
-        } else {
-          emit(AddMealSuccess(analysis: analysis, imagePath: _imagePath));
-        }
+        emit(
+          AddMealSuccess(
+            inputMethod: _inputMethod,
+            analysis: analysis,
+            imagePath: imagePath,
+          ),
+        );
       },
       onError: (failure) {
-        emit(AddMealFailure(failure));
+        emit(
+          AddMealFailure(
+            inputMethod: _inputMethod,
+            imagePath: _imagePath,
+            failure: failure,
+          ),
+        );
       },
     );
   }
 
   void resetStateAfterNavigation() {
-    if (_imagePath != null && _imagePath!.isNotEmpty) {
-      emit(AddMealImageSelected(_imagePath!));
-    } else {
-      emit(const AddMealInitial());
-    }
+    if (isClosed) return;
+    emit(AddMealInitial(inputMethod: _inputMethod, imagePath: _imagePath));
   }
 }

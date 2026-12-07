@@ -5,7 +5,10 @@ import 'package:nutrivision/core/common/widgets/app_button.dart';
 import 'package:nutrivision/core/routing/routes.dart';
 import 'package:nutrivision/core/theme/app_texts/app_text_styles.dart';
 import 'package:nutrivision/core/theme/theme_manager/theme_extensions.dart';
+import 'package:nutrivision/generated/l10n.dart';
 import '../models/meal_result_args.dart';
+import '../widgets/alternative_meal_card.dart';
+import '../widgets/bullet_notes_card.dart';
 import '../widgets/health_score_card.dart';
 import '../widgets/macro_summary_row.dart';
 import '../widgets/meal_analysis_image.dart';
@@ -22,39 +25,23 @@ class MealResultScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.customAppColors;
     final isDark = context.isDarkMode;
+    final strings = S.of(context);
     final analysis = args?.analysis;
-    final imagePath = args?.imagePath;
+    final isAlternative = args?.isAlternative ?? false;
+
+    // For alternatives, never show the user's photo: use Pexels via imageQuery.
+    final imagePath = isAlternative ? null : args?.imagePath;
     final hasImage = imagePath != null && imagePath.trim().isNotEmpty;
 
     return Scaffold(
-      backgroundColor: colors.background,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        centerTitle: true,
-        leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back_ios_new,
-            size: 20.r,
-            color: colors.text,
-          ),
-          onPressed: () => context.pop(),
-        ),
-        title: Text(
-          'AI Analysis Result',
-          style: AppTextStyles.font18SemiBold.copyWith(
-            color: colors.text,
-          ),
-        ),
+        leading: BackButton(onPressed: () => context.pop()),
+        title: Text(strings.aiAnalysisResultTitle),
         actions: [
           if (hasImage)
             IconButton(
-              tooltip: 'View full image',
-              icon: Icon(
-                Icons.crop_free_rounded,
-                size: 22.r,
-                color: colors.text,
-              ),
+              tooltip: strings.viewFullImage,
+              icon: Icon(Icons.crop_free_rounded, size: 22.r),
               onPressed: () => showFullscreenMealImage(context, imagePath),
             ),
         ],
@@ -65,7 +52,7 @@ class MealResultScreen extends StatelessWidget {
                 child: Padding(
                   padding: EdgeInsets.all(24.r),
                   child: Text(
-                    'No analysis data available.',
+                    strings.noAnalysisData,
                     style: AppTextStyles.font14Regular.copyWith(
                       color: colors.muted,
                     ),
@@ -88,6 +75,7 @@ class MealResultScreen extends StatelessWidget {
                           children: [
                             MealAnalysisImage(
                               imagePath: imagePath,
+                              imageQuery: analysis.imageQuery,
                               height: 176,
                               borderRadius: 18,
                               horizontalInset: 24,
@@ -95,7 +83,9 @@ class MealResultScreen extends StatelessWidget {
                             ),
                             SizedBox(height: 18.h),
                             Text(
-                              analysis.mealName,
+                              analysis.name.trim().isNotEmpty
+                                  ? analysis.name
+                                  : strings.defaultMealName,
                               style: AppTextStyles.font20Bold.copyWith(
                                 color: colors.text,
                               ),
@@ -103,38 +93,47 @@ class MealResultScreen extends StatelessWidget {
                             SizedBox(height: 4.h),
                             Wrap(
                               crossAxisAlignment: WrapCrossAlignment.center,
-                              spacing: 6.w,
+                              spacing: 8.w,
                               runSpacing: 4.h,
                               children: [
                                 Text(
-                                  '${formatNutritionValue(analysis.totals.calories)} kcal',
+                                  strings.caloriesWithUnit(
+                                    formatNutritionValue(analysis.calories),
+                                  ),
                                   style: AppTextStyles.font14Regular.copyWith(
                                     color: colors.muted,
                                   ),
                                 ),
-                                if (analysis.healthLabel.trim().isNotEmpty) ...[
-                                  Text(
-                                    '•',
-                                    style: AppTextStyles.font14Regular.copyWith(
-                                      color: colors.muted,
+                                if (analysis.healthLabel.trim().isNotEmpty)
+                                  Container(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 10.w,
+                                      vertical: 3.h,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: (isDark
+                                              ? colors.primary700
+                                              : colors.primary100)
+                                          .withValues(alpha: 0.7),
+                                      borderRadius: BorderRadius.circular(20.r),
+                                    ),
+                                    child: Text(
+                                      analysis.healthLabel.trim(),
+                                      style:
+                                          AppTextStyles.font12SemiBold.copyWith(
+                                        color: isDark
+                                            ? colors.primary200
+                                            : colors.primary800,
+                                      ),
                                     ),
                                   ),
-                                  Text(
-                                    analysis.healthLabel.trim(),
-                                    style: AppTextStyles.font14SemiBold.copyWith(
-                                      color: isDark
-                                          ? colors.primary300
-                                          : colors.primary700,
-                                    ),
-                                  ),
-                                ],
                               ],
                             ),
                             SizedBox(height: 16.h),
-                            MacroSummaryRow(totals: analysis.totals),
+                            MacroSummaryRow(macros: analysis.macros),
                             SizedBox(height: 20.h),
                             Text(
-                              'Health Score',
+                              strings.healthScoreTitle,
                               style: AppTextStyles.font16SemiBold.copyWith(
                                 color: colors.text,
                               ),
@@ -142,19 +141,19 @@ class MealResultScreen extends StatelessWidget {
                             SizedBox(height: 10.h),
                             HealthScoreCard(
                               score: analysis.healthScore,
-                              label: analysis.healthLabel,
-                              assessment: analysis.healthAssessment,
+                              label: analysis.healthHeadline,
+                              assessment: analysis.healthSummary,
                             ),
                             if (analysis.advice.isNotEmpty) ...[
                               SizedBox(height: 20.h),
                               Text(
-                                'AI Advice',
+                                strings.aiAdviceTitle,
                                 style: AppTextStyles.font16SemiBold.copyWith(
                                   color: colors.text,
                                 ),
                               ),
                               SizedBox(height: 10.h),
-                              _BulletNotesCard(
+                              BulletNotesCard(
                                 items: analysis.advice,
                                 bulletColor: isDark
                                     ? colors.primary300
@@ -162,27 +161,44 @@ class MealResultScreen extends StatelessWidget {
                                 borderColor: colors.border,
                               ),
                             ],
-                            if (analysis.uncertaintyNotes.isNotEmpty) ...[
+                            // Hide alternatives section when viewing an alternative
+                            // or when the list is empty.
+                            if (!isAlternative &&
+                                analysis.alternatives.isNotEmpty) ...[
                               SizedBox(height: 20.h),
                               Text(
-                                'Uncertainty Notes',
+                                strings.healthyAlternativesTitle,
                                 style: AppTextStyles.font16SemiBold.copyWith(
                                   color: colors.text,
                                 ),
                               ),
                               SizedBox(height: 10.h),
-                              _BulletNotesCard(
-                                items: analysis.uncertaintyNotes,
-                                bulletColor: colors.warning,
-                                borderColor:
-                                    colors.warning.withValues(alpha: 0.45),
+                              SingleChildScrollView(
+                                scrollDirection: Axis.horizontal,
+                                child: IntrinsicHeight(
+                                  child: Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: [
+                                      for (var i = 0;
+                                          i < analysis.alternatives.length;
+                                          i++) ...[
+                                        if (i > 0) SizedBox(width: 12.w),
+                                        AlternativeMealCard(
+                                          alternative:
+                                              analysis.alternatives[i],
+                                        ),
+                                      ],
+                                    ],
+                                  ),
+                                ),
                               ),
                             ],
                           ],
                         ),
                         SizedBox(height: 24.h),
                         AppButton(
-                          label: 'Save Meal',
+                          label: strings.saveMeal,
                           backgroundColor: isDark
                               ? colors.primary700
                               : colors.primary800,
@@ -195,6 +211,7 @@ class MealResultScreen extends StatelessWidget {
                               extra: MealResultArgs(
                                 analysis: analysis,
                                 imagePath: imagePath,
+                                isAlternative: isAlternative,
                               ),
                             );
                           },
@@ -204,76 +221,6 @@ class MealResultScreen extends StatelessWidget {
                   ),
                 ),
               ),
-      ),
-    );
-  }
-}
-
-class _BulletNotesCard extends StatelessWidget {
-  const _BulletNotesCard({
-    required this.items,
-    required this.bulletColor,
-    required this.borderColor,
-  });
-
-  final List<String> items;
-  final Color bulletColor;
-  final Color borderColor;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.customAppColors;
-    final visibleItems =
-        items.map((item) => item.trim()).where((item) => item.isNotEmpty).toList();
-
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.all(16.r),
-      decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: borderColor),
-        boxShadow: [
-          BoxShadow(
-            color: colors.text.withValues(alpha: 0.03),
-            blurRadius: 8.r,
-            offset: Offset(0, 2.h),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          for (var i = 0; i < visibleItems.length; i++) ...[
-            if (i > 0) SizedBox(height: 10.h),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: EdgeInsets.only(top: 6.h),
-                  child: Container(
-                    width: 6.r,
-                    height: 6.r,
-                    decoration: BoxDecoration(
-                      color: bulletColor,
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                ),
-                SizedBox(width: 10.w),
-                Expanded(
-                  child: Text(
-                    visibleItems[i],
-                    style: AppTextStyles.font13Regular.copyWith(
-                      color: colors.muted,
-                      height: 1.45,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ],
       ),
     );
   }
