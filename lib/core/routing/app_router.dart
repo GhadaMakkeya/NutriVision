@@ -12,6 +12,7 @@ import 'package:nutrivision/features/auth/presentation/views/forget_password_scr
 import 'package:nutrivision/features/auth/presentation/views/login_screen.dart';
 import 'package:nutrivision/features/auth/presentation/views/signup_screen.dart';
 import 'package:nutrivision/features/auth/presentation/views/verify_email_screen.dart';
+import 'package:nutrivision/features/chat/presentation/screens/chat_history_screen.dart';
 import 'package:nutrivision/features/main_layout/presentation/view/main_layout.dart';
 import 'package:nutrivision/features/onboarding/presentation/view/onboarding_screen.dart';
 import 'package:nutrivision/features/splash/presentation/view/splash_screen.dart';
@@ -45,7 +46,7 @@ abstract class AppRouter {
   ]);
 
   static final GoRouter router = GoRouter(
-    initialLocation: Routes.addMealScreen,
+    initialLocation: Routes.splashScreen,
     refreshListenable: _routerRefresh,
     redirect: (context, state) {
       final user = getIt<AuthRepository>().currentUser;
@@ -91,6 +92,10 @@ abstract class AppRouter {
       GoRoute(
         path: Routes.testScreen,
         builder: (context, state) => TestScreen(),
+      ),
+      GoRoute(
+        path: Routes.chatHistoryScreen,
+        builder: (context, state) => const ChatHistoryScreen(),
       ),
       GoRoute(
         path: Routes.mainNavScreen,
@@ -154,10 +159,7 @@ abstract final class AuthRoutePolicy {
     }
 
     if (!isSignedIn) {
-      return location == Routes.mainNavScreen ||
-              location == Routes.verifyEmailScreen
-          ? Routes.loginScreen
-          : null;
+      return _authPages.contains(location) ? null : Routes.loginScreen;
     }
 
     if (!isEmailVerified) {

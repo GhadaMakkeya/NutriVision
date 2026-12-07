@@ -8,6 +8,7 @@ import 'package:nutrivision/core/error/failure_code.dart';
 import 'package:nutrivision/core/error/mappers/firebase_auth_failure_mapper.dart';
 import 'package:nutrivision/core/error/mappers/google_sign_in_failure_mapper.dart';
 import 'package:nutrivision/core/services/firebase/firebase_auth_service.dart';
+import 'package:nutrivision/core/services/firebase/firestore_service.dart';
 import 'package:nutrivision/core/services/firebase/google_sign_in_service.dart';
 import 'package:nutrivision/features/auth/data/repos/auth_repository.dart';
 
@@ -15,15 +16,18 @@ class AuthRepositoryImpl implements AuthRepository {
   AuthRepositoryImpl({
     required FirebaseAuthService firebaseAuthService,
     required GoogleSignInService googleSignInService,
-  }) : this._(firebaseAuthService, googleSignInService);
+    required FirestoreService firestoreService,
+  }) : this._(firebaseAuthService, googleSignInService, firestoreService);
 
   AuthRepositoryImpl._(
     this._firebaseAuthService,
     this._googleSignInService,
+    this._firestoreService,
   );
 
   final FirebaseAuthService _firebaseAuthService;
   final GoogleSignInService _googleSignInService;
+  final FirestoreService _firestoreService;
 
   @override
   User? get currentUser => _firebaseAuthService.currentUser;
@@ -73,6 +77,25 @@ class AuthRepositoryImpl implements AuthRepository {
         displayName: displayName,
       );
 
+      final user = credential.user;
+      if (user != null) {
+        try {
+          var name = displayName?.trim().isNotEmpty == true
+              ? displayName!.trim()
+              : user.displayName?.trim() ?? '';
+          if (name.isEmpty) {
+            name = (user.email ?? email.trim()).split('@').first;
+          }
+          await _firestoreService.createUserProfile(
+            userId: user.uid,
+            name: name,
+            email: user.email ?? email.trim(),
+          );
+        } catch (_) {
+          // Auth account creation succeeded; profile creation is best-effort.
+        }
+      }
+
       return Success(credential);
     } catch (error) {
       return Err(mapError(error));
@@ -93,6 +116,26 @@ class AuthRepositoryImpl implements AuthRepository {
           await _firebaseAuthService.signInWithCredential(
         googleCredential,
       );
+
+      final user = credential.user;
+      if (user != null) {
+        try {
+          final profile = await _firestoreService.getUserProfile(user.uid);
+          if (profile == null) {
+            final email = user.email ?? '';
+            final displayName = user.displayName?.trim() ?? '';
+            await _firestoreService.createUserProfile(
+              userId: user.uid,
+              name: displayName.isNotEmpty
+                  ? displayName
+                  : email.split('@').first,
+              email: email,
+            );
+          }
+        } catch (_) {
+          // Auth sign-in succeeded; profile creation is best-effort.
+        }
+      }
 
       final failure = await requireVerifiedEmail(credential);
 

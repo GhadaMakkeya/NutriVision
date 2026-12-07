@@ -8,6 +8,7 @@ class Routes {
   static const String mainNavScreen = '/mainNavScreen';
   static const String aboutScreen = '/aboutScreen';
   static const String testScreen = '/testScreen';
+  static const String chatHistoryScreen = '/chatHistoryScreen';
   static const String addMealScreen = '/addMealScreen';
   static const String mealResultScreen = '/mealResultScreen';
   static const String mealDetailsScreen = '/mealDetailsScreen';

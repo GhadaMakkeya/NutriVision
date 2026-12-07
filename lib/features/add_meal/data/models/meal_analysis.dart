@@ -1,3 +1,13 @@
+// REPLACEMENT FILE — intended path:
+//   lib/features/add_meal/data/models/meal_analysis.dart
+// Replace the existing file with this one.
+// ONLY toJson() methods were added. fromJson behaviour is unchanged,
+// and the snake_case AI JSON keys (health_label, macros_percent,
+// image_query, health_score, ...) are preserved exactly, so the AI
+// response parsing keeps working as before.
+// Note: Alternative extends MealAnalysis, so it inherits toJson() —
+// no override is needed.
+
 import 'package:equatable/equatable.dart';
 
 class MealAnalysis extends Equatable {
@@ -62,6 +72,24 @@ class MealAnalysis extends Equatable {
     );
   }
 
+  /// Serializes back to the same snake_case AI JSON shape that
+  /// [fromJson] reads, so a round-trip preserves every field.
+  Map<String, dynamic> toJson() {
+    return {
+      'name': name,
+      'calories': calories,
+      'health_label': healthLabel,
+      'image_query': imageQuery,
+      'macros': macros.toJson(),
+      'macros_percent': macrosPercent.toJson(),
+      'health_score': healthScore,
+      'health_headline': healthHeadline,
+      'health_summary': healthSummary,
+      'advice': advice,
+      'alternatives': alternatives.map((e) => e.toJson()).toList(),
+    };
+  }
+
   @override
   List<Object?> get props => [
         name,
@@ -97,6 +125,14 @@ class Macros extends Equatable {
     );
   }
 
+  Map<String, dynamic> toJson() {
+    return {
+      'protein_g': proteinG,
+      'carbs_g': carbsG,
+      'fat_g': fatG,
+    };
+  }
+
   @override
   List<Object?> get props => [proteinG, carbsG, fatG];
 }
@@ -118,6 +154,14 @@ class MacrosPercent extends Equatable {
       carbs: _parseNum(json['carbs']),
       fat: _parseNum(json['fat']),
     );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'protein': protein,
+      'carbs': carbs,
+      'fat': fat,
+    };
   }
 
   @override

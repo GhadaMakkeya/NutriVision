@@ -35,7 +35,6 @@ class FirebaseAuthService {
       email: email,
       password: password,
     );
- ///todo: save user data to firestore
     final name = displayName?.trim();
     if (name != null && name.isNotEmpty) {
       await credential.user?.updateDisplayName(name);
