@@ -227,5 +227,11 @@
   "aiChatInputHint": "Ask about nutrition or your meal...",
   "sendMessage": "Send message",
   "askAiAboutMeal": "Ask AI about this meal",
-  "navProfile": "Profile"
+  "navProfile": "Profile",
+  "profileSettingsTitle": "Profile & Settings",
+  "personalInformation": "Personal Information",
+  "healthGoals": "Health Goals",
+  "notifications": "Notifications",
+  "appSettings": "App Settings",
+  "helpSupport": "Help & Support"
 }

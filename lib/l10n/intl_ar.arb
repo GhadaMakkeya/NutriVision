@@ -225,5 +225,11 @@
   "aiChatInputHint": "اسأل عن التغذية أو وجبتك...",
   "sendMessage": "إرسال",
   "askAiAboutMeal": "اسأل الذكاء الاصطناعي عن هذه الوجبة",
-  "navProfile": "الملف الشخصي"
+  "navProfile": "الملف الشخصي",
+  "profileSettingsTitle": "الملف الشخصي والإعدادات",
+  "personalInformation": "المعلومات الشخصية",
+  "healthGoals": "الأهداف الصحية",
+  "notifications": "الإشعارات",
+  "appSettings": "إعدادات التطبيق",
+  "helpSupport": "المساعدة والدعم"
 }

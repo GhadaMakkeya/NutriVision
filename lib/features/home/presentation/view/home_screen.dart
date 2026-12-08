@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nutrivision/core/routing/routes.dart';
 import 'package:nutrivision/features/home/presentation/widgets/home_serach_bar.dart';
 import 'package:nutrivision/features/home/presentation/widgets/quick_actions_card.dart';
+import 'package:nutrivision/features/main_layout/presentation/cubit/main_layout_cubit.dart';
 import 'package:nutrivision/generated/l10n.dart';
 import '../widgets/home_header.dart';
 import '../widgets/recent_meal_card.dart';
@@ -23,7 +25,13 @@ class HomeScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              HomeHeader(title: l10n.goodMorning, subtitle: l10n.homeSubtitle),
+              HomeHeader(
+                title: l10n.goodMorning,
+                subtitle: l10n.homeSubtitle,
+                chatTooltip: l10n.navChat,
+                onChatTap: () => context.push(Routes.aiChatScreen),
+                onAvatarTap: () => context.read<MainLayoutCubit>().changeTab(3),
+              ),
               const SizedBox(height: 18),
               HomeSearchBar(
                 hintText: l10n.searchHint,

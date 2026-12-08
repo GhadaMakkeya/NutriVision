@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:nutrivision/features/home/presentation/view/home_screen.dart';
-import 'package:nutrivision/features/ai_chat/presentation/views/ai_chat_screen.dart';
 import 'package:nutrivision/features/main_layout/presentation/cubit/main_layout_cubit.dart';
 import 'package:nutrivision/features/main_layout/presentation/widgets/custom_bottom_nav_bar.dart';
 import 'package:nutrivision/features/meal_history/presentation/view/meal_history_screen.dart';
 import 'package:nutrivision/features/nutrition_charts/presentation/view/nutrition_charts.dart';
+import 'package:nutrivision/features/profile/presentation/screens/profile_screen.dart';
 
 class MainLayoutPage extends StatelessWidget {
   const MainLayoutPage({super.key});
@@ -19,14 +19,19 @@ class MainLayoutPage extends StatelessWidget {
   }
 }
 
-class _MainLayoutView extends StatelessWidget {
+class _MainLayoutView extends StatefulWidget {
   const _MainLayoutView();
 
-  static final _tabs = <Widget>[
+  @override
+  State<_MainLayoutView> createState() => _MainLayoutViewState();
+}
+
+class _MainLayoutViewState extends State<_MainLayoutView> {
+  late final _tabs = <Widget>[
     const HomeScreen(),
-    const AiChatScreen(),
     MealHistoryScreen(),
     const NutritionCharts(),
+    ProfileScreen(onBack: () => context.read<MainLayoutCubit>().changeTab(0)),
   ];
 
   @override

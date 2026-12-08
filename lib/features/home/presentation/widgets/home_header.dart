@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nutrivision/core/theme/app_colors/custom_app_colors.dart';
 
-
 class HomeHeader extends StatelessWidget {
   const HomeHeader({
     super.key,
@@ -10,6 +9,8 @@ class HomeHeader extends StatelessWidget {
     this.emoji = '☀️',
     this.avatar,
     this.onAvatarTap,
+    this.chatTooltip,
+    this.onChatTap,
   });
 
   final String title;
@@ -17,6 +18,8 @@ class HomeHeader extends StatelessWidget {
   final String? emoji;
   final Widget? avatar;
   final VoidCallback? onAvatarTap;
+  final String? chatTooltip;
+  final VoidCallback? onChatTap;
 
   @override
   Widget build(BuildContext context) {
@@ -58,6 +61,17 @@ class HomeHeader extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 12),
+        if (onChatTap != null) ...[
+          IconButton(
+            tooltip: chatTooltip,
+            onPressed: onChatTap,
+            icon: Icon(
+              Icons.chat_bubble_outline_rounded,
+              color: colors.primary700,
+            ),
+          ),
+          const SizedBox(width: 4),
+        ],
         GestureDetector(
           onTap: onAvatarTap,
           child: Container(
@@ -69,7 +83,8 @@ class HomeHeader extends StatelessWidget {
               border: Border.all(color: colors.divider, width: 1.5),
             ),
             clipBehavior: Clip.antiAlias,
-            child: avatar ??
+            child:
+                avatar ??
                 Icon(Icons.person_rounded, color: colors.muted, size: 26),
           ),
         ),

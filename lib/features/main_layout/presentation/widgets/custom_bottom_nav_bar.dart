@@ -23,11 +23,6 @@ class CustomBottomNavBar extends StatelessWidget {
           label: S.of(context).navHome,
         ),
         NavigationDestination(
-          icon: const Icon(Icons.chat_bubble_outline_rounded),
-          selectedIcon: const Icon(Icons.chat_bubble_rounded),
-          label: S.of(context).navChat,
-        ),
-        NavigationDestination(
           icon: const Icon(Icons.history_outlined),
           selectedIcon: const Icon(Icons.history),
           label: S.of(context).navHistory,
@@ -36,6 +31,11 @@ class CustomBottomNavBar extends StatelessWidget {
           icon: const Icon(Icons.stacked_bar_chart),
           selectedIcon: const Icon(Icons.stacked_bar_chart),
           label: S.of(context).navCharts,
+        ),
+        NavigationDestination(
+          icon: const Icon(Icons.person_outline_rounded),
+          selectedIcon: const Icon(Icons.person_rounded),
+          label: S.of(context).navProfile,
         ),
       ],
     );

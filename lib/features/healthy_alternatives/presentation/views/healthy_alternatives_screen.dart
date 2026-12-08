@@ -48,13 +48,6 @@ class _HealthyAlternativesViewState extends State<_HealthyAlternativesView> {
     super.dispose();
   }
 
-  Future<void> _openPreferences() async {
-    final changed = await context.push<bool>(Routes.dietaryPreferencesScreen);
-    if (changed == true && mounted) {
-      context.read<HealthyAlternativesCubit>().reloadAfterPreferencesChanged();
-    }
-  }
-
   String _categoryLabel(S strings, String category) => switch (category) {
     'snacks' => strings.snacksTab,
     'meals' => strings.mealsTab,
@@ -150,13 +143,6 @@ class _HealthyAlternativesViewState extends State<_HealthyAlternativesView> {
           appBar: AppBar(
             leading: BackButton(onPressed: () => context.pop()),
             title: Text(strings.healthyAlternatives),
-            actions: [
-              IconButton(
-                tooltip: strings.editPreferences,
-                onPressed: _openPreferences,
-                icon: const Icon(Icons.tune_rounded),
-              ),
-            ],
           ),
           body: SafeArea(
             child: Column(
