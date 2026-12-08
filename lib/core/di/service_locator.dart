@@ -72,7 +72,11 @@ Future<void> configureDependencies() async {
 
   if (!getIt.isRegistered<DietaryPreferencesStore>()) {
     getIt.registerLazySingleton<DietaryPreferencesStore>(
-      () => DietaryPreferencesStore(getIt<CachHelper>()),
+      () => DietaryPreferencesStore(
+        getIt<CachHelper>(),
+        getIt<FirestoreService>(),
+        getIt<AuthRepository>(),
+      ),
     );
   }
 

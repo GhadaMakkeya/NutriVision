@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:nutrivision/core/utils/app_logger.dart';
 import 'package:nutrivision/features/dietary_preferences/data/models/dietary_preferences.dart';
 import 'package:nutrivision/features/dietary_preferences/data/repos/dietary_preferences_store.dart';
 
@@ -10,6 +11,8 @@ class DietaryPreferencesCubit extends Cubit<DietaryPreferencesState> {
   final DietaryPreferencesStore _store;
 
   Future<void> loadPreferences() async {
+    if (isClosed) return;
+    emit(state.copyWith(isLoading: true, hasLoadError: false));
     try {
       final preferences = await _store.load();
       if (isClosed) return;
@@ -19,11 +22,16 @@ class DietaryPreferencesCubit extends Cubit<DietaryPreferencesState> {
           allergies: Set.unmodifiable(preferences.allergies),
           otherAllergy: preferences.otherAllergy,
           isLoading: false,
+          hasLoadError: false,
         ),
       );
-    } catch (_) {
+    } catch (error, stackTrace) {
+      AppLogger.log(
+        'Failed to load dietary preferences: $error\n$stackTrace',
+        name: 'DietaryPreferencesCubit',
+      );
       if (isClosed) return;
-      emit(state.copyWith(isLoading: false));
+      emit(state.copyWith(isLoading: false, hasLoadError: true));
     }
   }
 
@@ -102,7 +110,11 @@ class DietaryPreferencesCubit extends Cubit<DietaryPreferencesState> {
           saveStatus: DietaryPreferencesSaveStatus.saved,
         ),
       );
-    } catch (_) {
+    } catch (error, stackTrace) {
+      AppLogger.log(
+        'Failed to save dietary preferences: $error\n$stackTrace',
+        name: 'DietaryPreferencesCubit',
+      );
       if (isClosed) return;
       emit(
         state.copyWith(

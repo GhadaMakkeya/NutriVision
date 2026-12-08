@@ -118,6 +118,38 @@ class _DietaryPreferencesViewState extends State<_DietaryPreferencesView> {
           ),
           body: state.isLoading
               ? const Center(child: CircularProgressIndicator())
+              : state.hasLoadError
+              ? Center(
+                  child: Padding(
+                    padding: EdgeInsets.all(28.r),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.cloud_off_rounded,
+                          size: 36.r,
+                          color: colors.muted,
+                        ),
+                        SizedBox(height: 10.h),
+                        Text(
+                          strings.errorUnknown,
+                          textAlign: TextAlign.center,
+                          style: AppTextStyles.font14Regular.copyWith(
+                            color: colors.muted,
+                          ),
+                        ),
+                        SizedBox(height: 10.h),
+                        TextButton.icon(
+                          onPressed: context
+                              .read<DietaryPreferencesCubit>()
+                              .loadPreferences,
+                          icon: const Icon(Icons.refresh_rounded),
+                          label: Text(strings.retry),
+                        ),
+                      ],
+                    ),
+                  ),
+                )
               : SafeArea(
                   child: SingleChildScrollView(
                     padding: EdgeInsets.fromLTRB(20.w, 10.h, 20.w, 24.h),

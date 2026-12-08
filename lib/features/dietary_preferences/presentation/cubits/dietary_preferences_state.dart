@@ -8,6 +8,7 @@ class DietaryPreferencesState extends Equatable {
     this.allergies = const {},
     this.otherAllergy = '',
     this.isLoading = true,
+    this.hasLoadError = false,
     this.isSaving = false,
     this.saveStatus = DietaryPreferencesSaveStatus.idle,
   });
@@ -16,6 +17,7 @@ class DietaryPreferencesState extends Equatable {
   final Set<String> allergies;
   final String otherAllergy;
   final bool isLoading;
+  final bool hasLoadError;
   final bool isSaving;
   final DietaryPreferencesSaveStatus saveStatus;
 
@@ -24,6 +26,7 @@ class DietaryPreferencesState extends Equatable {
     Set<String>? allergies,
     String? otherAllergy,
     bool? isLoading,
+    bool? hasLoadError,
     bool? isSaving,
     DietaryPreferencesSaveStatus? saveStatus,
   }) {
@@ -32,6 +35,7 @@ class DietaryPreferencesState extends Equatable {
       allergies: allergies ?? this.allergies,
       otherAllergy: otherAllergy ?? this.otherAllergy,
       isLoading: isLoading ?? this.isLoading,
+      hasLoadError: hasLoadError ?? this.hasLoadError,
       isSaving: isSaving ?? this.isSaving,
       saveStatus: saveStatus ?? this.saveStatus,
     );
@@ -43,6 +47,7 @@ class DietaryPreferencesState extends Equatable {
     allergies,
     otherAllergy,
     isLoading,
+    hasLoadError,
     isSaving,
     saveStatus,
   ];
