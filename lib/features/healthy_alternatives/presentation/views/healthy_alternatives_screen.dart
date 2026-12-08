@@ -13,6 +13,7 @@ import 'package:nutrivision/features/healthy_alternatives/presentation/cubit/hea
 import 'package:nutrivision/features/healthy_alternatives/presentation/cubit/healthy_alternatives_state.dart';
 import 'package:nutrivision/features/healthy_alternatives/presentation/widgets/alternative_list_tile.dart';
 import 'package:nutrivision/features/healthy_alternatives/presentation/widgets/healthy_alternatives_error.dart';
+import 'package:nutrivision/features/healthy_alternatives/presentation/widgets/healthy_alternatives_loading.dart';
 import 'package:nutrivision/features/healthy_alternatives/presentation/widgets/mindful_tip_card.dart';
 import 'package:nutrivision/generated/l10n.dart';
 
@@ -171,7 +172,7 @@ class _HealthyAlternativesViewState extends State<_HealthyAlternativesView> {
                 SizedBox(height: 14.h),
                 Expanded(
                   child: state.isLoading
-                      ? const Center(child: CircularProgressIndicator())
+                      ? const HealthyAlternativesLoading()
                       : state.errorMessage != null || response == null
                       ? HealthyAlternativesError(
                           errorMessage: state.errorMessage,

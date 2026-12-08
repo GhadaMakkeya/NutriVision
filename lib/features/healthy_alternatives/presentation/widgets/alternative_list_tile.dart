@@ -5,9 +5,14 @@ import 'package:nutrivision/core/theme/theme_manager/theme_extensions.dart';
 import 'package:nutrivision/features/add_meal/presentation/widgets/meal_analysis_image.dart';
 import 'package:nutrivision/features/healthy_alternatives/data/models/alternative_suggestion.dart';
 import 'package:nutrivision/generated/l10n.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class AlternativeListTile extends StatelessWidget {
-  const AlternativeListTile({super.key, required this.item, required this.onTap});
+  const AlternativeListTile({
+    super.key,
+    required this.item,
+    required this.onTap,
+  });
 
   final AlternativeSuggestion item;
   final VoidCallback onTap;
@@ -31,11 +36,16 @@ class AlternativeListTile extends StatelessWidget {
           ),
           child: Row(
             children: [
-              ClipOval(
-                child: FoodPhotoImage(
-                  imageUrl: item.imageUrl,
-                  width: 74.r,
-                  height: 74.r,
+              Skeleton.replace(
+                width: 74.r,
+                height: 74.r,
+                replacement: Bone.circle(size: 74.r),
+                child: ClipOval(
+                  child: FoodPhotoImage(
+                    imageUrl: item.imageUrl,
+                    width: 74.r,
+                    height: 74.r,
+                  ),
                 ),
               ),
               SizedBox(width: 14.w),
