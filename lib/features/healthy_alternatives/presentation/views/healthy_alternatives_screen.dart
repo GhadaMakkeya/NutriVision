@@ -51,7 +51,7 @@ class _HealthyAlternativesViewState extends State<_HealthyAlternativesView> {
   Future<void> _openPreferences() async {
     final changed = await context.push<bool>(Routes.dietaryPreferencesScreen);
     if (changed == true && mounted) {
-      context.read<HealthyAlternativesCubit>().loadAlternatives();
+      context.read<HealthyAlternativesCubit>().reloadAfterPreferencesChanged();
     }
   }
 
@@ -98,6 +98,53 @@ class _HealthyAlternativesViewState extends State<_HealthyAlternativesView> {
         final strings = S.of(context);
         final colors = context.customAppColors;
         final response = state.response;
+        final cubit = context.read<HealthyAlternativesCubit>();
+        final Widget alternativesContent;
+
+        if (state.isLoading) {
+          alternativesContent = const HealthyAlternativesLoading();
+        } else if (state.errorMessage != null || response == null) {
+          alternativesContent = _scrollableStatusContent(
+            child: HealthyAlternativesError(
+              errorMessage: state.errorMessage,
+              onRetry: () => cubit.loadAlternatives(forceRefresh: true),
+            ),
+          );
+        } else if (response.items.isEmpty) {
+          alternativesContent = _scrollableStatusContent(
+            child: Padding(
+              padding: EdgeInsets.all(28.r),
+              child: Text(
+                strings.noAlternatives,
+                textAlign: TextAlign.center,
+                style: AppTextStyles.font14Regular.copyWith(
+                  color: colors.muted,
+                ),
+              ),
+            ),
+          );
+        } else {
+          alternativesContent = ListView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: EdgeInsets.fromLTRB(20.w, 4.h, 20.w, 24.h),
+            children: [
+              for (final item in response.items) ...[
+                AlternativeListTile(
+                  item: item,
+                  onTap: () => _openAlternative(item),
+                ),
+                SizedBox(height: 12.h),
+              ],
+              if (response.mindfulTip.isNotEmpty) ...[
+                SizedBox(height: 4.h),
+                MindfulTipCard(
+                  title: strings.mindfulSwapTip,
+                  tip: response.mindfulTip,
+                ),
+              ],
+            ],
+          );
+        }
 
         return Scaffold(
           appBar: AppBar(
@@ -121,6 +168,7 @@ class _HealthyAlternativesViewState extends State<_HealthyAlternativesView> {
                     onChanged: context
                         .read<HealthyAlternativesCubit>()
                         .onSearchChanged,
+                    onSubmitted: (_) => cubit.loadAlternatives(),
                     textInputAction: TextInputAction.search,
                     maxLength: 200,
                     decoration: InputDecoration(
@@ -151,9 +199,9 @@ class _HealthyAlternativesViewState extends State<_HealthyAlternativesView> {
                       return ChoiceChip(
                         label: Text(_categoryLabel(strings, category)),
                         selected: selected,
-                        onSelected: (_) => context
-                            .read<HealthyAlternativesCubit>()
-                            .selectCategory(category),
+                        onSelected: (isSelected) {
+                          if (isSelected) cubit.selectCategory(category);
+                        },
                         labelStyle: AppTextStyles.font14Medium.copyWith(
                           color: selected ? colors.surface : colors.muted,
                         ),
@@ -171,53 +219,28 @@ class _HealthyAlternativesViewState extends State<_HealthyAlternativesView> {
                 ),
                 SizedBox(height: 14.h),
                 Expanded(
-                  child: state.isLoading
-                      ? const HealthyAlternativesLoading()
-                      : state.errorMessage != null || response == null
-                      ? HealthyAlternativesError(
-                          errorMessage: state.errorMessage,
-                          onRetry: () => context
-                              .read<HealthyAlternativesCubit>()
-                              .loadAlternatives(),
-                        )
-                      : response.items.isEmpty
-                      ? Center(
-                          child: Padding(
-                            padding: EdgeInsets.all(28.r),
-                            child: Text(
-                              strings.noAlternatives,
-                              textAlign: TextAlign.center,
-                              style: AppTextStyles.font14Regular.copyWith(
-                                color: colors.muted,
-                              ),
-                            ),
-                          ),
-                        )
-                      : ListView(
-                          padding: EdgeInsets.fromLTRB(20.w, 4.h, 20.w, 24.h),
-                          children: [
-                            for (final item in response.items) ...[
-                              AlternativeListTile(
-                                item: item,
-                                onTap: () => _openAlternative(item),
-                              ),
-                              SizedBox(height: 12.h),
-                            ],
-                            if (response.mindfulTip.isNotEmpty) ...[
-                              SizedBox(height: 4.h),
-                              MindfulTipCard(
-                                title: strings.mindfulSwapTip,
-                                tip: response.mindfulTip,
-                              ),
-                            ],
-                          ],
-                        ),
+                  child: RefreshIndicator(
+                    onRefresh: () => cubit.loadAlternatives(forceRefresh: true),
+                    child: alternativesContent,
+                  ),
                 ),
               ],
             ),
           ),
         );
       },
+    );
+  }
+
+  Widget _scrollableStatusContent({required Widget child}) {
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+          child: Center(child: child),
+        ),
+      ),
     );
   }
 }

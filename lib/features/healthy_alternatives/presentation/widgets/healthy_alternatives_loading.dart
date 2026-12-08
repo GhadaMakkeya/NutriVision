@@ -40,6 +40,7 @@ class HealthyAlternativesLoading extends StatelessWidget {
       enabled: true,
       ignorePointers: true,
       child: ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
         padding: EdgeInsets.fromLTRB(20.w, 4.h, 20.w, 24.h),
         children: [
           for (final item in _placeholderItems) ...[

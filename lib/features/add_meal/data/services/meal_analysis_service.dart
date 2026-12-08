@@ -114,6 +114,7 @@ class MealAnalysisService {
     required String category,
     String query = '',
     int limit = 10,
+    CancelToken? cancelToken,
   }) async {
     final preferences = await _preferencesPayload();
     final body = <String, dynamic>{
@@ -122,7 +123,11 @@ class MealAnalysisService {
       'limit': limit,
       ...?_optionalPreferences(preferences),
     };
-    final response = await _postJson(aiAlternativesWorkflowPath, body);
+    final response = await _postJson(
+      aiAlternativesWorkflowPath,
+      body,
+      cancelToken: cancelToken,
+    );
     if (response['items'] is! List) {
       throw const MealAnalysisException(code: FailureCode.invalidResponse);
     }
@@ -190,12 +195,14 @@ class MealAnalysisService {
 
   Future<Map<String, dynamic>> _postJson(
     String path,
-    Map<String, dynamic> body,
-  ) async {
+    Map<String, dynamic> body, {
+    CancelToken? cancelToken,
+  }) async {
     try {
       final response = await _dio.post<dynamic>(
         _endpoint(path),
         data: body,
+        cancelToken: cancelToken,
         options: Options(validateStatus: (_) => true),
       );
 
