@@ -21,6 +21,7 @@ import 'package:nutrivision/features/add_meal/presentation/cubit/meal_result_cub
 import 'package:nutrivision/features/ai_chat/data/repos/ai_chat_repository_impl.dart';
 import 'package:nutrivision/features/ai_chat/domain/repos/ai_chat_repository.dart';
 import 'package:nutrivision/features/dietary_preferences/data/repos/dietary_preferences_store.dart';
+import 'package:nutrivision/features/healthy_alternatives/presentation/cubit/healthy_alternatives_cubit.dart';
 
 final getIt = GetIt.instance;
 Future<void> configureDependencies() async {
@@ -104,6 +105,12 @@ Future<void> configureDependencies() async {
   if (!getIt.isRegistered<AiChatRepository>()) {
     getIt.registerLazySingleton<AiChatRepository>(
       () => AiChatRepositoryImpl(getIt<MealAnalysisService>()),
+    );
+  }
+
+  if (!getIt.isRegistered<HealthyAlternativesCubit>()) {
+    getIt.registerFactory<HealthyAlternativesCubit>(
+      () => HealthyAlternativesCubit(getIt<MealAnalysisService>()),
     );
   }
 }
