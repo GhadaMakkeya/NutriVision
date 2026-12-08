@@ -9,7 +9,6 @@ import 'package:nutrivision/core/theme/theme_manager/theme_extensions.dart';
 import 'package:nutrivision/core/utils/app_snackbar.dart';
 import 'package:nutrivision/features/dietary_preferences/presentation/cubits/dietary_preferences_cubit.dart';
 import 'package:nutrivision/features/dietary_preferences/presentation/cubits/dietary_preferences_state.dart';
-import 'package:nutrivision/features/dietary_preferences/presentation/models/dietary_preference_option.dart';
 import 'package:nutrivision/features/dietary_preferences/presentation/widgets/allergy_choice.dart';
 import 'package:nutrivision/features/dietary_preferences/presentation/widgets/dietary_choice.dart';
 import 'package:nutrivision/generated/l10n.dart';
@@ -35,10 +34,69 @@ class _DietaryPreferencesView extends StatefulWidget {
 }
 
 class _DietaryPreferencesViewState extends State<_DietaryPreferencesView> {
+  static const _dietaryOptions = [
+    ('vegetarian', Icons.eco_outlined),
+    ('vegan', Icons.spa_outlined),
+    ('gluten_free', Icons.grass_outlined),
+    ('lactose_free', Icons.no_food_outlined),
+    ('low_sugar', Icons.view_in_ar_outlined),
+    ('low_sodium', Icons.soup_kitchen_outlined),
+    ('high_protein', Icons.fitness_center_outlined),
+    ('keto', Icons.egg_alt_outlined),
+  ];
+
+  static const _allergyOptions = [
+    'peanuts',
+    'milk',
+    'eggs',
+    'tree_nuts',
+    'soy',
+    'other',
+  ];
+
+  final TextEditingController _otherAllergyController = TextEditingController();
+
+  @override
+  void dispose() {
+    _otherAllergyController.dispose();
+    super.dispose();
+  }
+
+  String _dietLabel(S strings, String key) => switch (key) {
+    'vegetarian' => strings.vegetarianDiet,
+    'vegan' => strings.veganDiet,
+    'gluten_free' => strings.glutenFreeDiet,
+    'lactose_free' => strings.lactoseFreeDiet,
+    'low_sugar' => strings.lowSugarDiet,
+    'low_sodium' => strings.lowSodiumDiet,
+    'high_protein' => strings.highProteinDiet,
+    'keto' => strings.ketoDiet,
+    _ => key,
+  };
+
+  String _allergyLabel(S strings, String key) => switch (key) {
+    'peanuts' => strings.allergyPeanuts,
+    'milk' => strings.allergyMilk,
+    'eggs' => strings.allergyEggs,
+    'tree_nuts' => strings.allergyTreeNuts,
+    'soy' => strings.allergySoy,
+    'other' => strings.allergyOther,
+    _ => key,
+  };
+
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<DietaryPreferencesCubit, DietaryPreferencesState>(
       listener: (context, state) {
+        if (_otherAllergyController.text != state.otherAllergy) {
+          _otherAllergyController.value = TextEditingValue(
+            text: state.otherAllergy,
+            selection: TextSelection.collapsed(
+              offset: state.otherAllergy.length,
+            ),
+          );
+        }
+
         final strings = S.of(context);
         if (state.saveStatus ==
             DietaryPreferencesSaveStatus.otherAllergyRequired) {
@@ -79,16 +137,13 @@ class _DietaryPreferencesViewState extends State<_DietaryPreferencesView> {
                               Text(
                                 strings.dietaryIntroTitle,
                                 style: AppTextStyles.font20Bold.copyWith(
-                                  color: colors.primary800,
+                                  color: colors.primary400,
                                 ),
                               ),
                               SizedBox(height: 8.h),
                               Text(
                                 strings.dietaryIntroSubtitle,
-                                style: AppTextStyles.font16Regular.copyWith(
-                                  color: colors.muted,
-                                  height: 1.45,
-                                ),
+                                style: AppTextStyles.font16Regular,
                               ),
                             ],
                           ),
@@ -116,7 +171,7 @@ class _DietaryPreferencesViewState extends State<_DietaryPreferencesView> {
                         GridView.builder(
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
-                          itemCount: DietaryPreferenceOption.values.length,
+                          itemCount: _dietaryOptions.length,
                           gridDelegate:
                               SliverGridDelegateWithFixedCrossAxisCount(
                                 crossAxisCount: 2,
@@ -125,15 +180,14 @@ class _DietaryPreferencesViewState extends State<_DietaryPreferencesView> {
                                 mainAxisExtent: 66.h,
                               ),
                           itemBuilder: (context, index) {
-                            final option =
-                                DietaryPreferenceOption.values[index];
+                            final option = _dietaryOptions[index];
                             return DietaryChoice(
-                              label: option.label(strings),
-                              icon: option.icon,
-                              selected: state.dietary.contains(option.value),
+                              label: _dietLabel(strings, option.$1),
+                              icon: option.$2,
+                              selected: state.dietary.contains(option.$1),
                               onTap: () => context
                                   .read<DietaryPreferencesCubit>()
-                                  .toggleDiet(option.value),
+                                  .toggleDiet(option.$1),
                             );
                           },
                         ),
@@ -156,23 +210,20 @@ class _DietaryPreferencesViewState extends State<_DietaryPreferencesView> {
                           spacing: 8.w,
                           runSpacing: 8.h,
                           children: [
-                            for (final allergy
-                                in AllergyPreferenceOption.values)
+                            for (final allergy in _allergyOptions)
                               AllergyChoice(
-                                label: allergy.label(strings),
-                                selected: state.allergies.contains(
-                                  allergy.value,
-                                ),
+                                label: _allergyLabel(strings, allergy),
+                                selected: state.allergies.contains(allergy),
                                 onTap: () => context
                                     .read<DietaryPreferencesCubit>()
-                                    .toggleAllergy(allergy.value),
+                                    .toggleAllergy(allergy),
                               ),
                           ],
                         ),
                         if (state.allergies.contains('other')) ...[
                           SizedBox(height: 12.h),
-                          TextFormField(
-                            initialValue: state.otherAllergy,
+                          TextField(
+                            controller: _otherAllergyController,
                             onChanged: context
                                 .read<DietaryPreferencesCubit>()
                                 .updateOtherAllergy,

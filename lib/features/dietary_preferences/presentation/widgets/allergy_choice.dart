@@ -4,7 +4,8 @@ import 'package:nutrivision/core/theme/app_texts/app_text_styles.dart';
 import 'package:nutrivision/core/theme/theme_manager/theme_extensions.dart';
 
 class AllergyChoice extends StatelessWidget {
-  const AllergyChoice({super.key, 
+  const AllergyChoice({
+    super.key,
     required this.label,
     required this.selected,
     required this.onTap,
@@ -17,8 +18,14 @@ class AllergyChoice extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.customAppColors;
+    final isDarkMode = context.isDarkMode;
+    final selectedBackground = isDarkMode
+        ? colors.primary800
+        : colors.primary100;
+    final selectedAccent = isDarkMode ? colors.primary300 : colors.primary700;
+
     return Material(
-      color: selected ? colors.primary100 : colors.surface,
+      color: selected ? selectedBackground : colors.surface,
       borderRadius: BorderRadius.circular(24.r),
       child: InkWell(
         onTap: onTap,
@@ -28,7 +35,7 @@ class AllergyChoice extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(24.r),
             border: Border.all(
-              color: selected ? colors.primary700 : colors.border,
+              color: selected ? selectedAccent : colors.divider,
             ),
           ),
           child: Row(
@@ -43,7 +50,7 @@ class AllergyChoice extends StatelessWidget {
                 selected
                     ? Icons.check_circle
                     : Icons.radio_button_unchecked_rounded,
-                color: selected ? colors.primary700 : colors.muted,
+                color: selected ? selectedAccent : colors.muted,
                 size: 20.r,
               ),
             ],
