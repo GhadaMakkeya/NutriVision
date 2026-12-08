@@ -215,6 +215,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "mealPhotoPromptTitle": MessageLookupByLibrary.simpleMessage(
       "Upload or take a meal photo",
     ),
+    "mealSaved": MessageLookupByLibrary.simpleMessage("Meal Saved"),
+    "mealSavedSuccess": MessageLookupByLibrary.simpleMessage(
+      "Meal saved successfully.",
+    ),
     "navCharts": MessageLookupByLibrary.simpleMessage("Charts"),
     "navHistory": MessageLookupByLibrary.simpleMessage("History"),
     "navHome": MessageLookupByLibrary.simpleMessage("Home"),

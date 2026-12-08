@@ -176,5 +176,7 @@
   "navHome": "Home",
   "navHistory": "History",
   "navCharts": "Charts",
-  "navProfile": "Profile"
+  "navProfile": "Profile",
+  "mealSaved": "Meal Saved",
+  "mealSavedSuccess": "Meal saved successfully."
 }

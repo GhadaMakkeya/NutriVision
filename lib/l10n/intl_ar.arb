@@ -174,5 +174,7 @@
   "navHome": "الرئيسية",
   "navHistory": "السجل",
   "navCharts": "الرسوم البيانية",
-  "navProfile": "الملف الشخصي"
+  "navProfile": "الملف الشخصي",
+  "mealSaved": "تم حفظ الوجبة",
+  "mealSavedSuccess": "تم حفظ الوجبة بنجاح."
 }

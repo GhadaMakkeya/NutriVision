@@ -1313,6 +1313,21 @@ class S {
   String get navProfile {
     return Intl.message('Profile', name: 'navProfile', desc: '', args: []);
   }
+
+  /// `Meal Saved`
+  String get mealSaved {
+    return Intl.message('Meal Saved', name: 'mealSaved', desc: '', args: []);
+  }
+
+  /// `Meal saved successfully.`
+  String get mealSavedSuccess {
+    return Intl.message(
+      'Meal saved successfully.',
+      name: 'mealSavedSuccess',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

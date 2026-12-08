@@ -24,6 +24,7 @@ import 'package:nutrivision/features/add_meal/data/repos/add_meal_repository_imp
 import 'package:nutrivision/features/add_meal/data/services/meal_analysis_service.dart';
 import 'package:nutrivision/features/add_meal/domain/repos/add_meal_repository.dart';
 import 'package:nutrivision/features/add_meal/presentation/cubit/add_meal_cubit.dart';
+import 'package:nutrivision/features/add_meal/presentation/cubit/save_meal_cubit.dart';
 import 'package:nutrivision/features/add_meal/presentation/cubit/add_meal_state.dart';
 import 'package:nutrivision/features/add_meal/presentation/models/meal_result_args.dart';
 import 'package:nutrivision/features/add_meal/presentation/views/add_meal_screen.dart';
@@ -36,6 +37,15 @@ class _FakeAddMealRepository implements AddMealRepository {
   String? lastDescription;
   int callCount = 0;
   AppResult<MealAnalysis>? nextResult;
+
+  @override
+  Future<AppResult<String>> saveMeal({
+    required MealAnalysis analysis,
+    String? imagePath,
+    String? existingImageUrl,
+  }) async {
+    return const Success('test-meal-id');
+  }
 
   @override
   Future<AppResult<MealAnalysis>> analyzeMeal({
@@ -429,6 +439,14 @@ void main() {
   });
 
   group('AddMeal UI validation, navigation, localization, and RTL', () {
+    setUp(() {
+      if (!getIt.isRegistered<SaveMealCubit>()) {
+        getIt.registerFactory<SaveMealCubit>(
+          () => SaveMealCubit(_FakeAddMealRepository()),
+        );
+      }
+    });
+
     testWidgets('empty validation hides Retry button and server failure shows Retry button', (
       tester,
     ) async {

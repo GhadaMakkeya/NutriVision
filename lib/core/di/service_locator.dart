@@ -18,6 +18,7 @@ import 'package:nutrivision/features/add_meal/data/repos/add_meal_repository_imp
 import 'package:nutrivision/features/add_meal/data/services/meal_analysis_service.dart';
 import 'package:nutrivision/features/add_meal/domain/repos/add_meal_repository.dart';
 import 'package:nutrivision/features/add_meal/presentation/cubit/add_meal_cubit.dart';
+import 'package:nutrivision/features/add_meal/presentation/cubit/save_meal_cubit.dart';
 
 final getIt = GetIt.instance;
 Future<void> configureDependencies() async {
@@ -76,13 +77,24 @@ Future<void> configureDependencies() async {
 
   if (!getIt.isRegistered<AddMealRepository>()) {
     getIt.registerLazySingleton<AddMealRepository>(
-      () => AddMealRepositoryImpl(getIt<MealAnalysisService>()),
+      () => AddMealRepositoryImpl(
+        getIt<MealAnalysisService>(),
+        firestoreService: getIt<FirestoreService>(),
+        imageBBService: getIt<ImageBBService>(),
+        authService: getIt<FirebaseAuthService>(),
+      ),
     );
   }
 
   if (!getIt.isRegistered<AddMealCubit>()) {
     getIt.registerFactory<AddMealCubit>(
       () => AddMealCubit(getIt<AddMealRepository>()),
+    );
+  }
+
+  if (!getIt.isRegistered<SaveMealCubit>()) {
+    getIt.registerFactory<SaveMealCubit>(
+      () => SaveMealCubit(getIt<AddMealRepository>()),
     );
   }
 }

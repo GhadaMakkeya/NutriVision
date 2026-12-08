@@ -42,6 +42,8 @@
 //     backend recursive delete (Cloud Function / firebase-tools) instead
 //     of looping from the client.
 
+import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:nutrivision/core/error/failure_code.dart';
 import 'package:nutrivision/features/add_meal/data/models/meal_analysis.dart';
@@ -196,11 +198,13 @@ class FirestoreService {
             ? null
             : imageUrl!.trim(),
       );
-      await docRef.set({
-        ...saved.toJson(),
-        // Server timestamp wins over the (null) value in toJson().
-        'createdAt': FieldValue.serverTimestamp(),
-      });
+      await docRef
+          .set({
+            ...saved.toJson(),
+            // Server timestamp wins over the (null) value in toJson().
+            'createdAt': FieldValue.serverTimestamp(),
+          })
+          .timeout(const Duration(seconds: 20));
       return docRef.id;
     });
   }
@@ -424,6 +428,11 @@ class FirestoreService {
       return await run();
     } on FirestoreServiceException {
       rethrow;
+    } on TimeoutException catch (e) {
+      throw FirestoreServiceException(
+        code: FailureCode.timeout,
+        debugDetails: e.toString(),
+      );
     } on FirebaseException catch (e) {
       throw _mapFirebaseException(e);
     } on FormatException catch (e) {
