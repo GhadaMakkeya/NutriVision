@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nutrivision/core/constants/app_assets.dart';
 import 'package:nutrivision/core/theme/theme_manager/theme_extensions.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 /// Displays the user-selected meal photo or the workflow-provided photo URL.
 class MealAnalysisImage extends StatelessWidget {
@@ -37,6 +38,10 @@ class MealAnalysisImage extends StatelessWidget {
         height: height.h,
         fit: BoxFit.cover,
         filterQuality: FilterQuality.high,
+        frameBuilder: (_, child, frame, wasSynchronouslyLoaded) {
+          if (wasSynchronouslyLoaded || frame != null) return child;
+          return _ImageShimmerPlaceholder(height: height.h);
+        },
         errorBuilder: (_, _, _) => const _LocalPlaceholderAsset(),
       );
     } else {
@@ -107,6 +112,8 @@ class FoodPhotoImage extends StatelessWidget {
         fit: fit,
         fadeInDuration: Duration.zero,
         fadeOutDuration: Duration.zero,
+        placeholderFadeInDuration: Duration.zero,
+        placeholder: (_, _) => _ImageShimmerPlaceholder(height: height),
         errorWidget: (_, _, _) => _fallback(),
       );
     }
@@ -115,6 +122,20 @@ class FoodPhotoImage extends StatelessWidget {
 
   Widget _fallback() {
     return _LocalPlaceholderAsset(width: width, height: height, fit: fit);
+  }
+}
+
+class _ImageShimmerPlaceholder extends StatelessWidget {
+  const _ImageShimmerPlaceholder({this.height});
+
+  final double? height;
+
+  @override
+  Widget build(BuildContext context) {
+    return Skeletonizer(
+      enabled: true,
+      child: Bone(height: height, borderRadius: BorderRadius.circular(12.r)),
+    );
   }
 }
 
