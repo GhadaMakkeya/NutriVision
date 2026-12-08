@@ -26,12 +26,14 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m2(value) => "${value} جم";
 
-  static String m3(email) => "تم تسجيل الدخول باسم ${email}";
+  static String m3(author) => "الصورة بواسطة ${author}";
 
-  static String m4(count) =>
-      "${Intl.plural(count, zero: 'يجب أن يكون الطول أقل من صفر أحرف', one: 'يجب أن يكون الطول أقل من حرف واحد', two: 'يجب أن يكون الطول أقل من حرفين', few: 'يجب أن يكون الطول أقل من ${count} أحرف', many: 'يجب أن يكون الطول أقل من ${count} حرفًا', other: 'يجب أن يكون الطول أقل من ${count} حرف')}";
+  static String m4(email) => "تم تسجيل الدخول باسم ${email}";
 
   static String m5(count) =>
+      "${Intl.plural(count, zero: 'يجب أن يكون الطول أقل من صفر أحرف', one: 'يجب أن يكون الطول أقل من حرف واحد', two: 'يجب أن يكون الطول أقل من حرفين', few: 'يجب أن يكون الطول أقل من ${count} أحرف', many: 'يجب أن يكون الطول أقل من ${count} حرفًا', other: 'يجب أن يكون الطول أقل من ${count} حرف')}";
+
+  static String m6(count) =>
       "${Intl.plural(count, zero: 'يجب ألا يقل الطول عن صفر أحرف', one: 'يجب أن يتكون من حرف واحد على الأقل', two: 'يجب أن يتكون من حرفين على الأقل', few: 'يجب أن يتكون من ${count} أحرف على الأقل', many: 'يجب أن يتكون من ${count} حرفًا على الأقل', other: 'يجب أن يتكون من ${count} حرف على الأقل')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -47,13 +49,41 @@ class MessageLookup extends MessageLookupByLibrary {
     "aiAnalysisResultTitle": MessageLookupByLibrary.simpleMessage(
       "نتيجة التحليل الذكي",
     ),
+    "aiChatInputHint": MessageLookupByLibrary.simpleMessage(
+      "اسأل عن التغذية أو وجبتك...",
+    ),
+    "aiChatTitle": MessageLookupByLibrary.simpleMessage(
+      "محادثة التغذية بالذكاء الاصطناعي",
+    ),
+    "aiChatWelcome": MessageLookupByLibrary.simpleMessage(
+      "اسألني عن التغذية أو عن وجبتك المحللة.",
+    ),
+    "allergyEggs": MessageLookupByLibrary.simpleMessage("البيض"),
+    "allergyMilk": MessageLookupByLibrary.simpleMessage("الحليب"),
+    "allergyOther": MessageLookupByLibrary.simpleMessage("أخرى"),
+    "allergyPeanuts": MessageLookupByLibrary.simpleMessage("الفول السوداني"),
+    "allergySafetyHint": MessageLookupByLibrary.simpleMessage(
+      "تحقق دائمًا من ملصقات الطعام ومعلومات المكونات.",
+    ),
+    "allergySoy": MessageLookupByLibrary.simpleMessage("الصويا"),
+    "allergyTreeNuts": MessageLookupByLibrary.simpleMessage("المكسرات الشجرية"),
     "alreadyHaveAccount": MessageLookupByLibrary.simpleMessage(
       "لديك حساب بالفعل؟",
+    ),
+    "alternativesLoadError": MessageLookupByLibrary.simpleMessage(
+      "تعذر تحميل البدائل. حاول مرة أخرى.",
     ),
     "analyzeWithAi": MessageLookupByLibrary.simpleMessage(
       "تحليل بالذكاء الاصطناعي",
     ),
+    "analyzingAlternative": MessageLookupByLibrary.simpleMessage(
+      "جارٍ تحليل هذا البديل...",
+    ),
     "appName": MessageLookupByLibrary.simpleMessage("NutriVision"),
+    "appSettings": MessageLookupByLibrary.simpleMessage("إعدادات التطبيق"),
+    "askAiAboutMeal": MessageLookupByLibrary.simpleMessage(
+      "اسأل الذكاء الاصطناعي عن هذه الوجبة",
+    ),
     "backToLogin": MessageLookupByLibrary.simpleMessage(
       "العودة إلى تسجيل الدخول",
     ),
@@ -61,6 +91,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "carbs": MessageLookupByLibrary.simpleMessage("الكربوهيدرات"),
     "carbsLabel": MessageLookupByLibrary.simpleMessage("الكربوهيدرات"),
     "changePhoto": MessageLookupByLibrary.simpleMessage("تغيير الصورة"),
+    "chooseAny": MessageLookupByLibrary.simpleMessage("اختر ما يناسبك"),
     "chooseFromGallery": MessageLookupByLibrary.simpleMessage(
       "الاختيار من المعرض",
     ),
@@ -76,7 +107,22 @@ class MessageLookup extends MessageLookupByLibrary {
     "detailedNutritionTitle": MessageLookupByLibrary.simpleMessage(
       "التغذية التفصيلية",
     ),
+    "dietaryConflictHint": MessageLookupByLibrary.simpleMessage(
+      "لا يمكن اختيار النباتي والنباتي الصرف معًا.",
+    ),
+    "dietaryIntroSubtitle": MessageLookupByLibrary.simpleMessage(
+      "يساعدنا ذلك على تقديم وصفات وبدائل صحية تناسب احتياجاتك.",
+    ),
+    "dietaryIntroTitle": MessageLookupByLibrary.simpleMessage(
+      "أخبرنا عن نظامك الغذائي",
+    ),
+    "dietaryPreferencesTitle": MessageLookupByLibrary.simpleMessage(
+      "التفضيلات الغذائية",
+    ),
     "dontHaveAccount": MessageLookupByLibrary.simpleMessage("ليس لديك حساب؟"),
+    "editPreferences": MessageLookupByLibrary.simpleMessage(
+      "تعديل التفضيلات الغذائية",
+    ),
     "emailAddress": MessageLookupByLibrary.simpleMessage("البريد الإلكتروني"),
     "emailHint": MessageLookupByLibrary.simpleMessage("you@example.com"),
     "emailNotVerifiedYet": MessageLookupByLibrary.simpleMessage(
@@ -176,6 +222,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "fat": MessageLookupByLibrary.simpleMessage("الدهون"),
     "fatLabel": MessageLookupByLibrary.simpleMessage("الدهون"),
+    "foodAllergies": MessageLookupByLibrary.simpleMessage("حساسية الطعام"),
     "forgotPassword": MessageLookupByLibrary.simpleMessage(
       "هل نسيت كلمة المرور؟",
     ),
@@ -188,19 +235,26 @@ class MessageLookup extends MessageLookupByLibrary {
     "fullName": MessageLookupByLibrary.simpleMessage("الاسم الكامل"),
     "fullNameHint": MessageLookupByLibrary.simpleMessage("أدخل اسمك"),
     "getStarted": MessageLookupByLibrary.simpleMessage("ابدأ الآن"),
+    "glutenFreeDiet": MessageLookupByLibrary.simpleMessage("خالٍ من الغلوتين"),
     "goodMorning": MessageLookupByLibrary.simpleMessage("صباح الخير"),
     "gramsWithPercent": m1,
     "gramsWithUnit": m2,
+    "healthGoals": MessageLookupByLibrary.simpleMessage("الأهداف الصحية"),
     "healthScoreTitle": MessageLookupByLibrary.simpleMessage("مؤشر الصحة"),
     "healthyAlternatives": MessageLookupByLibrary.simpleMessage("بدائل صحية"),
     "healthyAlternativesTitle": MessageLookupByLibrary.simpleMessage(
       "بدائل صحية",
     ),
+    "helpSupport": MessageLookupByLibrary.simpleMessage("المساعدة والدعم"),
     "hidePassword": MessageLookupByLibrary.simpleMessage("إخفاء كلمة المرور"),
+    "highProteinDiet": MessageLookupByLibrary.simpleMessage("غني بالبروتين"),
     "homeSubtitle": MessageLookupByLibrary.simpleMessage(
       "خطوات صغيرة تصنع تغييرًا كبيرًا.",
     ),
+    "ingredientsTab": MessageLookupByLibrary.simpleMessage("مكونات"),
     "kcal": MessageLookupByLibrary.simpleMessage("سعرة"),
+    "ketoDiet": MessageLookupByLibrary.simpleMessage("حمية الكيتو"),
+    "lactoseFreeDiet": MessageLookupByLibrary.simpleMessage("خالٍ من اللاكتوز"),
     "languageArabic": MessageLookupByLibrary.simpleMessage("العربية"),
     "languageEnglish": MessageLookupByLibrary.simpleMessage("English"),
     "languageLabel": MessageLookupByLibrary.simpleMessage("اللغة"),
@@ -209,6 +263,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "سجّل الدخول لمواصلة رحلتك نحو حياة صحية",
     ),
     "logout": MessageLookupByLibrary.simpleMessage("تسجيل الخروج"),
+    "lowSodiumDiet": MessageLookupByLibrary.simpleMessage("قليل الصوديوم"),
+    "lowSugarDiet": MessageLookupByLibrary.simpleMessage("قليل السكر"),
     "mealAnalyzedSuccess": MessageLookupByLibrary.simpleMessage(
       "تم تحليل الوجبة بنجاح.",
     ),
@@ -221,11 +277,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "mealPhotoPromptTitle": MessageLookupByLibrary.simpleMessage(
       "ارفع صورة للوجبة أو التقطها",
     ),
+    "mealsTab": MessageLookupByLibrary.simpleMessage("وجبات"),
+    "mindfulSwapTip": MessageLookupByLibrary.simpleMessage("نصيحة لبديل صحي"),
     "navCharts": MessageLookupByLibrary.simpleMessage("الرسوم البيانية"),
+    "navChat": MessageLookupByLibrary.simpleMessage("محادثة الذكاء الاصطناعي"),
     "navHistory": MessageLookupByLibrary.simpleMessage("السجل"),
     "navHome": MessageLookupByLibrary.simpleMessage("الرئيسية"),
     "navProfile": MessageLookupByLibrary.simpleMessage("الملف الشخصي"),
     "next": MessageLookupByLibrary.simpleMessage("التالي"),
+    "noAlternatives": MessageLookupByLibrary.simpleMessage(
+      "لا توجد بدائل تطابق بحثك وتفضيلاتك.",
+    ),
     "noAnalysisData": MessageLookupByLibrary.simpleMessage(
       "لا توجد بيانات تحليل متاحة.",
     ),
@@ -236,6 +298,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "أضف ملاحظة (اختياري)...",
     ),
     "notesLabel": MessageLookupByLibrary.simpleMessage("ملاحظات"),
+    "notifications": MessageLookupByLibrary.simpleMessage("الإشعارات"),
     "onboardingOneDescription": MessageLookupByLibrary.simpleMessage(
       "صِف وجبتك ببساطة لتحصل على تحليل فوري واقتراحات لبدائل صحية.",
     ),
@@ -255,8 +318,27 @@ class MessageLookup extends MessageLookupByLibrary {
       "خيارات صحية\nبكل سهولة",
     ),
     "or": MessageLookupByLibrary.simpleMessage("أو"),
+    "otherAllergyHint": MessageLookupByLibrary.simpleMessage(
+      "اكتب نوع الحساسية",
+    ),
+    "otherAllergyRequired": MessageLookupByLibrary.simpleMessage(
+      "اكتب نوع الحساسية الأخرى للمتابعة.",
+    ),
     "password": MessageLookupByLibrary.simpleMessage("كلمة المرور"),
     "passwordHint": MessageLookupByLibrary.simpleMessage("أدخل كلمة المرور"),
+    "personalInformation": MessageLookupByLibrary.simpleMessage(
+      "المعلومات الشخصية",
+    ),
+    "photoCredit": m3,
+    "preferencesSaveError": MessageLookupByLibrary.simpleMessage(
+      "تعذر حفظ التفضيلات. حاول مرة أخرى.",
+    ),
+    "preferencesSaved": MessageLookupByLibrary.simpleMessage(
+      "تم حفظ التفضيلات.",
+    ),
+    "profileSettingsTitle": MessageLookupByLibrary.simpleMessage(
+      "الملف الشخصي والإعدادات",
+    ),
     "protein": MessageLookupByLibrary.simpleMessage("البروتين"),
     "proteinLabel": MessageLookupByLibrary.simpleMessage("البروتين"),
     "quickActions": MessageLookupByLibrary.simpleMessage("إجراءات سريعة"),
@@ -271,19 +353,28 @@ class MessageLookup extends MessageLookupByLibrary {
     "retry": MessageLookupByLibrary.simpleMessage("إعادة المحاولة"),
     "saveChanges": MessageLookupByLibrary.simpleMessage("حفظ التغييرات"),
     "saveMeal": MessageLookupByLibrary.simpleMessage("حفظ الوجبة"),
+    "savePreferences": MessageLookupByLibrary.simpleMessage("حفظ التفضيلات"),
     "scanImage": MessageLookupByLibrary.simpleMessage("اختيار صورة"),
     "searchHint": MessageLookupByLibrary.simpleMessage(
       "ابحث عن وجبات أو وصفات أو عناصر غذائية...",
     ),
+    "searchIngredientHint": MessageLookupByLibrary.simpleMessage(
+      "ابحث عن مكوّن...",
+    ),
+    "searchMealHint": MessageLookupByLibrary.simpleMessage("ابحث عن وجبة..."),
+    "searchSnackHint": MessageLookupByLibrary.simpleMessage(
+      "ابحث عن وجبة خفيفة...",
+    ),
     "selectImageSource": MessageLookupByLibrary.simpleMessage(
       "اختر مصدر الصورة",
     ),
+    "sendMessage": MessageLookupByLibrary.simpleMessage("إرسال"),
     "sendResetLink": MessageLookupByLibrary.simpleMessage(
       "إرسال رابط إعادة التعيين",
     ),
     "showPassword": MessageLookupByLibrary.simpleMessage("إظهار كلمة المرور"),
     "signUp": MessageLookupByLibrary.simpleMessage("إنشاء حساب"),
-    "signedInAs": m3,
+    "signedInAs": m4,
     "signedInSuccessfully": MessageLookupByLibrary.simpleMessage(
       "تم تسجيل الدخول بنجاح.",
     ),
@@ -291,6 +382,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "ابدأ رحلتك نحو حياة أكثر صحة",
     ),
     "skip": MessageLookupByLibrary.simpleMessage("تخطي"),
+    "snacksTab": MessageLookupByLibrary.simpleMessage("وجبات خفيفة"),
     "splashTagline": MessageLookupByLibrary.simpleMessage(
       "غذاء أفضل\nحياة أكثر إشراقًا",
     ),
@@ -307,8 +399,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "validationInvalidEmail": MessageLookupByLibrary.simpleMessage(
       "البريد الإلكتروني غير صالح",
     ),
-    "validationMaxLength": m4,
-    "validationMinLength": m5,
+    "validationMaxLength": m5,
+    "validationMinLength": m6,
     "validationNumber": MessageLookupByLibrary.simpleMessage(
       "يجب أن تحتوي كلمة المرور على رقم واحد على الأقل",
     ),
@@ -318,6 +410,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "validationValidName": MessageLookupByLibrary.simpleMessage(
       "أدخل اسمًا صالحًا",
     ),
+    "veganDiet": MessageLookupByLibrary.simpleMessage("نباتي صرف"),
+    "vegetarianDiet": MessageLookupByLibrary.simpleMessage("نباتي"),
     "verificationEmailSent": MessageLookupByLibrary.simpleMessage(
       "تم إرسال رسالة التحقق.",
     ),

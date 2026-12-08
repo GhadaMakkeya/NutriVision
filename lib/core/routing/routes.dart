@@ -12,4 +12,7 @@ class Routes {
   static const String addMealScreen = '/addMealScreen';
   static const String mealResultScreen = '/mealResultScreen';
   static const String mealDetailsScreen = '/mealDetailsScreen';
+  static const String aiChatScreen = '/aiChatScreen';
+  static const String dietaryPreferencesScreen = '/dietaryPreferencesScreen';
+  static const String healthyAlternativesScreen = '/healthyAlternativesScreen';
 }

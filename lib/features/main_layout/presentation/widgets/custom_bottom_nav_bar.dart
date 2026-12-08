@@ -32,6 +32,11 @@ class CustomBottomNavBar extends StatelessWidget {
           selectedIcon: const Icon(Icons.stacked_bar_chart),
           label: S.of(context).navCharts,
         ),
+        NavigationDestination(
+          icon: const Icon(Icons.person_outline_rounded),
+          selectedIcon: const Icon(Icons.person_rounded),
+          label: S.of(context).navProfile,
+        ),
       ],
     );
   }

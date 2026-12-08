@@ -5,7 +5,7 @@
 //
 // Structure (exactly as required):
 //   users/{userId}
-//     name, email, imageUrl, createdAt, updatedAt
+//     name, email, imageUrl, dietaryPreferences, createdAt, updatedAt
 //   users/{userId}/meals/{mealId}
 //     name, calories, healthLabel, imageQuery, macros, macrosPercent,
 //     healthScore, healthHeadline, healthSummary, advice, alternatives,
@@ -48,6 +48,7 @@ import 'package:nutrivision/features/add_meal/data/models/meal_analysis.dart';
 import 'package:nutrivision/features/add_meal/data/models/saved_meal.dart';
 import 'package:nutrivision/features/auth/data/models/user_profile.dart';
 import 'package:nutrivision/features/chat/data/models/chat_models.dart';
+import 'package:nutrivision/features/dietary_preferences/data/models/dietary_preferences.dart';
 
 /// Typed error thrown by [FirestoreService].
 /// Mirrors [MealAnalysisException] in MealAnalysisService.
@@ -99,7 +100,7 @@ class FirestoreService {
   // User profile
   // ------------------------------------------------------------------
 
-  /// Creates (or overwrites) the profile document for [userId].
+  /// Creates or merges profile fields into the document for [userId].
   /// [userId] must be the Firebase Auth UID.
   Future<void> createUserProfile({
     required String userId,
@@ -126,7 +127,7 @@ class FirestoreService {
     if (trimmedImageUrl != null && trimmedImageUrl.isNotEmpty) {
       data['imageUrl'] = trimmedImageUrl;
     }
-    return _guard(() => _userDoc(uid).set(data));
+    return _guard(() => _userDoc(uid).set(data, SetOptions(merge: true)));
   }
 
   /// Returns the profile for [userId], or null when it does not exist.
@@ -166,6 +167,34 @@ class FirestoreService {
       updates['imageUrl'] = trimmedImageUrl;
     }
     return _guard(() => _userDoc(uid).update(updates));
+  }
+
+  /// Returns dietary preferences for [userId], or empty preferences when the
+  /// user document or its dietaryPreferences field does not exist.
+  Future<DietaryPreferences> getDietaryPreferences(String userId) async {
+    final uid = _requireId(userId, 'userId');
+    return _guard(() async {
+      final snapshot = await _userDoc(uid).get();
+      final value = snapshot.data()?['dietaryPreferences'];
+      if (value is! Map) return const DietaryPreferences();
+      return DietaryPreferences.fromFirestoreMap(
+        Map<String, dynamic>.from(value),
+      );
+    });
+  }
+
+  /// Saves dietary preferences without replacing other user profile fields.
+  Future<void> saveDietaryPreferences({
+    required String userId,
+    required DietaryPreferences preferences,
+  }) async {
+    final uid = _requireId(userId, 'userId');
+    return _guard(
+      () => _userDoc(uid).set({
+        'dietaryPreferences': preferences.toFirestoreMap(),
+        'updatedAt': FieldValue.serverTimestamp(),
+      }, SetOptions(merge: true)),
+    );
   }
 
   // ------------------------------------------------------------------
