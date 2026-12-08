@@ -26,12 +26,14 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m2(value) => "${value}g";
 
-  static String m3(email) => "Signed in as ${email}";
+  static String m3(author) => "Photo by ${author}";
 
-  static String m4(count) =>
-      "${Intl.plural(count, one: 'Must be less than one character', other: 'Must be less than ${count} characters')}";
+  static String m4(email) => "Signed in as ${email}";
 
   static String m5(count) =>
+      "${Intl.plural(count, one: 'Must be less than one character', other: 'Must be less than ${count} characters')}";
+
+  static String m6(count) =>
       "${Intl.plural(count, one: 'Must be at least one character', other: 'Must be at least ${count} characters')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -43,16 +45,42 @@ class MessageLookup extends MessageLookupByLibrary {
     "aiAnalysisResultTitle": MessageLookupByLibrary.simpleMessage(
       "AI Analysis Result",
     ),
+    "aiChatInputHint": MessageLookupByLibrary.simpleMessage(
+      "Ask about nutrition or your meal...",
+    ),
+    "aiChatTitle": MessageLookupByLibrary.simpleMessage("AI Nutrition Chat"),
+    "aiChatWelcome": MessageLookupByLibrary.simpleMessage(
+      "Ask a nutrition question or ask about your analyzed meal.",
+    ),
+    "allergyEggs": MessageLookupByLibrary.simpleMessage("Eggs"),
+    "allergyMilk": MessageLookupByLibrary.simpleMessage("Milk"),
+    "allergyOther": MessageLookupByLibrary.simpleMessage("Other"),
+    "allergyPeanuts": MessageLookupByLibrary.simpleMessage("Peanuts"),
+    "allergySafetyHint": MessageLookupByLibrary.simpleMessage(
+      "Always verify food labels and ingredient information.",
+    ),
+    "allergySoy": MessageLookupByLibrary.simpleMessage("Soy"),
+    "allergyTreeNuts": MessageLookupByLibrary.simpleMessage("Tree Nuts"),
     "alreadyHaveAccount": MessageLookupByLibrary.simpleMessage(
       "Already have an account?",
     ),
+    "alternativesLoadError": MessageLookupByLibrary.simpleMessage(
+      "Couldn\'t load alternatives. Please try again.",
+    ),
     "analyzeWithAi": MessageLookupByLibrary.simpleMessage("Analyze with AI"),
+    "analyzingAlternative": MessageLookupByLibrary.simpleMessage(
+      "Analyzing this alternative...",
+    ),
     "appName": MessageLookupByLibrary.simpleMessage("NutriVision"),
+    "askAiAboutMeal": MessageLookupByLibrary.simpleMessage(
+      "Ask AI about this meal",
+    ),
     "backToLogin": MessageLookupByLibrary.simpleMessage("Back to log in"),
     "caloriesWithUnit": m0,
     "carbs": MessageLookupByLibrary.simpleMessage("Carbs"),
     "carbsLabel": MessageLookupByLibrary.simpleMessage("Carbs"),
     "changePhoto": MessageLookupByLibrary.simpleMessage("Change Photo"),
+    "chooseAny": MessageLookupByLibrary.simpleMessage("Choose any"),
     "chooseFromGallery": MessageLookupByLibrary.simpleMessage(
       "Choose from Gallery",
     ),
@@ -70,8 +98,23 @@ class MessageLookup extends MessageLookupByLibrary {
     "detailedNutritionTitle": MessageLookupByLibrary.simpleMessage(
       "Detailed Nutrition",
     ),
+    "dietaryConflictHint": MessageLookupByLibrary.simpleMessage(
+      "Vegetarian and Vegan can\'t be selected together.",
+    ),
+    "dietaryIntroSubtitle": MessageLookupByLibrary.simpleMessage(
+      "This helps us provide better recipes and healthy alternatives based on your needs.",
+    ),
+    "dietaryIntroTitle": MessageLookupByLibrary.simpleMessage(
+      "Tell us about your diet",
+    ),
+    "dietaryPreferencesTitle": MessageLookupByLibrary.simpleMessage(
+      "Dietary Preferences",
+    ),
     "dontHaveAccount": MessageLookupByLibrary.simpleMessage(
       "Don\'t have an account?",
+    ),
+    "editPreferences": MessageLookupByLibrary.simpleMessage(
+      "Edit dietary preferences",
     ),
     "emailAddress": MessageLookupByLibrary.simpleMessage("Email Address"),
     "emailHint": MessageLookupByLibrary.simpleMessage("you@example.com"),
@@ -170,6 +213,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "fat": MessageLookupByLibrary.simpleMessage("Fat"),
     "fatLabel": MessageLookupByLibrary.simpleMessage("Fat"),
+    "foodAllergies": MessageLookupByLibrary.simpleMessage("Food Allergies"),
     "forgotPassword": MessageLookupByLibrary.simpleMessage("Forgot Password?"),
     "forgotPasswordSubtitle": MessageLookupByLibrary.simpleMessage(
       "Enter the email linked to your account. We\'ll send you a link to reset your password.",
@@ -180,6 +224,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "fullName": MessageLookupByLibrary.simpleMessage("Full Name"),
     "fullNameHint": MessageLookupByLibrary.simpleMessage("Enter your name"),
     "getStarted": MessageLookupByLibrary.simpleMessage("Get Started"),
+    "glutenFreeDiet": MessageLookupByLibrary.simpleMessage("Gluten-Free"),
     "goodMorning": MessageLookupByLibrary.simpleMessage("Good morning"),
     "gramsWithPercent": m1,
     "gramsWithUnit": m2,
@@ -191,10 +236,14 @@ class MessageLookup extends MessageLookupByLibrary {
       "Healthy Alternatives",
     ),
     "hidePassword": MessageLookupByLibrary.simpleMessage("Hide password"),
+    "highProteinDiet": MessageLookupByLibrary.simpleMessage("High Protein"),
     "homeSubtitle": MessageLookupByLibrary.simpleMessage(
       "Small steps make big changes.",
     ),
+    "ingredientsTab": MessageLookupByLibrary.simpleMessage("Ingredients"),
     "kcal": MessageLookupByLibrary.simpleMessage("kcal"),
+    "ketoDiet": MessageLookupByLibrary.simpleMessage("Keto Diet"),
+    "lactoseFreeDiet": MessageLookupByLibrary.simpleMessage("Lactose-Free"),
     "languageArabic": MessageLookupByLibrary.simpleMessage("العربية"),
     "languageEnglish": MessageLookupByLibrary.simpleMessage("English"),
     "languageLabel": MessageLookupByLibrary.simpleMessage("Language"),
@@ -203,6 +252,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "Log in to continue your healthy journey",
     ),
     "logout": MessageLookupByLibrary.simpleMessage("Log out"),
+    "lowSodiumDiet": MessageLookupByLibrary.simpleMessage("Low Sodium"),
+    "lowSugarDiet": MessageLookupByLibrary.simpleMessage("Low Sugar"),
     "mealAnalyzedSuccess": MessageLookupByLibrary.simpleMessage(
       "Meal analyzed successfully.",
     ),
@@ -215,11 +266,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "mealPhotoPromptTitle": MessageLookupByLibrary.simpleMessage(
       "Upload or take a meal photo",
     ),
+    "mealsTab": MessageLookupByLibrary.simpleMessage("Meals"),
+    "mindfulSwapTip": MessageLookupByLibrary.simpleMessage("Mindful Swap Tip"),
     "navCharts": MessageLookupByLibrary.simpleMessage("Charts"),
+    "navChat": MessageLookupByLibrary.simpleMessage("AI Chat"),
     "navHistory": MessageLookupByLibrary.simpleMessage("History"),
     "navHome": MessageLookupByLibrary.simpleMessage("Home"),
     "navProfile": MessageLookupByLibrary.simpleMessage("Profile"),
     "next": MessageLookupByLibrary.simpleMessage("Next"),
+    "noAlternatives": MessageLookupByLibrary.simpleMessage(
+      "No alternatives match your search and preferences.",
+    ),
     "noAnalysisData": MessageLookupByLibrary.simpleMessage(
       "No analysis data available.",
     ),
@@ -249,8 +306,21 @@ class MessageLookup extends MessageLookupByLibrary {
       "Healthy Choices,\nMade Easy",
     ),
     "or": MessageLookupByLibrary.simpleMessage("OR"),
+    "otherAllergyHint": MessageLookupByLibrary.simpleMessage(
+      "Describe the allergy",
+    ),
+    "otherAllergyRequired": MessageLookupByLibrary.simpleMessage(
+      "Describe your other allergy to continue.",
+    ),
     "password": MessageLookupByLibrary.simpleMessage("Password"),
     "passwordHint": MessageLookupByLibrary.simpleMessage("Enter password"),
+    "photoCredit": m3,
+    "preferencesSaveError": MessageLookupByLibrary.simpleMessage(
+      "Couldn\'t save preferences. Please try again.",
+    ),
+    "preferencesSaved": MessageLookupByLibrary.simpleMessage(
+      "Preferences saved.",
+    ),
     "protein": MessageLookupByLibrary.simpleMessage("Protein"),
     "proteinLabel": MessageLookupByLibrary.simpleMessage("Protein"),
     "quickActions": MessageLookupByLibrary.simpleMessage("Quick Actions"),
@@ -265,17 +335,28 @@ class MessageLookup extends MessageLookupByLibrary {
     "retry": MessageLookupByLibrary.simpleMessage("Retry"),
     "saveChanges": MessageLookupByLibrary.simpleMessage("Save Changes"),
     "saveMeal": MessageLookupByLibrary.simpleMessage("Save Meal"),
+    "savePreferences": MessageLookupByLibrary.simpleMessage("Save Preferences"),
     "scanImage": MessageLookupByLibrary.simpleMessage("Scan Image"),
     "searchHint": MessageLookupByLibrary.simpleMessage(
       "Search for meals, recipes or nutrients...",
     ),
+    "searchIngredientHint": MessageLookupByLibrary.simpleMessage(
+      "Search for an ingredient...",
+    ),
+    "searchMealHint": MessageLookupByLibrary.simpleMessage(
+      "Search for a meal...",
+    ),
+    "searchSnackHint": MessageLookupByLibrary.simpleMessage(
+      "Search for a snack...",
+    ),
     "selectImageSource": MessageLookupByLibrary.simpleMessage(
       "Select Image Source",
     ),
+    "sendMessage": MessageLookupByLibrary.simpleMessage("Send message"),
     "sendResetLink": MessageLookupByLibrary.simpleMessage("Send reset link"),
     "showPassword": MessageLookupByLibrary.simpleMessage("Show password"),
     "signUp": MessageLookupByLibrary.simpleMessage("Sign Up"),
-    "signedInAs": m3,
+    "signedInAs": m4,
     "signedInSuccessfully": MessageLookupByLibrary.simpleMessage(
       "Signed in successfully.",
     ),
@@ -283,6 +364,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Start your journey to a healthier you",
     ),
     "skip": MessageLookupByLibrary.simpleMessage("Skip"),
+    "snacksTab": MessageLookupByLibrary.simpleMessage("Snacks"),
     "splashTagline": MessageLookupByLibrary.simpleMessage(
       "Better Food\nBrighter You",
     ),
@@ -299,8 +381,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "validationInvalidEmail": MessageLookupByLibrary.simpleMessage(
       "Invalid email address",
     ),
-    "validationMaxLength": m4,
-    "validationMinLength": m5,
+    "validationMaxLength": m5,
+    "validationMinLength": m6,
     "validationNumber": MessageLookupByLibrary.simpleMessage(
       "Must contain at least one number",
     ),
@@ -310,6 +392,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "validationValidName": MessageLookupByLibrary.simpleMessage(
       "Enter a valid name",
     ),
+    "veganDiet": MessageLookupByLibrary.simpleMessage("Vegan"),
+    "vegetarianDiet": MessageLookupByLibrary.simpleMessage("Vegetarian"),
     "verificationEmailSent": MessageLookupByLibrary.simpleMessage(
       "Verification email sent.",
     ),

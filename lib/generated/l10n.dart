@@ -989,6 +989,26 @@ class S {
     );
   }
 
+  /// `Analyzing this alternative...`
+  String get analyzingAlternative {
+    return Intl.message(
+      'Analyzing this alternative...',
+      name: 'analyzingAlternative',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Photo by {author}`
+  String photoCredit(String author) {
+    return Intl.message(
+      'Photo by $author',
+      name: 'photoCredit',
+      desc: '',
+      args: [author],
+    );
+  }
+
   /// `Save Meal`
   String get saveMeal {
     return Intl.message('Save Meal', name: 'saveMeal', desc: '', args: []);
@@ -1279,6 +1299,311 @@ class S {
     );
   }
 
+  /// `Dietary Preferences`
+  String get dietaryPreferencesTitle {
+    return Intl.message(
+      'Dietary Preferences',
+      name: 'dietaryPreferencesTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tell us about your diet`
+  String get dietaryIntroTitle {
+    return Intl.message(
+      'Tell us about your diet',
+      name: 'dietaryIntroTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This helps us provide better recipes and healthy alternatives based on your needs.`
+  String get dietaryIntroSubtitle {
+    return Intl.message(
+      'This helps us provide better recipes and healthy alternatives based on your needs.',
+      name: 'dietaryIntroSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose any`
+  String get chooseAny {
+    return Intl.message('Choose any', name: 'chooseAny', desc: '', args: []);
+  }
+
+  /// `Vegetarian`
+  String get vegetarianDiet {
+    return Intl.message(
+      'Vegetarian',
+      name: 'vegetarianDiet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Vegan`
+  String get veganDiet {
+    return Intl.message('Vegan', name: 'veganDiet', desc: '', args: []);
+  }
+
+  /// `Gluten-Free`
+  String get glutenFreeDiet {
+    return Intl.message(
+      'Gluten-Free',
+      name: 'glutenFreeDiet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Lactose-Free`
+  String get lactoseFreeDiet {
+    return Intl.message(
+      'Lactose-Free',
+      name: 'lactoseFreeDiet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Low Sugar`
+  String get lowSugarDiet {
+    return Intl.message('Low Sugar', name: 'lowSugarDiet', desc: '', args: []);
+  }
+
+  /// `Low Sodium`
+  String get lowSodiumDiet {
+    return Intl.message(
+      'Low Sodium',
+      name: 'lowSodiumDiet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `High Protein`
+  String get highProteinDiet {
+    return Intl.message(
+      'High Protein',
+      name: 'highProteinDiet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Keto Diet`
+  String get ketoDiet {
+    return Intl.message('Keto Diet', name: 'ketoDiet', desc: '', args: []);
+  }
+
+  /// `Vegetarian and Vegan can't be selected together.`
+  String get dietaryConflictHint {
+    return Intl.message(
+      'Vegetarian and Vegan can\'t be selected together.',
+      name: 'dietaryConflictHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Food Allergies`
+  String get foodAllergies {
+    return Intl.message(
+      'Food Allergies',
+      name: 'foodAllergies',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Peanuts`
+  String get allergyPeanuts {
+    return Intl.message('Peanuts', name: 'allergyPeanuts', desc: '', args: []);
+  }
+
+  /// `Milk`
+  String get allergyMilk {
+    return Intl.message('Milk', name: 'allergyMilk', desc: '', args: []);
+  }
+
+  /// `Eggs`
+  String get allergyEggs {
+    return Intl.message('Eggs', name: 'allergyEggs', desc: '', args: []);
+  }
+
+  /// `Tree Nuts`
+  String get allergyTreeNuts {
+    return Intl.message(
+      'Tree Nuts',
+      name: 'allergyTreeNuts',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Soy`
+  String get allergySoy {
+    return Intl.message('Soy', name: 'allergySoy', desc: '', args: []);
+  }
+
+  /// `Other`
+  String get allergyOther {
+    return Intl.message('Other', name: 'allergyOther', desc: '', args: []);
+  }
+
+  /// `Describe the allergy`
+  String get otherAllergyHint {
+    return Intl.message(
+      'Describe the allergy',
+      name: 'otherAllergyHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Describe your other allergy to continue.`
+  String get otherAllergyRequired {
+    return Intl.message(
+      'Describe your other allergy to continue.',
+      name: 'otherAllergyRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Always verify food labels and ingredient information.`
+  String get allergySafetyHint {
+    return Intl.message(
+      'Always verify food labels and ingredient information.',
+      name: 'allergySafetyHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save Preferences`
+  String get savePreferences {
+    return Intl.message(
+      'Save Preferences',
+      name: 'savePreferences',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Preferences saved.`
+  String get preferencesSaved {
+    return Intl.message(
+      'Preferences saved.',
+      name: 'preferencesSaved',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Couldn't save preferences. Please try again.`
+  String get preferencesSaveError {
+    return Intl.message(
+      'Couldn\'t save preferences. Please try again.',
+      name: 'preferencesSaveError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Snacks`
+  String get snacksTab {
+    return Intl.message('Snacks', name: 'snacksTab', desc: '', args: []);
+  }
+
+  /// `Meals`
+  String get mealsTab {
+    return Intl.message('Meals', name: 'mealsTab', desc: '', args: []);
+  }
+
+  /// `Ingredients`
+  String get ingredientsTab {
+    return Intl.message(
+      'Ingredients',
+      name: 'ingredientsTab',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Search for a snack...`
+  String get searchSnackHint {
+    return Intl.message(
+      'Search for a snack...',
+      name: 'searchSnackHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Search for a meal...`
+  String get searchMealHint {
+    return Intl.message(
+      'Search for a meal...',
+      name: 'searchMealHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Search for an ingredient...`
+  String get searchIngredientHint {
+    return Intl.message(
+      'Search for an ingredient...',
+      name: 'searchIngredientHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Mindful Swap Tip`
+  String get mindfulSwapTip {
+    return Intl.message(
+      'Mindful Swap Tip',
+      name: 'mindfulSwapTip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No alternatives match your search and preferences.`
+  String get noAlternatives {
+    return Intl.message(
+      'No alternatives match your search and preferences.',
+      name: 'noAlternatives',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Couldn't load alternatives. Please try again.`
+  String get alternativesLoadError {
+    return Intl.message(
+      'Couldn\'t load alternatives. Please try again.',
+      name: 'alternativesLoadError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Edit dietary preferences`
+  String get editPreferences {
+    return Intl.message(
+      'Edit dietary preferences',
+      name: 'editPreferences',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Recent Meals`
   String get recentMeals {
     return Intl.message(
@@ -1299,6 +1624,11 @@ class S {
     return Intl.message('Home', name: 'navHome', desc: '', args: []);
   }
 
+  /// `AI Chat`
+  String get navChat {
+    return Intl.message('AI Chat', name: 'navChat', desc: '', args: []);
+  }
+
   /// `History`
   String get navHistory {
     return Intl.message('History', name: 'navHistory', desc: '', args: []);
@@ -1307,6 +1637,56 @@ class S {
   /// `Charts`
   String get navCharts {
     return Intl.message('Charts', name: 'navCharts', desc: '', args: []);
+  }
+
+  /// `AI Nutrition Chat`
+  String get aiChatTitle {
+    return Intl.message(
+      'AI Nutrition Chat',
+      name: 'aiChatTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Ask a nutrition question or ask about your analyzed meal.`
+  String get aiChatWelcome {
+    return Intl.message(
+      'Ask a nutrition question or ask about your analyzed meal.',
+      name: 'aiChatWelcome',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Ask about nutrition or your meal...`
+  String get aiChatInputHint {
+    return Intl.message(
+      'Ask about nutrition or your meal...',
+      name: 'aiChatInputHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Send message`
+  String get sendMessage {
+    return Intl.message(
+      'Send message',
+      name: 'sendMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Ask AI about this meal`
+  String get askAiAboutMeal {
+    return Intl.message(
+      'Ask AI about this meal',
+      name: 'askAiAboutMeal',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Profile`

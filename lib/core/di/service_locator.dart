@@ -8,7 +8,6 @@ import 'package:nutrivision/core/services/imagebb/imagebb_service.dart';
 import 'package:nutrivision/core/utils/cach_helper.dart';
 import 'package:get_it/get_it.dart';
 import 'package:nutrivision/core/localization/locale_cubit.dart';
-import 'package:nutrivision/core/services/pexels/pexels_image_service.dart';
 import 'package:nutrivision/core/theme/theme_manager/theme_cubit.dart';
 import 'package:nutrivision/features/auth/data/repos/auth_repository.dart';
 import 'package:nutrivision/features/auth/data/repos/auth_repository_impl.dart';
@@ -18,6 +17,9 @@ import 'package:nutrivision/features/add_meal/data/repos/add_meal_repository_imp
 import 'package:nutrivision/features/add_meal/data/services/meal_analysis_service.dart';
 import 'package:nutrivision/features/add_meal/domain/repos/add_meal_repository.dart';
 import 'package:nutrivision/features/add_meal/presentation/cubit/add_meal_cubit.dart';
+import 'package:nutrivision/features/ai_chat/data/repos/ai_chat_repository_impl.dart';
+import 'package:nutrivision/features/ai_chat/domain/repos/ai_chat_repository.dart';
+import 'package:nutrivision/features/dietary_preferences/data/repos/dietary_preferences_store.dart';
 
 final getIt = GetIt.instance;
 Future<void> configureDependencies() async {
@@ -65,13 +67,19 @@ Future<void> configureDependencies() async {
     getIt.registerFactory<LocaleCubit>(() => LocaleCubit(getIt<CachHelper>()));
   }
 
-  // Meal Analysis (n8n webhook) & Pexels Image Service
-  if (!getIt.isRegistered<PexelsImageService>()) {
-    getIt.registerLazySingleton<PexelsImageService>(PexelsImageService.new);
+  if (!getIt.isRegistered<DietaryPreferencesStore>()) {
+    getIt.registerLazySingleton<DietaryPreferencesStore>(
+      () => DietaryPreferencesStore(getIt<CachHelper>()),
+    );
   }
 
+  // Meal Analysis (n8n webhook)
   if (!getIt.isRegistered<MealAnalysisService>()) {
-    getIt.registerLazySingleton<MealAnalysisService>(MealAnalysisService.new);
+    getIt.registerLazySingleton<MealAnalysisService>(
+      () => MealAnalysisService(
+        preferencesStore: getIt<DietaryPreferencesStore>(),
+      ),
+    );
   }
 
   if (!getIt.isRegistered<AddMealRepository>()) {
@@ -83,6 +91,12 @@ Future<void> configureDependencies() async {
   if (!getIt.isRegistered<AddMealCubit>()) {
     getIt.registerFactory<AddMealCubit>(
       () => AddMealCubit(getIt<AddMealRepository>()),
+    );
+  }
+
+  if (!getIt.isRegistered<AiChatRepository>()) {
+    getIt.registerLazySingleton<AiChatRepository>(
+      () => AiChatRepositoryImpl(getIt<MealAnalysisService>()),
     );
   }
 }

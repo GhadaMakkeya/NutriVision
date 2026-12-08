@@ -1,13 +1,3 @@
-// REPLACEMENT FILE — intended path:
-//   lib/features/add_meal/data/models/meal_analysis.dart
-// Replace the existing file with this one.
-// ONLY toJson() methods were added. fromJson behaviour is unchanged,
-// and the snake_case AI JSON keys (health_label, macros_percent,
-// image_query, health_score, ...) are preserved exactly, so the AI
-// response parsing keeps working as before.
-// Note: Alternative extends MealAnalysis, so it inherits toJson() —
-// no override is needed.
-
 import 'package:equatable/equatable.dart';
 
 class MealAnalysis extends Equatable {
@@ -16,6 +6,10 @@ class MealAnalysis extends Equatable {
     this.calories = 0,
     this.healthLabel = '',
     this.imageQuery = '',
+    this.imageUrl = '',
+    this.imageAuthor = '',
+    this.imageAuthorUrl = '',
+    this.imageSourceUrl = '',
     this.macros = const Macros(),
     this.macrosPercent = const MacrosPercent(),
     this.healthScore = 0,
@@ -29,6 +23,10 @@ class MealAnalysis extends Equatable {
   final num calories;
   final String healthLabel;
   final String imageQuery;
+  final String imageUrl;
+  final String imageAuthor;
+  final String imageAuthorUrl;
+  final String imageSourceUrl;
   final Macros macros;
   final MacrosPercent macrosPercent;
   final double healthScore;
@@ -48,6 +46,10 @@ class MealAnalysis extends Equatable {
       calories: _parseNum(json['calories']),
       healthLabel: _parseString(json['health_label']),
       imageQuery: _parseString(json['image_query']),
+      imageUrl: _parseString(json['image_url']),
+      imageAuthor: _parseString(json['image_author']),
+      imageAuthorUrl: _parseString(json['image_author_url']),
+      imageSourceUrl: _parseString(json['image_source_url']),
       macros: macrosRaw is Map
           ? Macros.fromJson(Map<String, dynamic>.from(macrosRaw))
           : const Macros(),
@@ -59,15 +61,15 @@ class MealAnalysis extends Equatable {
       healthSummary: _parseString(json['health_summary']),
       advice: adviceRaw is List
           ? adviceRaw
-              .map((e) => e?.toString().trim() ?? '')
-              .where((e) => e.isNotEmpty)
-              .toList()
+                .map((e) => e?.toString().trim() ?? '')
+                .where((e) => e.isNotEmpty)
+                .toList()
           : const [],
       alternatives: alternativesRaw is List
           ? alternativesRaw
-              .whereType<Map>()
-              .map((e) => Alternative.fromJson(Map<String, dynamic>.from(e)))
-              .toList()
+                .whereType<Map>()
+                .map((e) => Alternative.fromJson(Map<String, dynamic>.from(e)))
+                .toList()
           : const [],
     );
   }
@@ -92,26 +94,26 @@ class MealAnalysis extends Equatable {
 
   @override
   List<Object?> get props => [
-        name,
-        calories,
-        healthLabel,
-        imageQuery,
-        macros,
-        macrosPercent,
-        healthScore,
-        healthHeadline,
-        healthSummary,
-        advice,
-        alternatives,
-      ];
+    name,
+    calories,
+    healthLabel,
+    imageQuery,
+    imageUrl,
+    imageAuthor,
+    imageAuthorUrl,
+    imageSourceUrl,
+    macros,
+    macrosPercent,
+    healthScore,
+    healthHeadline,
+    healthSummary,
+    advice,
+    alternatives,
+  ];
 }
 
 class Macros extends Equatable {
-  const Macros({
-    this.proteinG = 0,
-    this.carbsG = 0,
-    this.fatG = 0,
-  });
+  const Macros({this.proteinG = 0, this.carbsG = 0, this.fatG = 0});
 
   final num proteinG;
   final num carbsG;
@@ -138,11 +140,7 @@ class Macros extends Equatable {
 }
 
 class MacrosPercent extends Equatable {
-  const MacrosPercent({
-    this.protein = 0,
-    this.carbs = 0,
-    this.fat = 0,
-  });
+  const MacrosPercent({this.protein = 0, this.carbs = 0, this.fat = 0});
 
   final num protein;
   final num carbs;
@@ -177,6 +175,10 @@ class Alternative extends MealAnalysis {
     super.calories,
     super.healthLabel,
     super.imageQuery,
+    super.imageUrl,
+    super.imageAuthor,
+    super.imageAuthorUrl,
+    super.imageSourceUrl,
     super.macros,
     super.macrosPercent,
     super.healthScore,
@@ -199,6 +201,10 @@ class Alternative extends MealAnalysis {
       calories: base.calories,
       healthLabel: base.healthLabel,
       imageQuery: base.imageQuery,
+      imageUrl: base.imageUrl,
+      imageAuthor: base.imageAuthor,
+      imageAuthorUrl: base.imageAuthorUrl,
+      imageSourceUrl: base.imageSourceUrl,
       macros: base.macros,
       macrosPercent: base.macrosPercent,
       healthScore: base.healthScore,

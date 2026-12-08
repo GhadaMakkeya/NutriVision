@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:nutrivision/features/home/presentation/view/home_screen.dart';
+import 'package:nutrivision/features/ai_chat/presentation/views/ai_chat_screen.dart';
 import 'package:nutrivision/features/main_layout/presentation/cubit/main_layout_cubit.dart';
 import 'package:nutrivision/features/main_layout/presentation/widgets/custom_bottom_nav_bar.dart';
 import 'package:nutrivision/features/meal_history/presentation/view/meal_history_screen.dart';
@@ -23,7 +24,8 @@ class _MainLayoutView extends StatelessWidget {
 
   static final _tabs = <Widget>[
     const HomeScreen(),
-     MealHistoryScreen(),
+    const AiChatScreen(),
+    MealHistoryScreen(),
     const NutritionCharts(),
   ];
 

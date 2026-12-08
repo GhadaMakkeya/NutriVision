@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:nutrivision/core/routing/routes.dart';
 import 'package:nutrivision/features/home/presentation/widgets/home_serach_bar.dart';
 import 'package:nutrivision/features/home/presentation/widgets/quick_actions_card.dart';
 import 'package:nutrivision/generated/l10n.dart';
@@ -21,10 +23,7 @@ class HomeScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              HomeHeader(
-                title: l10n.goodMorning,
-                subtitle: l10n.homeSubtitle,
-              ),
+              HomeHeader(title: l10n.goodMorning, subtitle: l10n.homeSubtitle),
               const SizedBox(height: 18),
               HomeSearchBar(
                 hintText: l10n.searchHint,
@@ -62,15 +61,16 @@ class HomeScreen extends StatelessWidget {
                     child: QuickActionCard(
                       label: l10n.aiAnalysis,
                       icon: Icons.auto_awesome_rounded,
-                      onTap: () {},
+                      onTap: () => context.push(Routes.addMealScreen),
                     ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: QuickActionCard(
                       label: l10n.healthyAlternatives,
-                      icon: Icons.bar_chart_rounded,
-                      onTap: () {},
+                      icon: Icons.restaurant_menu_rounded,
+                      onTap: () =>
+                          context.push(Routes.healthyAlternativesScreen),
                     ),
                   ),
                 ],

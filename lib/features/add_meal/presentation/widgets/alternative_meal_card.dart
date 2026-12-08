@@ -13,10 +13,7 @@ import 'meal_analysis_image.dart';
 /// Compact horizontal card for a healthy alternative meal that opens its full
 /// analysis details on tap.
 class AlternativeMealCard extends StatelessWidget {
-  const AlternativeMealCard({
-    required this.alternative,
-    super.key,
-  });
+  const AlternativeMealCard({required this.alternative, super.key});
 
   final Alternative alternative;
 
@@ -39,6 +36,10 @@ class AlternativeMealCard extends StatelessWidget {
           Routes.mealResultScreen,
           extra: MealResultArgs(
             analysis: alternative,
+            imageUrl: alternative.imageUrl,
+            imageAuthor: alternative.imageAuthor,
+            imageAuthorUrl: alternative.imageAuthorUrl,
+            imageSourceUrl: alternative.imageSourceUrl,
             isAlternative: true,
           ),
         ),
@@ -47,8 +48,8 @@ class AlternativeMealCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              PexelsQueryImage(
-                query: alternative.imageQuery,
+              FoodPhotoImage(
+                imageUrl: alternative.imageUrl,
                 width: double.infinity,
                 height: 86.h,
               ),

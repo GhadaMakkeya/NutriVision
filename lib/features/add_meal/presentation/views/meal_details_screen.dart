@@ -11,10 +11,7 @@ import '../widgets/macro_summary_row.dart';
 import '../widgets/meal_analysis_image.dart';
 
 class MealDetailsScreen extends StatefulWidget {
-  const MealDetailsScreen({
-    this.args,
-    super.key,
-  });
+  const MealDetailsScreen({this.args, super.key});
 
   final MealResultArgs? args;
 
@@ -45,7 +42,15 @@ class _MealDetailsScreenState extends State<MealDetailsScreen> {
     final analysis = widget.args?.analysis;
     final isAlternative = widget.args?.isAlternative ?? false;
     final imagePath = isAlternative ? null : widget.args?.imagePath;
-
+    final argumentImageUrl = widget.args?.imageUrl?.trim();
+    final analysisImageUrl = analysis?.imageUrl.trim();
+    final imageUrl = isAlternative
+        ? (argumentImageUrl?.isNotEmpty == true
+              ? argumentImageUrl
+              : analysisImageUrl)
+        : (analysisImageUrl?.isNotEmpty == true
+              ? analysisImageUrl
+              : argumentImageUrl);
     return Scaffold(
       appBar: AppBar(
         leading: BackButton(onPressed: () => context.pop()),
@@ -85,7 +90,7 @@ class _MealDetailsScreenState extends State<MealDetailsScreen> {
                           children: [
                             MealAnalysisImage(
                               imagePath: imagePath,
-                              imageQuery: analysis.imageQuery,
+                              imageUrl: imageUrl,
                               height: 195,
                               borderRadius: 16,
                             ),
