@@ -38,6 +38,7 @@ dependencies:
   flutter_svg: ^2.4.0
   top_snackbar_flutter: ^3.5.0
   dots_indicator: ^5.0.0
+  skeletonizer: ^3.0.0
 
   # State management and dependency injection
   flutter_bloc: ^9.1.1
