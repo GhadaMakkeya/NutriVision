@@ -1689,35 +1689,69 @@ class S {
     );
   }
 
-  String get profileSettingsTitle => Intl.message(
-    'Profile & Settings',
-    name: 'profileSettingsTitle',
-    desc: '',
-    args: [],
-  );
-
-  String get personalInformation => Intl.message(
-    'Personal Information',
-    name: 'personalInformation',
-    desc: '',
-    args: [],
-  );
-
-  String get healthGoals =>
-      Intl.message('Health Goals', name: 'healthGoals', desc: '', args: []);
-
-  String get notifications =>
-      Intl.message('Notifications', name: 'notifications', desc: '', args: []);
-
-  String get appSettings =>
-      Intl.message('App Settings', name: 'appSettings', desc: '', args: []);
-
-  String get helpSupport =>
-      Intl.message('Help & Support', name: 'helpSupport', desc: '', args: []);
-
   /// `Profile`
   String get navProfile {
     return Intl.message('Profile', name: 'navProfile', desc: '', args: []);
+  }
+
+  /// `Profile & Settings`
+  String get profileSettingsTitle {
+    return Intl.message(
+      'Profile & Settings',
+      name: 'profileSettingsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Personal Information`
+  String get personalInformation {
+    return Intl.message(
+      'Personal Information',
+      name: 'personalInformation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Health Goals`
+  String get healthGoals {
+    return Intl.message(
+      'Health Goals',
+      name: 'healthGoals',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Notifications`
+  String get notifications {
+    return Intl.message(
+      'Notifications',
+      name: 'notifications',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `App Settings`
+  String get appSettings {
+    return Intl.message(
+      'App Settings',
+      name: 'appSettings',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Help & Support`
+  String get helpSupport {
+    return Intl.message(
+      'Help & Support',
+      name: 'helpSupport',
+      desc: '',
+      args: [],
+    );
   }
 }
 

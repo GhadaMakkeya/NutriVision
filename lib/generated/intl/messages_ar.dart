@@ -38,16 +38,6 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
-    "appSettings": MessageLookupByLibrary.simpleMessage("إعدادات التطبيق"),
-    "healthGoals": MessageLookupByLibrary.simpleMessage("الأهداف الصحية"),
-    "helpSupport": MessageLookupByLibrary.simpleMessage("المساعدة والدعم"),
-    "notifications": MessageLookupByLibrary.simpleMessage("الإشعارات"),
-    "personalInformation": MessageLookupByLibrary.simpleMessage(
-      "المعلومات الشخصية",
-    ),
-    "profileSettingsTitle": MessageLookupByLibrary.simpleMessage(
-      "الملف الشخصي والإعدادات",
-    ),
     "addMeal": MessageLookupByLibrary.simpleMessage("إضافة وجبة"),
     "addMealTitle": MessageLookupByLibrary.simpleMessage("إضافة وجبة"),
     "aiAdviceTitle": MessageLookupByLibrary.simpleMessage(
@@ -90,6 +80,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "جارٍ تحليل هذا البديل...",
     ),
     "appName": MessageLookupByLibrary.simpleMessage("NutriVision"),
+    "appSettings": MessageLookupByLibrary.simpleMessage("إعدادات التطبيق"),
     "askAiAboutMeal": MessageLookupByLibrary.simpleMessage(
       "اسأل الذكاء الاصطناعي عن هذه الوجبة",
     ),
@@ -248,11 +239,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "goodMorning": MessageLookupByLibrary.simpleMessage("صباح الخير"),
     "gramsWithPercent": m1,
     "gramsWithUnit": m2,
+    "healthGoals": MessageLookupByLibrary.simpleMessage("الأهداف الصحية"),
     "healthScoreTitle": MessageLookupByLibrary.simpleMessage("مؤشر الصحة"),
     "healthyAlternatives": MessageLookupByLibrary.simpleMessage("بدائل صحية"),
     "healthyAlternativesTitle": MessageLookupByLibrary.simpleMessage(
       "بدائل صحية",
     ),
+    "helpSupport": MessageLookupByLibrary.simpleMessage("المساعدة والدعم"),
     "hidePassword": MessageLookupByLibrary.simpleMessage("إخفاء كلمة المرور"),
     "highProteinDiet": MessageLookupByLibrary.simpleMessage("غني بالبروتين"),
     "homeSubtitle": MessageLookupByLibrary.simpleMessage(
@@ -305,6 +298,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "أضف ملاحظة (اختياري)...",
     ),
     "notesLabel": MessageLookupByLibrary.simpleMessage("ملاحظات"),
+    "notifications": MessageLookupByLibrary.simpleMessage("الإشعارات"),
     "onboardingOneDescription": MessageLookupByLibrary.simpleMessage(
       "صِف وجبتك ببساطة لتحصل على تحليل فوري واقتراحات لبدائل صحية.",
     ),
@@ -332,12 +326,18 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "password": MessageLookupByLibrary.simpleMessage("كلمة المرور"),
     "passwordHint": MessageLookupByLibrary.simpleMessage("أدخل كلمة المرور"),
+    "personalInformation": MessageLookupByLibrary.simpleMessage(
+      "المعلومات الشخصية",
+    ),
     "photoCredit": m3,
     "preferencesSaveError": MessageLookupByLibrary.simpleMessage(
       "تعذر حفظ التفضيلات. حاول مرة أخرى.",
     ),
     "preferencesSaved": MessageLookupByLibrary.simpleMessage(
       "تم حفظ التفضيلات.",
+    ),
+    "profileSettingsTitle": MessageLookupByLibrary.simpleMessage(
+      "الملف الشخصي والإعدادات",
     ),
     "protein": MessageLookupByLibrary.simpleMessage("البروتين"),
     "proteinLabel": MessageLookupByLibrary.simpleMessage("البروتين"),

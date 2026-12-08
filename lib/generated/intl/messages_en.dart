@@ -38,16 +38,6 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
-    "appSettings": MessageLookupByLibrary.simpleMessage("App Settings"),
-    "healthGoals": MessageLookupByLibrary.simpleMessage("Health Goals"),
-    "helpSupport": MessageLookupByLibrary.simpleMessage("Help & Support"),
-    "notifications": MessageLookupByLibrary.simpleMessage("Notifications"),
-    "personalInformation": MessageLookupByLibrary.simpleMessage(
-      "Personal Information",
-    ),
-    "profileSettingsTitle": MessageLookupByLibrary.simpleMessage(
-      "Profile & Settings",
-    ),
     "addMeal": MessageLookupByLibrary.simpleMessage("Add Meal"),
     "addMealTitle": MessageLookupByLibrary.simpleMessage("Add Meal"),
     "aiAdviceTitle": MessageLookupByLibrary.simpleMessage("AI Advice"),
@@ -82,6 +72,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Analyzing this alternative...",
     ),
     "appName": MessageLookupByLibrary.simpleMessage("NutriVision"),
+    "appSettings": MessageLookupByLibrary.simpleMessage("App Settings"),
     "askAiAboutMeal": MessageLookupByLibrary.simpleMessage(
       "Ask AI about this meal",
     ),
@@ -238,6 +229,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "goodMorning": MessageLookupByLibrary.simpleMessage("Good morning"),
     "gramsWithPercent": m1,
     "gramsWithUnit": m2,
+    "healthGoals": MessageLookupByLibrary.simpleMessage("Health Goals"),
     "healthScoreTitle": MessageLookupByLibrary.simpleMessage("Health Score"),
     "healthyAlternatives": MessageLookupByLibrary.simpleMessage(
       "Healthy Alternatives",
@@ -245,6 +237,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "healthyAlternativesTitle": MessageLookupByLibrary.simpleMessage(
       "Healthy Alternatives",
     ),
+    "helpSupport": MessageLookupByLibrary.simpleMessage("Help & Support"),
     "hidePassword": MessageLookupByLibrary.simpleMessage("Hide password"),
     "highProteinDiet": MessageLookupByLibrary.simpleMessage("High Protein"),
     "homeSubtitle": MessageLookupByLibrary.simpleMessage(
@@ -297,6 +290,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Add a note (optional)...",
     ),
     "notesLabel": MessageLookupByLibrary.simpleMessage("Notes"),
+    "notifications": MessageLookupByLibrary.simpleMessage("Notifications"),
     "onboardingOneDescription": MessageLookupByLibrary.simpleMessage(
       "Simply describe your meal, and get instant analysis, plus healthy alternatives.",
     ),
@@ -324,12 +318,18 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "password": MessageLookupByLibrary.simpleMessage("Password"),
     "passwordHint": MessageLookupByLibrary.simpleMessage("Enter password"),
+    "personalInformation": MessageLookupByLibrary.simpleMessage(
+      "Personal Information",
+    ),
     "photoCredit": m3,
     "preferencesSaveError": MessageLookupByLibrary.simpleMessage(
       "Couldn\'t save preferences. Please try again.",
     ),
     "preferencesSaved": MessageLookupByLibrary.simpleMessage(
       "Preferences saved.",
+    ),
+    "profileSettingsTitle": MessageLookupByLibrary.simpleMessage(
+      "Profile & Settings",
     ),
     "protein": MessageLookupByLibrary.simpleMessage("Protein"),
     "proteinLabel": MessageLookupByLibrary.simpleMessage("Protein"),
