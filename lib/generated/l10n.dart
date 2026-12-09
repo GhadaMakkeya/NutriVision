@@ -1014,6 +1014,21 @@ class S {
     return Intl.message('Save Meal', name: 'saveMeal', desc: '', args: []);
   }
 
+  /// `Meal Saved`
+  String get mealSaved {
+    return Intl.message('Meal Saved', name: 'mealSaved', desc: '', args: []);
+  }
+
+  /// `Meal saved successfully.`
+  String get mealSavedSuccess {
+    return Intl.message(
+      'Meal saved successfully.',
+      name: 'mealSavedSuccess',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Meal Details`
   String get mealDetailsTitle {
     return Intl.message(

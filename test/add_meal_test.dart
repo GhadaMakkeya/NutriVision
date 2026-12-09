@@ -4,7 +4,9 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -16,6 +18,9 @@ import 'package:nutrivision/core/error/app_failure.dart';
 import 'package:nutrivision/core/error/app_result.dart';
 import 'package:nutrivision/core/error/failure_code.dart';
 import 'package:nutrivision/core/routing/routes.dart';
+import 'package:nutrivision/core/services/firebase/firebase_auth_service.dart';
+import 'package:nutrivision/core/services/firebase/firestore_service.dart';
+import 'package:nutrivision/core/services/imagebb/imagebb_service.dart';
 import 'package:nutrivision/core/services/pexels/pexels_image_service.dart';
 import 'package:nutrivision/core/theme/theme_data/dark_theme_data.dart';
 import 'package:nutrivision/core/theme/theme_data/light_theme_data.dart';
@@ -25,6 +30,7 @@ import 'package:nutrivision/features/add_meal/data/services/meal_analysis_servic
 import 'package:nutrivision/features/add_meal/domain/repos/add_meal_repository.dart';
 import 'package:nutrivision/features/add_meal/presentation/cubit/add_meal_cubit.dart';
 import 'package:nutrivision/features/add_meal/presentation/cubit/add_meal_state.dart';
+import 'package:nutrivision/features/add_meal/presentation/cubit/meal_result_cubit.dart';
 import 'package:nutrivision/features/add_meal/presentation/models/meal_result_args.dart';
 import 'package:nutrivision/features/add_meal/presentation/views/add_meal_screen.dart';
 import 'package:nutrivision/features/add_meal/presentation/views/meal_details_screen.dart';
@@ -36,6 +42,11 @@ class _FakeAddMealRepository implements AddMealRepository {
   String? lastDescription;
   int callCount = 0;
   AppResult<MealAnalysis>? nextResult;
+  MealAnalysis? lastSavedAnalysis;
+  String? lastSavedImagePath;
+  String? lastSavedImageUrl;
+  int saveCallCount = 0;
+  AppResult<String>? nextSaveResult;
 
   @override
   Future<AppResult<MealAnalysis>> analyzeMeal({
@@ -67,6 +78,47 @@ class _FakeAddMealRepository implements AddMealRepository {
         ],
       ),
     );
+  }
+
+  @override
+  Future<AppResult<String>> saveMeal({
+    required MealAnalysis analysis,
+    String? imagePath,
+    String? imageUrl,
+  }) async {
+    saveCallCount++;
+    lastSavedAnalysis = analysis;
+    lastSavedImagePath = imagePath;
+    lastSavedImageUrl = imageUrl;
+    if (nextSaveResult != null) return nextSaveResult!;
+    return const Success('fake-meal-id');
+  }
+}
+
+class _FakeFirebaseAuthService extends Fake implements FirebaseAuthService {
+  @override
+  User? get currentUser => null;
+
+  @override
+  bool get isLoggedIn => currentUser != null;
+}
+
+class _FakeFirestoreService extends Fake implements FirestoreService {
+  @override
+  Future<String> saveMeal({
+    required String userId,
+    required MealAnalysis analysis,
+    String? imageUrl,
+    String? mealId,
+  }) async {
+    return mealId ?? 'fake-meal-id';
+  }
+}
+
+class _FakeImageBBService extends Fake implements ImageBBService {
+  @override
+  Future<String> uploadImage(String imagePath) async {
+    return 'https://example.com/fake-meal.jpg';
   }
 }
 
@@ -138,6 +190,12 @@ Widget _wrapScreen({
 }
 
 void main() {
+  setUpAll(() {
+    dotenv.loadFromString(
+      envString: 'AI_WORKFLOW_BASE_URL=https://example.com',
+    );
+  });
+
   tearDown(() async {
     await getIt.reset();
   });
@@ -388,7 +446,12 @@ void main() {
     });
 
     test('repository rejects simultaneous image and description', () async {
-      final repo = AddMealRepositoryImpl(MealAnalysisService(dio: Dio()));
+      final repo = AddMealRepositoryImpl(
+        MealAnalysisService(dio: Dio()),
+        authService: _FakeFirebaseAuthService(),
+        firestoreService: _FakeFirestoreService(),
+        imageBBService: _FakeImageBBService(),
+      );
       final result = await repo.analyzeMeal(
         imagePath: '/tmp/meal.jpg',
         description: 'Chicken',
@@ -548,6 +611,10 @@ void main() {
         ],
       );
 
+      final repo = _FakeAddMealRepository()
+        ..nextResult = Success<MealAnalysis>(original.alternatives.single);
+      getIt.registerFactory<MealResultCubit>(() => MealResultCubit(repo));
+
       final router = GoRouter(
         initialLocation: Routes.mealResultScreen,
         routes: [
@@ -619,6 +686,9 @@ void main() {
           Alternative(name: 'Quinoa Bowl', calories: 400, imageQuery: ''),
         ],
       );
+
+      final repo = _FakeAddMealRepository();
+      getIt.registerFactory<MealResultCubit>(() => MealResultCubit(repo));
 
       final arStrings = await S.delegate.load(const Locale('ar'));
 

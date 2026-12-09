@@ -15,7 +15,7 @@ export 'my_app.dart' show MyApp;
 Future<void> main() async {
   DevicePreview.enable();
   WidgetsFlutterBinding.ensureInitialized();
-  await dotenv.load(fileName: '.env');
+  await dotenv.load(fileName: '.env', isOptional: true);
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await configureDependencies();
   Bloc.observer = AppBlocObserver();

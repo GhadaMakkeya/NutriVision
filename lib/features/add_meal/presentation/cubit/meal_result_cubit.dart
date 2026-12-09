@@ -89,4 +89,63 @@ class MealResultCubit extends Cubit<MealResultState> {
       );
     }
   }
+
+  Future<void> saveMeal({
+    String? imagePath,
+    String? imageUrl,
+  }) async {
+    if (isClosed || state.isSaving || state.isSaved) return;
+
+    final analysis = state.analysis;
+    if (analysis == null) {
+      emit(
+        state.copyWith(
+          isSaving: false,
+          saveFailure: const AppFailure(code: FailureCode.invalidInput),
+        ),
+      );
+      return;
+    }
+
+    emit(
+      state.copyWith(
+        isSaving: true,
+        clearSaveFailure: true,
+      ),
+    );
+
+    try {
+      final result = await _repository.saveMeal(
+        analysis: analysis,
+        imagePath: imagePath,
+        imageUrl: imageUrl,
+      );
+      if (isClosed) return;
+
+      result.when(
+        onSuccess: (mealId) => emit(
+          state.copyWith(
+            isSaving: false,
+            isSaved: true,
+            savedMealId: mealId,
+            clearSaveFailure: true,
+          ),
+        ),
+        onError: (failure) => emit(
+          state.copyWith(
+            isSaving: false,
+            saveFailure: failure,
+          ),
+        ),
+      );
+    } catch (_) {
+      if (isClosed) return;
+      emit(
+        state.copyWith(
+          isSaving: false,
+          saveFailure: const AppFailure(code: FailureCode.unknown),
+        ),
+      );
+    }
+  }
 }

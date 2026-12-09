@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:nutrivision/core/di/service_locator.dart';
+import 'package:nutrivision/core/utils/app_snackbar.dart';
 import 'package:nutrivision/features/add_meal/presentation/cubit/meal_result_cubit.dart';
 import 'package:nutrivision/features/add_meal/presentation/cubit/meal_result_state.dart';
 import 'package:nutrivision/features/add_meal/presentation/widgets/meal_result_app_bar.dart';
 import 'package:nutrivision/features/add_meal/presentation/widgets/meal_result_body.dart';
+import 'package:nutrivision/generated/l10n.dart';
 
 import '../models/meal_result_args.dart';
 
@@ -33,7 +35,21 @@ class _MealResultView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<MealResultCubit, MealResultState>(
+    return BlocConsumer<MealResultCubit, MealResultState>(
+      listenWhen: (previous, current) =>
+          (!previous.isSaved && current.isSaved) ||
+          (previous.saveFailure != current.saveFailure &&
+              current.saveFailure != null),
+      listener: (context, state) {
+        if (state.isSaved) {
+          AppSnackBar.showSuccess(context, S.of(context).mealSavedSuccess);
+        } else if (state.saveFailure != null) {
+          AppSnackBar.showError(
+            context,
+            state.saveFailure!.customMessage ?? S.of(context).errorUnknown,
+          );
+        }
+      },
       builder: (context, state) {
         final isAlternative = args?.isAlternative ?? false;
         final imagePath = isAlternative ? null : args?.imagePath;
@@ -56,6 +72,12 @@ class _MealResultView extends StatelessWidget {
               alternativeFailure: state.alternativeFailure,
               onRetryAlternative: () =>
                   context.read<MealResultCubit>().retryAlternative(),
+              isSaving: state.isSaving,
+              isSaved: state.isSaved,
+              onSave: () => context.read<MealResultCubit>().saveMeal(
+                imagePath: imagePath,
+                imageUrl: imageUrl,
+              ),
             ),
           ),
         );

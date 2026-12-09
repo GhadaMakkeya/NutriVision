@@ -97,7 +97,12 @@ Future<void> configureDependencies() async {
 
   if (!getIt.isRegistered<AddMealRepository>()) {
     getIt.registerLazySingleton<AddMealRepository>(
-      () => AddMealRepositoryImpl(getIt<MealAnalysisService>()),
+      () => AddMealRepositoryImpl(
+        getIt<MealAnalysisService>(),
+        authService: getIt<FirebaseAuthService>(),
+        firestoreService: getIt<FirestoreService>(),
+        imageBBService: getIt<ImageBBService>(),
+      ),
     );
   }
 

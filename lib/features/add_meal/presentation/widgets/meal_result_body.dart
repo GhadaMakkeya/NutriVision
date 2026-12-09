@@ -18,6 +18,9 @@ class MealResultBody extends StatelessWidget {
     required this.isAnalyzingAlternative,
     required this.alternativeFailure,
     required this.onRetryAlternative,
+    required this.isSaving,
+    required this.isSaved,
+    required this.onSave,
   });
 
   final MealAnalysis? analysis;
@@ -29,6 +32,9 @@ class MealResultBody extends StatelessWidget {
   final bool isAnalyzingAlternative;
   final AppFailure? alternativeFailure;
   final VoidCallback onRetryAlternative;
+  final bool isSaving;
+  final bool isSaved;
+  final VoidCallback onSave;
 
   @override
   Widget build(BuildContext context) {
@@ -54,6 +60,9 @@ class MealResultBody extends StatelessWidget {
         imageUrl: imageUrl,
         isAlternative: isAlternative,
         availableHeight: constraints.maxHeight,
+        isSaving: isSaving,
+        isSaved: isSaved,
+        onSave: onSave,
       ),
     );
   }
