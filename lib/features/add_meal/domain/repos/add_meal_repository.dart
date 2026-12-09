@@ -6,4 +6,10 @@ abstract interface class AddMealRepository {
     String? imagePath,
     String? description,
   });
+
+  Future<AppResult<String>> saveMeal({
+    required MealAnalysis analysis,
+    String? imagePath,
+    String? imageUrl,
+  });
 }

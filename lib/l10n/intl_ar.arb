@@ -144,6 +144,8 @@
     }
   },
   "saveMeal": "حفظ الوجبة",
+  "mealSaved": "تم حفظ الوجبة",
+  "mealSavedSuccess": "تم حفظ الوجبة بنجاح.",
   "mealDetailsTitle": "تفاصيل الوجبة",
   "noMealDetails": "لا توجد تفاصيل متاحة للوجبة.",
   "detailedNutritionTitle": "التغذية التفصيلية",

@@ -144,6 +144,8 @@
     }
   },
   "saveMeal": "Save Meal",
+  "mealSaved": "Meal Saved",
+  "mealSavedSuccess": "Meal saved successfully.",
   "mealDetailsTitle": "Meal Details",
   "noMealDetails": "No meal details available.",
   "detailedNutritionTitle": "Detailed Nutrition",

@@ -13,6 +13,9 @@ class MealResultContent extends StatelessWidget {
     required this.imageUrl,
     required this.isAlternative,
     required this.availableHeight,
+    required this.isSaving,
+    required this.isSaved,
+    required this.onSave,
   });
 
   final MealAnalysis analysis;
@@ -21,6 +24,9 @@ class MealResultContent extends StatelessWidget {
   final String? imageUrl;
   final bool isAlternative;
   final double availableHeight;
+  final bool isSaving;
+  final bool isSaved;
+  final VoidCallback onSave;
 
   @override
   Widget build(BuildContext context) {
@@ -40,11 +46,9 @@ class MealResultContent extends StatelessWidget {
             ),
             SizedBox(height: 24.h),
             MealResultSaveButton(
-              analysis: analysis,
-              args: args,
-              imagePath: imagePath,
-              imageUrl: imageUrl,
-              isAlternative: isAlternative,
+              isSaving: isSaving,
+              isSaved: isSaved,
+              onSave: onSave,
             ),
           ],
         ),
