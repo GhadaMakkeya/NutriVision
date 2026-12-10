@@ -23,6 +23,9 @@ import 'package:nutrivision/features/ai_chat/domain/repos/ai_chat_repository.dar
 import 'package:nutrivision/features/dietary_preferences/data/repos/dietary_preferences_store.dart';
 import 'package:nutrivision/features/dietary_preferences/presentation/cubits/dietary_preferences_cubit.dart';
 import 'package:nutrivision/features/healthy_alternatives/presentation/cubit/healthy_alternatives_cubit.dart';
+import 'package:nutrivision/features/meal_history/data/repositories/meal_history_repository_impl.dart';
+import 'package:nutrivision/features/meal_history/domain/repositories/meal_history_repository.dart';
+import 'package:nutrivision/features/meal_history/presentation/cubit/meal_history_cubit/meal_history_cubit.dart';
 
 final getIt = GetIt.instance;
 Future<void> configureDependencies() async {
@@ -127,6 +130,22 @@ Future<void> configureDependencies() async {
   if (!getIt.isRegistered<HealthyAlternativesCubit>()) {
     getIt.registerFactory<HealthyAlternativesCubit>(
       () => HealthyAlternativesCubit(getIt<MealAnalysisService>()),
+    );
+  }
+  // Meal History Repository
+  if (!getIt.isRegistered<MealHistoryRepository>()) {
+    getIt.registerLazySingleton<MealHistoryRepository>(
+      () => MealHistoryRepositoryImpl(getIt<FirestoreService>()),
+    );
+  }
+
+  // Meal History Cubit
+  if (!getIt.isRegistered<MealHistoryCubit>()) {
+    getIt.registerFactory<MealHistoryCubit>(
+      () => MealHistoryCubit(
+        repository: getIt<MealHistoryRepository>(),
+        authService: getIt<FirebaseAuthService>(),
+      ),
     );
   }
 }

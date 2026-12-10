@@ -1,8 +1,15 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+import 'package:nutrivision/core/di/service_locator.dart';
+import 'package:nutrivision/core/services/firebase/firebase_auth_service.dart';
+import 'package:nutrivision/core/services/firebase/firestore_service.dart';
+
 import 'package:nutrivision/features/home/presentation/view/home_screen.dart';
 import 'package:nutrivision/features/main_layout/presentation/cubit/main_layout_cubit.dart';
 import 'package:nutrivision/features/main_layout/presentation/widgets/custom_bottom_nav_bar.dart';
+import 'package:nutrivision/features/meal_history/presentation/cubit/meal_history_cubit/meal_history_cubit.dart';
 import 'package:nutrivision/features/meal_history/presentation/view/meal_history_screen.dart';
 import 'package:nutrivision/features/nutrition_charts/presentation/view/nutrition_charts.dart';
 import 'package:nutrivision/features/profile/presentation/screens/profile_screen.dart';
@@ -27,22 +34,56 @@ class _MainLayoutView extends StatefulWidget {
 }
 
 class _MainLayoutViewState extends State<_MainLayoutView> {
-  late final _tabs = <Widget>[
-    const HomeScreen(),
-    MealHistoryScreen(),
-    const NutritionCharts(),
-    ProfileScreen(onBack: () => context.read<MainLayoutCubit>().changeTab(0)),
-  ];
+  late final String userId;
+  late final FirestoreService firestoreService;
+
+  late final List<Widget> _tabs;
+
+  @override
+  void initState() {
+    super.initState();
+
+    userId = getIt<FirebaseAuthService>().currentUser!.uid;
+    firestoreService = getIt<FirestoreService>();
+
+    _tabs = [
+      HomeScreen(
+        userId: userId,
+        firestoreService: firestoreService,
+      ),
+
+      BlocProvider(
+        create: (_) => getIt<MealHistoryCubit>()..loadMeals(),
+        child: const MealHistoryScreen(),
+      ),
+
+      NutritionCharts(
+        userId: userId,
+        firestoreService: firestoreService,
+      ),
+
+      ProfileScreen(
+        onBack: () {
+          context.read<MainLayoutCubit>().changeTab(0);
+        },
+      ),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<MainLayoutCubit, int>(
       builder: (context, index) {
         return Scaffold(
-          body: IndexedStack(index: index, children: _tabs),
+          body: IndexedStack(
+            index: index,
+            children: _tabs,
+          ),
           bottomNavigationBar: CustomBottomNavBar(
             currentIndex: index,
-            onTap: context.read<MainLayoutCubit>().changeTab,
+            onTap: (index) {
+              context.read<MainLayoutCubit>().changeTab(index);
+            },
           ),
         );
       },
