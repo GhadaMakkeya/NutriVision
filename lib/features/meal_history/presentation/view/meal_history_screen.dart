@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -10,10 +9,7 @@ import 'package:nutrivision/features/meal_history/presentation/widgets/meal_hist
 import 'package:nutrivision/generated/l10n.dart';
 
 class MealHistoryScreen extends StatefulWidget {
-  const MealHistoryScreen({
-    super.key,
-    this.onNavigationTap,
-  });
+  const MealHistoryScreen({super.key, this.onNavigationTap});
 
   final ValueChanged<int>? onNavigationTap;
 
@@ -33,27 +29,13 @@ class _MealHistoryScreenState extends State<MealHistoryScreen> {
         backgroundColor: colors.background,
         elevation: 0,
         centerTitle: true,
-        leading: IconButton(
-          onPressed: () => Navigator.of(context).maybePop(),
-          icon: Icon(Icons.arrow_back, color: colors.text),
-        ),
-        title: Text(
-          l10n.mealHistory,
-          style: TextStyle(
-            color: colors.text,
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
+        title: Text(l10n.mealHistory),
       ),
       body: BlocBuilder<MealHistoryCubit, MealHistoryState>(
         builder: (context, state) {
-          if (state is MealHistoryLoading ||
-              state is MealHistoryInitial) {
+          if (state is MealHistoryLoading || state is MealHistoryInitial) {
             return Center(
-              child: CircularProgressIndicator(
-                color: colors.primary500,
-              ),
+              child: CircularProgressIndicator(color: colors.primary500),
             );
           }
 
@@ -64,15 +46,10 @@ class _MealHistoryScreenState extends State<MealHistoryScreen> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(
-                      Icons.error_outline,
-                      color: colors.error,
-                      size: 42,
-                    ),
+                    Icon(Icons.error_outline, color: colors.error, size: 42),
                     const SizedBox(height: 12),
                     Text(
-                      state.failure.customMessage ??
-                          l10n.somethingWentWrong,
+                      state.failure.customMessage ?? l10n.somethingWentWrong,
                       textAlign: TextAlign.center,
                       style: TextStyle(color: colors.text),
                     ),
@@ -133,9 +110,7 @@ class _MealHistoryScreenState extends State<MealHistoryScreen> {
                           padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                           itemCount: state.meals.length,
                           itemBuilder: (context, index) {
-                            return MealHistoryItem(
-                              meal: state.meals[index],
-                            );
+                            return MealHistoryItem(meal: state.meals[index]);
                           },
                         ),
                 ),
