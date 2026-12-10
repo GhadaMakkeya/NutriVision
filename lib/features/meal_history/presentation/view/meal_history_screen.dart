@@ -1,10 +1,13 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'package:nutrivision/core/theme/app_colors/custom_app_colors.dart';
 import 'package:nutrivision/features/meal_history/presentation/cubit/meal_history_cubit/meal_history_cubit.dart';
 import 'package:nutrivision/features/meal_history/presentation/cubit/meal_history_cubit/meal_history_state.dart';
 import 'package:nutrivision/features/meal_history/presentation/widgets/meal_history_calender.dart';
 import 'package:nutrivision/features/meal_history/presentation/widgets/meal_history_item.dart';
+import 'package:nutrivision/generated/l10n.dart';
 
 class MealHistoryScreen extends StatefulWidget {
   const MealHistoryScreen({
@@ -22,6 +25,7 @@ class _MealHistoryScreenState extends State<MealHistoryScreen> {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<CustomAppColors>()!;
+    final l10n = S.of(context);
 
     return Scaffold(
       backgroundColor: colors.background,
@@ -34,7 +38,7 @@ class _MealHistoryScreenState extends State<MealHistoryScreen> {
           icon: Icon(Icons.arrow_back, color: colors.text),
         ),
         title: Text(
-          'Meal History',
+          l10n.mealHistory,
           style: TextStyle(
             color: colors.text,
             fontSize: 16,
@@ -68,16 +72,17 @@ class _MealHistoryScreenState extends State<MealHistoryScreen> {
                     const SizedBox(height: 12),
                     Text(
                       state.failure.customMessage ??
-                          'Something went wrong. Please try again.',
+                          l10n.somethingWentWrong,
                       textAlign: TextAlign.center,
                       style: TextStyle(color: colors.text),
                     ),
                     const SizedBox(height: 12),
                     TextButton(
-                      onPressed: () =>
-                          context.read<MealHistoryCubit>().loadMeals(),
+                      onPressed: () {
+                        context.read<MealHistoryCubit>().loadMeals();
+                      },
                       child: Text(
-                        'Try again',
+                        l10n.tryAgain,
                         style: TextStyle(color: colors.primary500),
                       ),
                     ),
@@ -115,7 +120,7 @@ class _MealHistoryScreenState extends State<MealHistoryScreen> {
                               ),
                               const SizedBox(height: 10),
                               Text(
-                                'No meals for this day',
+                                l10n.noMealsForThisDay,
                                 style: TextStyle(
                                   color: colors.muted,
                                   fontSize: 14,

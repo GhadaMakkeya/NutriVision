@@ -261,6 +261,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Meal analyzed successfully.",
     ),
     "mealDetailsTitle": MessageLookupByLibrary.simpleMessage("Meal Details"),
+    "mealHistory": MessageLookupByLibrary.simpleMessage("Meal History"),
     "mealInputImageTab": MessageLookupByLibrary.simpleMessage("Meal Photo"),
     "mealInputTextTab": MessageLookupByLibrary.simpleMessage("Describe Meal"),
     "mealPhotoPromptSubtitle": MessageLookupByLibrary.simpleMessage(
@@ -289,6 +290,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "noMealDetails": MessageLookupByLibrary.simpleMessage(
       "No meal details available.",
+    ),
+    "noMealsForThisDay": MessageLookupByLibrary.simpleMessage(
+      "No meals for this day",
     ),
     "notesHint": MessageLookupByLibrary.simpleMessage(
       "Add a note (optional)...",
@@ -379,12 +383,16 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "skip": MessageLookupByLibrary.simpleMessage("Skip"),
     "snacksTab": MessageLookupByLibrary.simpleMessage("Snacks"),
+    "somethingWentWrong": MessageLookupByLibrary.simpleMessage(
+      "Something went wrong. Please try again.",
+    ),
     "splashTagline": MessageLookupByLibrary.simpleMessage(
       "Better Food\nBrighter You",
     ),
     "takePhoto": MessageLookupByLibrary.simpleMessage("Take Photo"),
     "testScreenTitle": MessageLookupByLibrary.simpleMessage("Test Screen"),
     "todaysCalories": MessageLookupByLibrary.simpleMessage("Today\'s Calories"),
+    "tryAgain": MessageLookupByLibrary.simpleMessage("Try again"),
     "unknownUser": MessageLookupByLibrary.simpleMessage("user"),
     "useAnotherAccount": MessageLookupByLibrary.simpleMessage(
       "Use another account",

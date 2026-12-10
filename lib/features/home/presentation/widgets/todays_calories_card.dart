@@ -41,8 +41,7 @@ class TodaysCaloriesCard extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.extension<CustomAppColors>()!;
     final isDark = theme.brightness == Brightness.dark;
-    final softCircleBg =
-        isDark ? const Color(0xFF23402C) : colors.primary100;
+    final softCircleBg = isDark ? const Color(0xFF23402C) : colors.primary100;
 
     return Card(
       child: InkWell(
@@ -69,25 +68,13 @@ class TodaysCaloriesCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 18),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  leadingGraphic ??
-                      Container(
-                        width: 86,
-                        height: 86,
-                        decoration: BoxDecoration(
-                          color: softCircleBg,
-                          shape: BoxShape.circle,
-                        ),
-                      ),
-                  CalorieRingIndicator(
-                    progress: progress,
-                    valueText: caloriesText,
-                    unitText: kcalLabel,
-                  ),
-                ],
+
+              CalorieRingIndicator(
+                progress: progress,
+                valueText: caloriesText,
+                unitText: kcalLabel,
               ),
+
               const SizedBox(height: 14),
               Text(
                 targetSummaryText,

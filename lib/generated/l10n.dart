@@ -1768,6 +1768,41 @@ class S {
       args: [],
     );
   }
+
+  /// `Meal History`
+  String get mealHistory {
+    return Intl.message(
+      'Meal History',
+      name: 'mealHistory',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Something went wrong. Please try again.`
+  String get somethingWentWrong {
+    return Intl.message(
+      'Something went wrong. Please try again.',
+      name: 'somethingWentWrong',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Try again`
+  String get tryAgain {
+    return Intl.message('Try again', name: 'tryAgain', desc: '', args: []);
+  }
+
+  /// `No meals for this day`
+  String get noMealsForThisDay {
+    return Intl.message(
+      'No meals for this day',
+      name: 'noMealsForThisDay',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

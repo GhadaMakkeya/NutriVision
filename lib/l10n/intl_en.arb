@@ -235,5 +235,9 @@
   "healthGoals": "Health Goals",
   "notifications": "Notifications",
   "appSettings": "App Settings",
-  "helpSupport": "Help & Support"
+  "helpSupport": "Help & Support",
+  "mealHistory": "Meal History",
+  "somethingWentWrong": "Something went wrong. Please try again.",
+  "tryAgain": "Try again",
+  "noMealsForThisDay": "No meals for this day"
 }

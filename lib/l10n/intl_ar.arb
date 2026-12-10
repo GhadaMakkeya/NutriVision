@@ -233,5 +233,9 @@
   "healthGoals": "الأهداف الصحية",
   "notifications": "الإشعارات",
   "appSettings": "إعدادات التطبيق",
-  "helpSupport": "المساعدة والدعم"
+  "helpSupport": "المساعدة والدعم",
+  "mealHistory": "سجل الوجبات",
+  "somethingWentWrong": "حدث خطأ ما. حاول مرة أخرى.",
+  "tryAgain": "حاول مرة أخرى",
+  "noMealsForThisDay": "لا توجد وجبات في هذا اليوم"
 }

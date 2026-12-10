@@ -269,6 +269,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "تم تحليل الوجبة بنجاح.",
     ),
     "mealDetailsTitle": MessageLookupByLibrary.simpleMessage("تفاصيل الوجبة"),
+    "mealHistory": MessageLookupByLibrary.simpleMessage("سجل الوجبات"),
     "mealInputImageTab": MessageLookupByLibrary.simpleMessage("صورة الوجبة"),
     "mealInputTextTab": MessageLookupByLibrary.simpleMessage("وصف الوجبة"),
     "mealPhotoPromptSubtitle": MessageLookupByLibrary.simpleMessage(
@@ -297,6 +298,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "noMealDetails": MessageLookupByLibrary.simpleMessage(
       "لا توجد تفاصيل متاحة للوجبة.",
+    ),
+    "noMealsForThisDay": MessageLookupByLibrary.simpleMessage(
+      "لا توجد وجبات في هذا اليوم",
     ),
     "notesHint": MessageLookupByLibrary.simpleMessage(
       "أضف ملاحظة (اختياري)...",
@@ -387,12 +391,16 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "skip": MessageLookupByLibrary.simpleMessage("تخطي"),
     "snacksTab": MessageLookupByLibrary.simpleMessage("وجبات خفيفة"),
+    "somethingWentWrong": MessageLookupByLibrary.simpleMessage(
+      "حدث خطأ ما. حاول مرة أخرى.",
+    ),
     "splashTagline": MessageLookupByLibrary.simpleMessage(
       "غذاء أفضل\nحياة أكثر إشراقًا",
     ),
     "takePhoto": MessageLookupByLibrary.simpleMessage("التقاط صورة"),
     "testScreenTitle": MessageLookupByLibrary.simpleMessage("شاشة الاختبار"),
     "todaysCalories": MessageLookupByLibrary.simpleMessage("سعرات اليوم"),
+    "tryAgain": MessageLookupByLibrary.simpleMessage("حاول مرة أخرى"),
     "unknownUser": MessageLookupByLibrary.simpleMessage("مستخدم"),
     "useAnotherAccount": MessageLookupByLibrary.simpleMessage(
       "استخدام حساب آخر",
