@@ -166,7 +166,9 @@ class FirestoreService {
     if (trimmedImageUrl != null && trimmedImageUrl.isNotEmpty) {
       updates['imageUrl'] = trimmedImageUrl;
     }
-    return _guard(() => _userDoc(uid).update(updates));
+    return _guard(
+      () => _userDoc(uid).set(updates, SetOptions(merge: true)),
+    );
   }
 
   /// Returns dietary preferences for [userId], or empty preferences when the
