@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nutrivision/core/di/service_locator.dart';
+import 'package:nutrivision/core/routing/routes.dart';
 import 'package:nutrivision/core/services/firebase/firebase_auth_service.dart';
 import 'package:nutrivision/core/services/firebase/firestore_service.dart';
 import 'package:nutrivision/features/add_meal/data/models/meal_analysis.dart';
@@ -76,7 +78,15 @@ class _AiChatViewState extends State<_AiChatView> {
     final strings = S.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: Text(strings.aiChatTitle)),
+      appBar: AppBar(
+        title: Text(strings.aiChatTitle),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.menu),
+            onPressed: () => context.push(Routes.chatHistoryScreen),
+          ),
+        ],
+      ),
       body: SafeArea(
         child: Column(
           children: [
