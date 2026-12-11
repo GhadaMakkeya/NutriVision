@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:nutrivision/core/di/service_locator.dart';
+import 'package:nutrivision/core/services/firebase/firebase_auth_service.dart';
+import 'package:nutrivision/core/services/firebase/firestore_service.dart';
 import 'package:nutrivision/features/add_meal/data/models/meal_analysis.dart';
 import 'package:nutrivision/features/ai_chat/domain/repos/ai_chat_repository.dart';
 import 'package:nutrivision/features/ai_chat/presentation/widgets/chat_composer.dart';
@@ -11,15 +13,21 @@ import 'package:nutrivision/generated/l10n.dart';
 import '../cubit/ai_chat_cubit.dart';
 
 class AiChatScreen extends StatelessWidget {
-  const AiChatScreen({this.mealContext, super.key});
+  const AiChatScreen({this.mealContext, this.chatId, super.key});
 
   final MealAnalysis? mealContext;
+  final String? chatId;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) =>
-          AiChatCubit(getIt<AiChatRepository>(), mealContext: mealContext),
+      create: (_) => AiChatCubit(
+        getIt<AiChatRepository>(),
+        getIt<FirestoreService>(),
+        getIt<FirebaseAuthService>(),
+        mealContext: mealContext,
+        chatId: chatId,
+      ),
       child: _AiChatView(mealContext: mealContext),
     );
   }
