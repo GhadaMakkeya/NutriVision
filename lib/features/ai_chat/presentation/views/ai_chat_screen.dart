@@ -21,13 +21,19 @@ class AiChatScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => AiChatCubit(
-        getIt<AiChatRepository>(),
-        getIt<FirestoreService>(),
-        getIt<FirebaseAuthService>(),
-        mealContext: mealContext,
-        chatId: chatId,
-      ),
+      create: (_) {
+        final cubit = AiChatCubit(
+          getIt<AiChatRepository>(),
+          getIt<FirestoreService>(),
+          getIt<FirebaseAuthService>(),
+          mealContext: mealContext,
+          chatId: chatId,
+        );
+        if (chatId != null) {
+          cubit.loadChat(chatId!);
+        }
+        return cubit;
+      },
       child: _AiChatView(mealContext: mealContext),
     );
   }
