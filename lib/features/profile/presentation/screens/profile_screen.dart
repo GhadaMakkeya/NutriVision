@@ -1,4 +1,12 @@
+//
+// Profile & Settings — identity (name/email/photo) is read from
+// Firestore users/{uid} through ProfileCubit, seeded from Firebase
+// Auth so it renders instantly. Personal Information edits name/photo
+// and saves them back to Firestore; Dietary Preferences already does
+// the same for preferences. The remaining rows have no screens yet.
+
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nutrivision/core/di/service_locator.dart';
@@ -6,7 +14,8 @@ import 'package:nutrivision/core/routing/routes.dart';
 import 'package:nutrivision/core/theme/app_colors/custom_app_colors.dart';
 import 'package:nutrivision/core/theme/app_texts/app_text_styles.dart';
 import 'package:nutrivision/core/theme/theme_manager/theme_extensions.dart';
-import 'package:nutrivision/features/auth/data/repos/auth_repository.dart';
+import 'package:nutrivision/features/profile/presentation/cubits/profile_cubit.dart';
+import 'package:nutrivision/features/profile/presentation/cubits/profile_state.dart';
 import 'package:nutrivision/generated/l10n.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -16,44 +25,22 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (_) => getIt<ProfileCubit>()..loadProfile(),
+      child: _ProfileView(onBack: onBack),
+    );
+  }
+}
+
+class _ProfileView extends StatelessWidget {
+  const _ProfileView({required this.onBack});
+
+  final VoidCallback onBack;
+
+  @override
+  Widget build(BuildContext context) {
     final strings = S.of(context);
     final colors = context.customAppColors;
-    final user = getIt<AuthRepository>().currentUser;
-    final rawName = user?.displayName?.trim() ?? '';
-    final email = user?.email?.trim() ?? '';
-    final name = rawName.isNotEmpty
-        ? rawName
-        : email.contains('@')
-        ? email.substring(0, email.indexOf('@'))
-        : strings.unknownUser;
-
-    final menuItems = [
-      _ProfileMenuItemData(
-        label: strings.personalInformation,
-        icon: Icons.person_outline_rounded,
-      ),
-      _ProfileMenuItemData(
-        label: strings.dietaryPreferencesTitle,
-        icon: Icons.restaurant_menu_rounded,
-        onTap: () => context.push(Routes.dietaryPreferencesScreen),
-      ),
-      _ProfileMenuItemData(
-        label: strings.healthGoals,
-        icon: Icons.flag_outlined,
-      ),
-      _ProfileMenuItemData(
-        label: strings.notifications,
-        icon: Icons.notifications_none_rounded,
-      ),
-      _ProfileMenuItemData(
-        label: strings.appSettings,
-        icon: Icons.settings_outlined,
-      ),
-      _ProfileMenuItemData(
-        label: strings.helpSupport,
-        icon: Icons.help_outline_rounded,
-      ),
-    ];
 
     return Scaffold(
       appBar: AppBar(
@@ -66,10 +53,21 @@ class ProfileScreen extends StatelessWidget {
           padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 28.h),
           child: Column(
             children: [
-              _ProfileIdentity(
-                name: name,
-                email: email.isEmpty ? strings.emailUnavailable : email,
-                imageUrl: user?.photoURL,
+              BlocBuilder<ProfileCubit, ProfileState>(
+                builder: (context, state) {
+                  final rawName = state.name.trim();
+                  final email = state.email.trim();
+                  final name = rawName.isNotEmpty
+                      ? rawName
+                      : email.contains('@')
+                      ? email.substring(0, email.indexOf('@'))
+                      : strings.unknownUser;
+                  return _ProfileIdentity(
+                    name: name,
+                    email: email.isEmpty ? strings.emailUnavailable : email,
+                    imageUrl: state.imageUrl,
+                  );
+                },
               ),
               SizedBox(height: 28.h),
               Container(
@@ -90,16 +88,57 @@ class ProfileScreen extends StatelessWidget {
                 clipBehavior: Clip.antiAlias,
                 child: Column(
                   children: [
-                    for (var index = 0; index < menuItems.length; index++) ...[
-                      _ProfileMenuRow(item: menuItems[index]),
-                      if (index < menuItems.length - 1)
-                        Divider(
-                          height: 1,
-                          indent: 60.w,
-                          endIndent: 16.w,
-                          color: colors.divider.withValues(alpha: 0.7),
-                        ),
-                    ],
+                    _ProfileMenuRow(
+                      item: _ProfileMenuItemData(
+                        label: strings.personalInformation,
+                        icon: Icons.person_outline_rounded,
+                        onTap: () async {
+                          final changed = await context.push<bool>(
+                            Routes.personalInformationScreen,
+                          );
+                          if (changed == true && context.mounted) {
+                            context.read<ProfileCubit>().loadProfile();
+                          }
+                        },
+                      ),
+                    ),
+                    _menuDivider(colors),
+                    _ProfileMenuRow(
+                      item: _ProfileMenuItemData(
+                        label: strings.dietaryPreferencesTitle,
+                        icon: Icons.restaurant_menu_rounded,
+                        onTap: () =>
+                            context.push(Routes.dietaryPreferencesScreen),
+                      ),
+                    ),
+                    _menuDivider(colors),
+                    _ProfileMenuRow(
+                      item: _ProfileMenuItemData(
+                        label: strings.healthGoals,
+                        icon: Icons.flag_outlined,
+                      ),
+                    ),
+                    _menuDivider(colors),
+                    _ProfileMenuRow(
+                      item: _ProfileMenuItemData(
+                        label: strings.notifications,
+                        icon: Icons.notifications_none_rounded,
+                      ),
+                    ),
+                    _menuDivider(colors),
+                    _ProfileMenuRow(
+                      item: _ProfileMenuItemData(
+                        label: strings.appSettings,
+                        icon: Icons.settings_outlined,
+                      ),
+                    ),
+                    _menuDivider(colors),
+                    _ProfileMenuRow(
+                      item: _ProfileMenuItemData(
+                        label: strings.helpSupport,
+                        icon: Icons.help_outline_rounded,
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -109,6 +148,13 @@ class ProfileScreen extends StatelessWidget {
       ),
     );
   }
+
+  Widget _menuDivider(CustomAppColors colors) => Divider(
+    height: 1,
+    indent: 60.w,
+    endIndent: 16.w,
+    color: colors.divider.withValues(alpha: 0.7),
+  );
 }
 
 class _ProfileIdentity extends StatelessWidget {
