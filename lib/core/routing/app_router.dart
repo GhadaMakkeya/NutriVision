@@ -24,6 +24,7 @@ import 'package:nutrivision/features/add_meal/presentation/views/meal_details_sc
 import 'package:nutrivision/features/add_meal/presentation/views/meal_result_screen.dart';
 import 'package:nutrivision/features/ai_chat/presentation/views/ai_chat_screen.dart';
 import 'package:nutrivision/features/dietary_preferences/presentation/views/dietary_preferences_screen.dart';
+import 'package:nutrivision/features/profile/presentation/screens/personal_information_screen.dart';
 import 'package:nutrivision/features/healthy_alternatives/presentation/views/healthy_alternatives_screen.dart';
 
 /*
@@ -137,6 +138,10 @@ abstract class AppRouter {
       GoRoute(
         path: Routes.dietaryPreferencesScreen,
         builder: (context, state) => const DietaryPreferencesScreen(),
+      ),
+      GoRoute(
+        path: Routes.personalInformationScreen,
+        builder: (context, state) => const PersonalInformationScreen(),
       ),
       GoRoute(
         path: Routes.healthyAlternativesScreen,
