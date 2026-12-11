@@ -85,6 +85,136 @@ class S {
     return Intl.message('العربية', name: 'languageArabic', desc: '', args: []);
   }
 
+  /// `Preferences`
+  String get appSettingsPreferences {
+    return Intl.message(
+      'Preferences',
+      name: 'appSettingsPreferences',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Theme`
+  String get appSettingsTheme {
+    return Intl.message('Theme', name: 'appSettingsTheme', desc: '', args: []);
+  }
+
+  /// `System`
+  String get appSettingsThemeSystem {
+    return Intl.message(
+      'System',
+      name: 'appSettingsThemeSystem',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Light`
+  String get appSettingsThemeLight {
+    return Intl.message(
+      'Light',
+      name: 'appSettingsThemeLight',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Dark`
+  String get appSettingsThemeDark {
+    return Intl.message(
+      'Dark',
+      name: 'appSettingsThemeDark',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `About`
+  String get appSettingsAbout {
+    return Intl.message('About', name: 'appSettingsAbout', desc: '', args: []);
+  }
+
+  /// `App name`
+  String get appSettingsAppName {
+    return Intl.message(
+      'App name',
+      name: 'appSettingsAppName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Version`
+  String get appSettingsVersion {
+    return Intl.message(
+      'Version',
+      name: 'appSettingsVersion',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Account`
+  String get accountSectionTitle {
+    return Intl.message(
+      'Account',
+      name: 'accountSectionTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Switch account`
+  String get accountSwitch {
+    return Intl.message(
+      'Switch account',
+      name: 'accountSwitch',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sign out`
+  String get accountSignOut {
+    return Intl.message('Sign out', name: 'accountSignOut', desc: '', args: []);
+  }
+
+  /// `Sign out?`
+  String get accountSignOutConfirmationTitle {
+    return Intl.message(
+      'Sign out?',
+      name: 'accountSignOutConfirmationTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Are you sure you want to sign out of your account?`
+  String get accountSignOutConfirmationMessage {
+    return Intl.message(
+      'Are you sure you want to sign out of your account?',
+      name: 'accountSignOutConfirmationMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Couldn't sign out. Please try again.`
+  String get accountSignOutFailure {
+    return Intl.message(
+      'Couldn\'t sign out. Please try again.',
+      name: 'accountSignOutFailure',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cancel`
+  String get cancel {
+    return Intl.message('Cancel', name: 'cancel', desc: '', args: []);
+  }
+
   /// `Skip`
   String get skip {
     return Intl.message('Skip', name: 'skip', desc: '', args: []);

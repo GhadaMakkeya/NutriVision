@@ -40,6 +40,18 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "accountSectionTitle": MessageLookupByLibrary.simpleMessage("الحساب"),
+    "accountSignOut": MessageLookupByLibrary.simpleMessage("تسجيل الخروج"),
+    "accountSignOutConfirmationMessage": MessageLookupByLibrary.simpleMessage(
+      "هل أنت متأكد من تسجيل الخروج من حسابك؟",
+    ),
+    "accountSignOutConfirmationTitle": MessageLookupByLibrary.simpleMessage(
+      "تسجيل الخروج؟",
+    ),
+    "accountSignOutFailure": MessageLookupByLibrary.simpleMessage(
+      "تعذر تسجيل الخروج. حاول مرة أخرى.",
+    ),
+    "accountSwitch": MessageLookupByLibrary.simpleMessage("تبديل الحساب"),
     "addMeal": MessageLookupByLibrary.simpleMessage("إضافة وجبة"),
     "addMealTitle": MessageLookupByLibrary.simpleMessage("إضافة وجبة"),
     "aiAdviceTitle": MessageLookupByLibrary.simpleMessage(
@@ -83,6 +95,14 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "appName": MessageLookupByLibrary.simpleMessage("NutriVision"),
     "appSettings": MessageLookupByLibrary.simpleMessage("إعدادات التطبيق"),
+    "appSettingsAbout": MessageLookupByLibrary.simpleMessage("حول"),
+    "appSettingsAppName": MessageLookupByLibrary.simpleMessage("اسم التطبيق"),
+    "appSettingsPreferences": MessageLookupByLibrary.simpleMessage("التفضيلات"),
+    "appSettingsTheme": MessageLookupByLibrary.simpleMessage("المظهر"),
+    "appSettingsThemeDark": MessageLookupByLibrary.simpleMessage("داكن"),
+    "appSettingsThemeLight": MessageLookupByLibrary.simpleMessage("فاتح"),
+    "appSettingsThemeSystem": MessageLookupByLibrary.simpleMessage("النظام"),
+    "appSettingsVersion": MessageLookupByLibrary.simpleMessage("الإصدار"),
     "askAiAboutMeal": MessageLookupByLibrary.simpleMessage(
       "اسأل الذكاء الاصطناعي عن هذه الوجبة",
     ),
@@ -90,6 +110,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "العودة إلى تسجيل الدخول",
     ),
     "caloriesWithUnit": m0,
+    "cancel": MessageLookupByLibrary.simpleMessage("إلغاء"),
     "carbs": MessageLookupByLibrary.simpleMessage("الكربوهيدرات"),
     "carbsLabel": MessageLookupByLibrary.simpleMessage("الكربوهيدرات"),
     "changePhoto": MessageLookupByLibrary.simpleMessage("تغيير الصورة"),
