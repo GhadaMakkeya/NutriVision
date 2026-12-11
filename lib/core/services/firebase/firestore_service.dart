@@ -47,7 +47,7 @@ import 'package:nutrivision/core/error/failure_code.dart';
 import 'package:nutrivision/features/add_meal/data/models/meal_analysis.dart';
 import 'package:nutrivision/features/add_meal/data/models/saved_meal.dart';
 import 'package:nutrivision/features/auth/data/models/user_profile.dart';
-import 'package:nutrivision/features/chat/data/models/chat_models.dart';
+import 'package:nutrivision/features/ai_chat/domain/models/chat_models.dart';
 import 'package:nutrivision/features/dietary_preferences/data/models/dietary_preferences.dart';
 
 /// Typed error thrown by [FirestoreService].

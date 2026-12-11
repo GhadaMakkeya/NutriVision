@@ -5,7 +5,7 @@ import 'package:nutrivision/core/services/firebase/firestore_service.dart';
 import 'package:nutrivision/features/add_meal/data/models/meal_analysis.dart';
 import 'package:nutrivision/features/ai_chat/domain/models/ai_chat_message.dart';
 import 'package:nutrivision/features/ai_chat/domain/repos/ai_chat_repository.dart';
-import 'package:nutrivision/features/chat/data/models/chat_models.dart';
+import 'package:nutrivision/features/ai_chat/domain/models/chat_models.dart';
 import 'ai_chat_state.dart';
 
 class AiChatCubit extends Cubit<AiChatState> {

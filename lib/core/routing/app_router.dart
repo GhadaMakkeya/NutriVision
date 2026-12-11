@@ -13,7 +13,6 @@ import 'package:nutrivision/features/auth/presentation/views/forget_password_scr
 import 'package:nutrivision/features/auth/presentation/views/login_screen.dart';
 import 'package:nutrivision/features/auth/presentation/views/signup_screen.dart';
 import 'package:nutrivision/features/auth/presentation/views/verify_email_screen.dart';
-import 'package:nutrivision/features/chat/presentation/screens/chat_history_screen.dart';
 import 'package:nutrivision/features/main_layout/presentation/view/main_layout.dart';
 import 'package:nutrivision/features/meal_history/presentation/view/meal_history_screen.dart';
 import 'package:nutrivision/features/onboarding/presentation/view/onboarding_screen.dart';
@@ -116,13 +115,6 @@ abstract class AppRouter {
         GoRoute(
           path: Routes.testScreen,
           builder: (context, state) => TestScreen(),
-        ),
-        GoRoute(
-          path: Routes.chatHistoryScreen,
-          builder: (context, state) => ChatHistoryScreen(
-            onOpenChat: (chatId) =>
-                context.push(Routes.aiChatScreen, extra: chatId),
-          ),
         ),
         GoRoute(
           path: Routes.mealHistoryScreen,
