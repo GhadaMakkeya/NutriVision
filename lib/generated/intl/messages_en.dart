@@ -40,6 +40,18 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "accountSectionTitle": MessageLookupByLibrary.simpleMessage("Account"),
+    "accountSignOut": MessageLookupByLibrary.simpleMessage("Sign out"),
+    "accountSignOutConfirmationMessage": MessageLookupByLibrary.simpleMessage(
+      "Are you sure you want to sign out of your account?",
+    ),
+    "accountSignOutConfirmationTitle": MessageLookupByLibrary.simpleMessage(
+      "Sign out?",
+    ),
+    "accountSignOutFailure": MessageLookupByLibrary.simpleMessage(
+      "Couldn\'t sign out. Please try again.",
+    ),
+    "accountSwitch": MessageLookupByLibrary.simpleMessage("Switch account"),
     "addMeal": MessageLookupByLibrary.simpleMessage("Add Meal"),
     "addMealTitle": MessageLookupByLibrary.simpleMessage("Add Meal"),
     "aiAdviceTitle": MessageLookupByLibrary.simpleMessage("AI Advice"),
@@ -75,11 +87,22 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "appName": MessageLookupByLibrary.simpleMessage("NutriVision"),
     "appSettings": MessageLookupByLibrary.simpleMessage("App Settings"),
+    "appSettingsAbout": MessageLookupByLibrary.simpleMessage("About"),
+    "appSettingsAppName": MessageLookupByLibrary.simpleMessage("App name"),
+    "appSettingsPreferences": MessageLookupByLibrary.simpleMessage(
+      "Preferences",
+    ),
+    "appSettingsTheme": MessageLookupByLibrary.simpleMessage("Theme"),
+    "appSettingsThemeDark": MessageLookupByLibrary.simpleMessage("Dark"),
+    "appSettingsThemeLight": MessageLookupByLibrary.simpleMessage("Light"),
+    "appSettingsThemeSystem": MessageLookupByLibrary.simpleMessage("System"),
+    "appSettingsVersion": MessageLookupByLibrary.simpleMessage("Version"),
     "askAiAboutMeal": MessageLookupByLibrary.simpleMessage(
       "Ask AI about this meal",
     ),
     "backToLogin": MessageLookupByLibrary.simpleMessage("Back to log in"),
     "caloriesWithUnit": m0,
+    "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
     "carbs": MessageLookupByLibrary.simpleMessage("Carbs"),
     "carbsLabel": MessageLookupByLibrary.simpleMessage("Carbs"),
     "changePhoto": MessageLookupByLibrary.simpleMessage("Change Photo"),

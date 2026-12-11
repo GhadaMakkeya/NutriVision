@@ -131,6 +131,7 @@ class _ProfileView extends StatelessWidget {
                       item: _ProfileMenuItemData(
                         label: strings.appSettings,
                         icon: Icons.settings_outlined,
+                        onTap: () => context.push(Routes.appSettingsScreen),
                       ),
                     ),
                     _menuDivider(colors),

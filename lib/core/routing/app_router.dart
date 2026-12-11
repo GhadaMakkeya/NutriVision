@@ -27,6 +27,7 @@ import 'package:nutrivision/features/ai_chat/presentation/views/ai_chat_screen.d
 import 'package:nutrivision/features/dietary_preferences/presentation/views/dietary_preferences_screen.dart';
 import 'package:nutrivision/features/profile/presentation/screens/personal_information_screen.dart';
 import 'package:nutrivision/features/profile/presentation/screens/notifications_screen.dart';
+import 'package:nutrivision/features/profile/presentation/screens/app_settings_screen.dart';
 import 'package:nutrivision/features/healthy_alternatives/presentation/views/healthy_alternatives_screen.dart';
 
 /*
@@ -173,6 +174,10 @@ abstract class AppRouter {
           builder: (context, state) => const NotificationsScreen(),
         ),
         GoRoute(
+          path: Routes.appSettingsScreen,
+          builder: (context, state) => const AppSettingsScreen(),
+        ),
+        GoRoute(
           path: Routes.healthyAlternativesScreen,
           builder: (context, state) => const HealthyAlternativesScreen(),
         ),
@@ -204,7 +209,10 @@ abstract final class AuthRoutePolicy {
     Routes.forgetPasswordScreen,
   };
 
-  static const _signedInPages = {Routes.notificationsScreen};
+  static const _signedInPages = {
+    Routes.notificationsScreen,
+    Routes.appSettingsScreen,
+  };
 
   static String? resolve({
     required String location,
