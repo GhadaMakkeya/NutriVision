@@ -235,5 +235,7 @@
   "healthGoals": "Health Goals",
   "notifications": "Notifications",
   "appSettings": "App Settings",
-  "helpSupport": "Help & Support"
+  "helpSupport": "Help & Support",
+  "profileSaveError": "Couldn't save profile. Please try again.",
+  "profileLoadError": "Couldn't load profile. Please try again."
 }

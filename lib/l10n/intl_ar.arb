@@ -233,5 +233,7 @@
   "healthGoals": "الأهداف الصحية",
   "notifications": "الإشعارات",
   "appSettings": "إعدادات التطبيق",
-  "helpSupport": "المساعدة والدعم"
+  "helpSupport": "المساعدة والدعم",
+  "profileSaveError": "تعذر حفظ الملف الشخصي. حاول مرة أخرى.",
+  "profileLoadError": "تعذر تحميل الملف الشخصي. حاول مرة أخرى."
 }

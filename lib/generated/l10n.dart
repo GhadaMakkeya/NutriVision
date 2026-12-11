@@ -1768,6 +1768,26 @@ class S {
       args: [],
     );
   }
+
+  /// `Couldn't save profile. Please try again.`
+  String get profileSaveError {
+    return Intl.message(
+      'Couldn\'t save profile. Please try again.',
+      name: 'profileSaveError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Couldn't load profile. Please try again.`
+  String get profileLoadError {
+    return Intl.message(
+      'Couldn\'t load profile. Please try again.',
+      name: 'profileLoadError',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

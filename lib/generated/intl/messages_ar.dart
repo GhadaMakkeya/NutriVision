@@ -340,6 +340,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "preferencesSaved": MessageLookupByLibrary.simpleMessage(
       "تم حفظ التفضيلات.",
     ),
+    "profileLoadError": MessageLookupByLibrary.simpleMessage(
+      "تعذر تحميل الملف الشخصي. حاول مرة أخرى.",
+    ),
+    "profileSaveError": MessageLookupByLibrary.simpleMessage(
+      "تعذر حفظ الملف الشخصي. حاول مرة أخرى.",
+    ),
     "profileSettingsTitle": MessageLookupByLibrary.simpleMessage(
       "الملف الشخصي والإعدادات",
     ),
