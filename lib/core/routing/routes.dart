@@ -17,4 +17,5 @@ class Routes {
   static const String personalInformationScreen =
       '/personalInformationScreen';
   static const String healthyAlternativesScreen = '/healthyAlternativesScreen';
+  static const String mealHistoryScreen = '/mealHistoryScreen';
 }

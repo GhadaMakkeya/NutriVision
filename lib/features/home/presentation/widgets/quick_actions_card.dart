@@ -30,7 +30,8 @@ class QuickActionCard extends StatelessWidget {
     final resolvedIconColor =
         iconColor ?? (isDark ? colors.success : colors.primary700);
     final resolvedBgColor =
-        iconBackgroundColor ?? (isDark ? const Color(0xFF23402C) : colors.primary100);
+        iconBackgroundColor ??
+        (isDark ? const Color(0xFF23402C) : colors.primary100);
 
     return Card(
       child: InkWell(

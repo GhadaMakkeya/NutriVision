@@ -74,6 +74,31 @@ class MealAnalysis extends Equatable {
     );
   }
 
+  /// Returns a copy of this meal analysis without recipe alternatives,
+  /// suitable for persisting only the analyzed meal to Firestore.
+  MealAnalysis withoutAlternatives() {
+    if (alternatives.isEmpty && runtimeType == MealAnalysis) {
+      return this;
+    }
+    return MealAnalysis(
+      name: name,
+      calories: calories,
+      healthLabel: healthLabel,
+      imageQuery: imageQuery,
+      imageUrl: imageUrl,
+      imageAuthor: imageAuthor,
+      imageAuthorUrl: imageAuthorUrl,
+      imageSourceUrl: imageSourceUrl,
+      macros: macros,
+      macrosPercent: macrosPercent,
+      healthScore: healthScore,
+      healthHeadline: healthHeadline,
+      healthSummary: healthSummary,
+      advice: advice,
+      alternatives: const [],
+    );
+  }
+
   /// Serializes back to the same snake_case AI JSON shape that
   /// [fromJson] reads, so a round-trip preserves every field.
   Map<String, dynamic> toJson() {

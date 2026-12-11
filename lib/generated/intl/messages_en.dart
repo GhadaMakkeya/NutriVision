@@ -22,18 +22,20 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(value) => "${value} kcal";
 
-  static String m1(grams, percent) => "${grams}g (${percent}%)";
+  static String m1(count) => "${count}d";
 
-  static String m2(value) => "${value}g";
+  static String m2(grams, percent) => "${grams}g (${percent}%)";
 
-  static String m3(author) => "Photo by ${author}";
+  static String m3(value) => "${value}g";
 
-  static String m4(email) => "Signed in as ${email}";
+  static String m4(author) => "Photo by ${author}";
 
-  static String m5(count) =>
-      "${Intl.plural(count, one: 'Must be less than one character', other: 'Must be less than ${count} characters')}";
+  static String m5(email) => "Signed in as ${email}";
 
   static String m6(count) =>
+      "${Intl.plural(count, one: 'Must be less than one character', other: 'Must be less than ${count} characters')}";
+
+  static String m7(count) =>
       "${Intl.plural(count, one: 'Must be at least one character', other: 'Must be at least ${count} characters')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -81,6 +83,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "carbs": MessageLookupByLibrary.simpleMessage("Carbs"),
     "carbsLabel": MessageLookupByLibrary.simpleMessage("Carbs"),
     "changePhoto": MessageLookupByLibrary.simpleMessage("Change Photo"),
+    "chartFridayShort": MessageLookupByLibrary.simpleMessage("Fri"),
+    "chartMondayShort": MessageLookupByLibrary.simpleMessage("Mon"),
+    "chartSaturdayShort": MessageLookupByLibrary.simpleMessage("Sat"),
+    "chartSundayShort": MessageLookupByLibrary.simpleMessage("Sun"),
+    "chartThursdayShort": MessageLookupByLibrary.simpleMessage("Thu"),
+    "chartTuesdayShort": MessageLookupByLibrary.simpleMessage("Tue"),
+    "chartWednesdayShort": MessageLookupByLibrary.simpleMessage("Wed"),
+    "chartWeekFive": MessageLookupByLibrary.simpleMessage("W5"),
+    "chartWeekFour": MessageLookupByLibrary.simpleMessage("W4"),
+    "chartWeekOne": MessageLookupByLibrary.simpleMessage("W1"),
+    "chartWeekThree": MessageLookupByLibrary.simpleMessage("W3"),
+    "chartWeekTwo": MessageLookupByLibrary.simpleMessage("W2"),
     "chooseAny": MessageLookupByLibrary.simpleMessage("Choose any"),
     "chooseFromGallery": MessageLookupByLibrary.simpleMessage(
       "Choose from Gallery",
@@ -89,6 +103,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Continue with Google",
     ),
     "createAccount": MessageLookupByLibrary.simpleMessage("Create Account"),
+    "daysAgo": m1,
     "defaultMealName": MessageLookupByLibrary.simpleMessage("Analyzed Meal"),
     "describeMealHint": MessageLookupByLibrary.simpleMessage(
       "(e.g. grilled chicken with rice and vegetables)",
@@ -212,6 +227,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "errorWeakPassword": MessageLookupByLibrary.simpleMessage(
       "Please choose a stronger password.",
     ),
+    "failedToLoadNutritionCharts": MessageLookupByLibrary.simpleMessage(
+      "Failed to load nutrition charts.",
+    ),
     "fat": MessageLookupByLibrary.simpleMessage("Fat"),
     "fatLabel": MessageLookupByLibrary.simpleMessage("Fat"),
     "foodAllergies": MessageLookupByLibrary.simpleMessage("Food Allergies"),
@@ -227,8 +245,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "getStarted": MessageLookupByLibrary.simpleMessage("Get Started"),
     "glutenFreeDiet": MessageLookupByLibrary.simpleMessage("Gluten-Free"),
     "goodMorning": MessageLookupByLibrary.simpleMessage("Good morning"),
-    "gramsWithPercent": m1,
-    "gramsWithUnit": m2,
+    "gramsWithPercent": m2,
+    "gramsWithUnit": m3,
     "healthGoals": MessageLookupByLibrary.simpleMessage("Health Goals"),
     "healthScoreTitle": MessageLookupByLibrary.simpleMessage("Health Score"),
     "healthyAlternatives": MessageLookupByLibrary.simpleMessage(
@@ -240,6 +258,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "helpSupport": MessageLookupByLibrary.simpleMessage("Help & Support"),
     "hidePassword": MessageLookupByLibrary.simpleMessage("Hide password"),
     "highProteinDiet": MessageLookupByLibrary.simpleMessage("High Protein"),
+    "homeLoadError": MessageLookupByLibrary.simpleMessage(
+      "Something went wrong.",
+    ),
     "homeSubtitle": MessageLookupByLibrary.simpleMessage(
       "Small steps make big changes.",
     ),
@@ -257,10 +278,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "logout": MessageLookupByLibrary.simpleMessage("Log out"),
     "lowSodiumDiet": MessageLookupByLibrary.simpleMessage("Low Sodium"),
     "lowSugarDiet": MessageLookupByLibrary.simpleMessage("Low Sugar"),
+    "macronutrients": MessageLookupByLibrary.simpleMessage("Macronutrients"),
     "mealAnalyzedSuccess": MessageLookupByLibrary.simpleMessage(
       "Meal analyzed successfully.",
     ),
     "mealDetailsTitle": MessageLookupByLibrary.simpleMessage("Meal Details"),
+    "mealHistory": MessageLookupByLibrary.simpleMessage("Meal History"),
+    "mealHistoryLoginRequired": MessageLookupByLibrary.simpleMessage(
+      "Please log in to view your meal history.",
+    ),
     "mealInputImageTab": MessageLookupByLibrary.simpleMessage("Meal Photo"),
     "mealInputTextTab": MessageLookupByLibrary.simpleMessage("Describe Meal"),
     "mealPhotoPromptSubtitle": MessageLookupByLibrary.simpleMessage(
@@ -275,6 +301,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "mealsTab": MessageLookupByLibrary.simpleMessage("Meals"),
     "mindfulSwapTip": MessageLookupByLibrary.simpleMessage("Mindful Swap Tip"),
+    "monthPeriod": MessageLookupByLibrary.simpleMessage("Month"),
     "navCharts": MessageLookupByLibrary.simpleMessage("Charts"),
     "navChat": MessageLookupByLibrary.simpleMessage("AI Chat"),
     "navHistory": MessageLookupByLibrary.simpleMessage("History"),
@@ -290,11 +317,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "noMealDetails": MessageLookupByLibrary.simpleMessage(
       "No meal details available.",
     ),
+    "noMealsAdded": MessageLookupByLibrary.simpleMessage("No meals added yet"),
+    "noMealsForThisDay": MessageLookupByLibrary.simpleMessage(
+      "No meals for this day",
+    ),
     "notesHint": MessageLookupByLibrary.simpleMessage(
       "Add a note (optional)...",
     ),
     "notesLabel": MessageLookupByLibrary.simpleMessage("Notes"),
     "notifications": MessageLookupByLibrary.simpleMessage("Notifications"),
+    "nutritionChartsTitle": MessageLookupByLibrary.simpleMessage(
+      "Nutrition Charts",
+    ),
     "onboardingOneDescription": MessageLookupByLibrary.simpleMessage(
       "Simply describe your meal, and get instant analysis, plus healthy alternatives.",
     ),
@@ -325,7 +359,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "personalInformation": MessageLookupByLibrary.simpleMessage(
       "Personal Information",
     ),
-    "photoCredit": m3,
+    "photoCredit": m4,
     "preferencesSaveError": MessageLookupByLibrary.simpleMessage(
       "Couldn\'t save preferences. Please try again.",
     ),
@@ -376,7 +410,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "sendResetLink": MessageLookupByLibrary.simpleMessage("Send reset link"),
     "showPassword": MessageLookupByLibrary.simpleMessage("Show password"),
     "signUp": MessageLookupByLibrary.simpleMessage("Sign Up"),
-    "signedInAs": m4,
+    "signedInAs": m5,
     "signedInSuccessfully": MessageLookupByLibrary.simpleMessage(
       "Signed in successfully.",
     ),
@@ -385,12 +419,18 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "skip": MessageLookupByLibrary.simpleMessage("Skip"),
     "snacksTab": MessageLookupByLibrary.simpleMessage("Snacks"),
+    "somethingWentWrong": MessageLookupByLibrary.simpleMessage(
+      "Something went wrong. Please try again.",
+    ),
     "splashTagline": MessageLookupByLibrary.simpleMessage(
       "Better Food\nBrighter You",
     ),
     "takePhoto": MessageLookupByLibrary.simpleMessage("Take Photo"),
     "testScreenTitle": MessageLookupByLibrary.simpleMessage("Test Screen"),
+    "today": MessageLookupByLibrary.simpleMessage("Today"),
     "todaysCalories": MessageLookupByLibrary.simpleMessage("Today\'s Calories"),
+    "totalCalories": MessageLookupByLibrary.simpleMessage("Total Calories"),
+    "tryAgain": MessageLookupByLibrary.simpleMessage("Try again"),
     "unknownUser": MessageLookupByLibrary.simpleMessage("user"),
     "useAnotherAccount": MessageLookupByLibrary.simpleMessage(
       "Use another account",
@@ -401,8 +441,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "validationInvalidEmail": MessageLookupByLibrary.simpleMessage(
       "Invalid email address",
     ),
-    "validationMaxLength": m5,
-    "validationMinLength": m6,
+    "validationMaxLength": m6,
+    "validationMinLength": m7,
     "validationNumber": MessageLookupByLibrary.simpleMessage(
       "Must contain at least one number",
     ),
@@ -428,6 +468,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "viewAll": MessageLookupByLibrary.simpleMessage("View All"),
     "viewFullImage": MessageLookupByLibrary.simpleMessage("View full image"),
+    "weekPeriod": MessageLookupByLibrary.simpleMessage("Week"),
     "welcomeBack": MessageLookupByLibrary.simpleMessage("Welcome Back"),
     "yourEmailVerified": MessageLookupByLibrary.simpleMessage(
       "Your email is verified.",

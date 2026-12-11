@@ -79,7 +79,6 @@ dependencies:
   # Utilities and development tools
   intl: ^0.20.3
   flutter_dotenv: ^6.0.2
-  device_preview: ^3.0.0
 
   # Native splash screen generation
   flutter_native_splash: ^2.4.8
