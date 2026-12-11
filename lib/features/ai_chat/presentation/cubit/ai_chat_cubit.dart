@@ -28,6 +28,14 @@ class AiChatCubit extends Cubit<AiChatState> {
   final String conversationId;
   String? chatId;
 
+  void startNewChat() {
+    if (isClosed) return;
+    chatId = null;
+    emit(
+      state.copyWith(messages: const [], isSending: false, clearFailure: true),
+    );
+  }
+
   Future<void> loadChat(String chatId) async {
     this.chatId = chatId;
 

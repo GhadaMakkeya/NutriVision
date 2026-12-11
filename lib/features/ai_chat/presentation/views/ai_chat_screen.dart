@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:nutrivision/core/di/service_locator.dart';
-import 'package:nutrivision/core/routing/routes.dart';
 import 'package:nutrivision/core/services/firebase/firebase_auth_service.dart';
 import 'package:nutrivision/core/services/firebase/firestore_service.dart';
 import 'package:nutrivision/features/add_meal/data/models/meal_analysis.dart';
 import 'package:nutrivision/features/ai_chat/domain/repos/ai_chat_repository.dart';
 import 'package:nutrivision/features/ai_chat/presentation/widgets/chat_composer.dart';
 import 'package:nutrivision/features/ai_chat/presentation/widgets/chat_failure_banner.dart';
+import 'package:nutrivision/features/ai_chat/presentation/widgets/chat_history_drawer.dart';
 import 'package:nutrivision/features/ai_chat/presentation/widgets/chat_message_list.dart';
 import 'package:nutrivision/features/ai_chat/presentation/widgets/meal_context_banner.dart';
 import 'package:nutrivision/generated/l10n.dart';
@@ -78,14 +77,25 @@ class _AiChatViewState extends State<_AiChatView> {
     final strings = S.of(context);
 
     return Scaffold(
+      drawer: const ChatHistoryDrawer(),
       appBar: AppBar(
         title: Text(strings.aiChatTitle),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.menu),
-            onPressed: () => context.push(Routes.chatHistoryScreen),
-          ),
-        ],
+        leadingWidth: 96,
+        leading: Builder(
+          builder: (context) {
+            final canPop = Navigator.of(context).canPop();
+            return Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (canPop) const BackButton(),
+                IconButton(
+                  icon: const Icon(Icons.menu),
+                  onPressed: () => Scaffold.of(context).openDrawer(),
+                ),
+              ],
+            );
+          },
+        ),
       ),
       body: SafeArea(
         child: Column(
