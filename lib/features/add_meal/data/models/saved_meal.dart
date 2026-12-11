@@ -122,7 +122,9 @@ class SavedMeal extends Equatable {
   }
 
   /// Converts a MealAnalysis into the camelCase map stored in Firestore.
-  /// Alternatives are converted recursively with the same mapping.
+  /// Recipe alternatives are intentionally excluded from newly saved meals,
+  /// while [_normalizeMealMap] retains backward compatibility for reading
+  /// older documents that already contain `alternatives`.
   static Map<String, dynamic> _analysisToFirestoreMap(
     MealAnalysis analysis,
   ) {
@@ -145,9 +147,6 @@ class SavedMeal extends Equatable {
       'healthHeadline': analysis.healthHeadline,
       'healthSummary': analysis.healthSummary,
       'advice': analysis.advice,
-      'alternatives': analysis.alternatives
-          .map(_analysisToFirestoreMap)
-          .toList(),
     };
   }
 }

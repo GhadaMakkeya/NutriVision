@@ -42,7 +42,9 @@ Future<void> configureDependencies() async {
 
   if (!getIt.isRegistered<ImageBBService>()) {
     getIt.registerLazySingleton<ImageBBService>(
-      () => ImageBBService(apiKey: imagebbApiKey),
+      () => ImageBBService(
+        apiKey: imagebbApiKey.isEmpty ? null : imagebbApiKey,
+      ),
     );
   }
 

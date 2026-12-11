@@ -42,113 +42,128 @@ import 'package:nutrivision/features/healthy_alternatives/presentation/views/hea
  * 6. Centralized authentication navigation rules through AuthRoutePolicy.
  * 7. Automatic router refresh whenever Firebase authentication changes.*/
 abstract class AppRouter {
-  static final _splashRedirect = _SplashRedirect();
-  static final _authRefresh = AuthRefreshListenable(
-    getIt<AuthRepository>().userChanges,
-  );
-  static final Listenable _routerRefresh = Listenable.merge([
-    _splashRedirect,
-    _authRefresh,
-  ]);
+  static final GoRouter router = createRouter();
 
-  static final GoRouter router = GoRouter(
-    initialLocation: Routes.mealHistoryScreen,
-    refreshListenable: _routerRefresh,
-    redirect: (context, state) {
-      final user = getIt<AuthRepository>().currentUser;
-      final authDestination = AuthRoutePolicy.resolve(
-        location: state.matchedLocation,
-        authReady: _authRefresh.isInitialized,
-        isSignedIn: user != null,
-        isEmailVerified: user?.emailVerified ?? false,
-      );
+  @visibleForTesting
+  static GoRouter createRouter({
+    AuthRepository? authRepository,
+    CachHelper? cachHelper,
+    Duration splashDuration = SplashDurations.screen,
+  }) {
+    final resolvedAuthRepo = authRepository ?? getIt<AuthRepository>();
+    final resolvedCacheHelper = cachHelper ?? getIt<CachHelper>();
+    final splashRedirect = _SplashRedirect(
+      cachHelper: resolvedCacheHelper,
+      splashDuration: splashDuration,
+    );
+    final authRefresh = AuthRefreshListenable(resolvedAuthRepo.userChanges);
+    final routerRefresh = Listenable.merge([splashRedirect, authRefresh]);
 
-      if (authDestination != null || !_authRefresh.isInitialized) {
-        return authDestination;
-      }
+    return GoRouter(
+      initialLocation: Routes.splashScreen,
+      refreshListenable: routerRefresh,
+      redirect: (context, state) {
+        final isOnSplash = state.matchedLocation == Routes.splashScreen;
+        if (isOnSplash &&
+            (!authRefresh.isInitialized || !splashRedirect.isCompleted)) {
+          return null;
+        }
 
-      return _splashRedirect.redirect(state);
-    },
-    routes: [
-      GoRoute(
-        path: Routes.splashScreen,
-        builder: (context, state) => const SplashScreen(),
-      ),
-      GoRoute(
-        path: Routes.onboardingScreen,
-        builder: (context, state) =>
-            OnboardingScreen(onComplete: completeOnboarding),
-      ),
-      GoRoute(
-        path: Routes.loginScreen,
-        builder: (context, state) => LoginScreen(),
-      ),
-      GoRoute(
-        path: Routes.signupScreen,
-        builder: (context, state) => SignupScreen(),
-      ),
-      GoRoute(
-        path: Routes.forgetPasswordScreen,
-        builder: (context, state) => ForgetPasswordScreen(),
-      ),
-      GoRoute(
-        path: Routes.verifyEmailScreen,
-        builder: (context, state) => VerifyEmailScreen(),
-      ),
-      GoRoute(
-        path: Routes.testScreen,
-        builder: (context, state) => TestScreen(),
-      ),
-      GoRoute(
-        path: Routes.chatHistoryScreen,
-        builder: (context, state) => const ChatHistoryScreen(),
-      ),
-      GoRoute(
-  path: Routes.mealHistoryScreen,
-  builder: (context, state) => const MealHistoryScreen(),
-),
-      GoRoute(
-        path: Routes.mainNavScreen,
-        builder: (context, state) => MainLayoutPage(),
-      ),
-      GoRoute(
-        path: Routes.addMealScreen,
-        builder: (context, state) => const AddMealScreen(),
-      ),
-      GoRoute(
-        path: Routes.mealResultScreen,
-        builder: (context, state) => MealResultScreen(
-          args: state.extra is MealResultArgs
-              ? state.extra as MealResultArgs
-              : null,
+        final user = resolvedAuthRepo.currentUser;
+        final authDestination = AuthRoutePolicy.resolve(
+          location: state.matchedLocation,
+          authReady: authRefresh.isInitialized,
+          isSignedIn: user != null,
+          isEmailVerified: user?.emailVerified ?? false,
+        );
+
+        if (authDestination != null || !authRefresh.isInitialized) {
+          return authDestination;
+        }
+
+        return splashRedirect.redirect(state);
+      },
+      routes: [
+        GoRoute(
+          path: Routes.splashScreen,
+          builder: (context, state) => const SplashScreen(),
         ),
-      ),
-      GoRoute(
-        path: Routes.mealDetailsScreen,
-        builder: (context, state) => MealDetailsScreen(
-          args: state.extra is MealResultArgs
-              ? state.extra as MealResultArgs
-              : null,
+        GoRoute(
+          path: Routes.onboardingScreen,
+          builder: (context, state) =>
+              OnboardingScreen(onComplete: completeOnboarding),
         ),
-      ),
-      GoRoute(
-        path: Routes.aiChatScreen,
-        builder: (context, state) => AiChatScreen(
-          mealContext: state.extra is MealAnalysis
-              ? state.extra as MealAnalysis
-              : null,
+        GoRoute(
+          path: Routes.loginScreen,
+          builder: (context, state) => LoginScreen(),
         ),
-      ),
-      GoRoute(
-        path: Routes.dietaryPreferencesScreen,
-        builder: (context, state) => const DietaryPreferencesScreen(),
-      ),
-      GoRoute(
-        path: Routes.healthyAlternativesScreen,
-        builder: (context, state) => const HealthyAlternativesScreen(),
-      ),
-    ],
-  );
+        GoRoute(
+          path: Routes.signupScreen,
+          builder: (context, state) => SignupScreen(),
+        ),
+        GoRoute(
+          path: Routes.forgetPasswordScreen,
+          builder: (context, state) => ForgetPasswordScreen(),
+        ),
+        GoRoute(
+          path: Routes.verifyEmailScreen,
+          builder: (context, state) => VerifyEmailScreen(),
+        ),
+        GoRoute(
+          path: Routes.testScreen,
+          builder: (context, state) => TestScreen(),
+        ),
+        GoRoute(
+          path: Routes.chatHistoryScreen,
+          builder: (context, state) => const ChatHistoryScreen(),
+        ),
+        GoRoute(
+          path: Routes.mealHistoryScreen,
+          builder: (context, state) => const MealHistoryScreen(),
+        ),
+        GoRoute(
+          path: Routes.mainNavScreen,
+          builder: (context, state) => MainLayoutPage(),
+        ),
+        GoRoute(
+          path: Routes.addMealScreen,
+          builder: (context, state) => const AddMealScreen(),
+        ),
+        GoRoute(
+          path: Routes.mealResultScreen,
+          builder: (context, state) => MealResultScreen(
+            args: state.extra is MealResultArgs
+                ? state.extra as MealResultArgs
+                : null,
+          ),
+        ),
+        GoRoute(
+          path: Routes.mealDetailsScreen,
+          builder: (context, state) => MealDetailsScreen(
+            args: state.extra is MealResultArgs
+                ? state.extra as MealResultArgs
+                : null,
+          ),
+        ),
+        GoRoute(
+          path: Routes.aiChatScreen,
+          builder: (context, state) => AiChatScreen(
+            mealContext: state.extra is MealAnalysis
+                ? state.extra as MealAnalysis
+                : null,
+          ),
+        ),
+        GoRoute(
+          path: Routes.dietaryPreferencesScreen,
+          builder: (context, state) => const DietaryPreferencesScreen(),
+        ),
+        GoRoute(
+          path: Routes.healthyAlternativesScreen,
+          builder: (context, state) => const HealthyAlternativesScreen(),
+        ),
+      ],
+    );
+  }
 
   static Future<void> completeOnboarding() async {
     try {
@@ -231,11 +246,19 @@ class AuthRefreshListenable extends ChangeNotifier {
 }
 
 class _SplashRedirect extends ChangeNotifier {
-  String? _destination;
-
-  _SplashRedirect() {
+  _SplashRedirect({
+    required CachHelper cachHelper,
+    required Duration splashDuration,
+  })  : _cachHelper = cachHelper,
+        _splashDuration = splashDuration {
     _resolveDestination();
   }
+
+  final CachHelper _cachHelper;
+  final Duration _splashDuration;
+  String? _destination;
+
+  bool get isCompleted => _destination != null;
 
   String? redirect(GoRouterState state) {
     if (state.matchedLocation != Routes.splashScreen) return null;
@@ -243,10 +266,10 @@ class _SplashRedirect extends ChangeNotifier {
   }
 
   Future<void> _resolveDestination() async {
-    await Future<void>.delayed(SplashDurations.screen);
+    await Future<void>.delayed(_splashDuration);
 
     try {
-      final onboardingComplete = await getIt<CachHelper>().getBool(
+      final onboardingComplete = await _cachHelper.getBool(
         AppConstants.hasSeenOnboardingKey,
       );
       _destination = onboardingComplete

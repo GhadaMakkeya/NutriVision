@@ -9,7 +9,6 @@ import 'package:nutrivision/core/services/firebase/firestore_service.dart';
 import 'package:nutrivision/features/home/presentation/view/home_screen.dart';
 import 'package:nutrivision/features/main_layout/presentation/cubit/main_layout_cubit.dart';
 import 'package:nutrivision/features/main_layout/presentation/widgets/custom_bottom_nav_bar.dart';
-import 'package:nutrivision/features/meal_history/presentation/cubit/meal_history_cubit/meal_history_cubit.dart';
 import 'package:nutrivision/features/meal_history/presentation/view/meal_history_screen.dart';
 import 'package:nutrivision/features/nutrition_charts/presentation/view/nutrition_charts.dart';
 import 'package:nutrivision/features/profile/presentation/screens/profile_screen.dart';
@@ -52,10 +51,7 @@ class _MainLayoutViewState extends State<_MainLayoutView> {
         firestoreService: firestoreService,
       ),
 
-      BlocProvider(
-        create: (_) => getIt<MealHistoryCubit>()..loadMeals(),
-        child: const MealHistoryScreen(),
-      ),
+      const MealHistoryScreen(),
 
       NutritionCharts(
         userId: userId,

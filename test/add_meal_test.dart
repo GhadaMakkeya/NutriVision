@@ -25,6 +25,7 @@ import 'package:nutrivision/core/services/pexels/pexels_image_service.dart';
 import 'package:nutrivision/core/theme/theme_data/dark_theme_data.dart';
 import 'package:nutrivision/core/theme/theme_data/light_theme_data.dart';
 import 'package:nutrivision/features/add_meal/data/models/meal_analysis.dart';
+import 'package:nutrivision/features/add_meal/data/models/saved_meal.dart';
 import 'package:nutrivision/features/add_meal/data/repos/add_meal_repository_impl.dart';
 import 'package:nutrivision/features/add_meal/data/services/meal_analysis_service.dart';
 import 'package:nutrivision/features/add_meal/domain/repos/add_meal_repository.dart';
@@ -95,15 +96,34 @@ class _FakeAddMealRepository implements AddMealRepository {
   }
 }
 
-class _FakeFirebaseAuthService extends Fake implements FirebaseAuthService {
+class _FakeUser extends Fake implements User {
+  _FakeUser(this._uid);
+
+  final String _uid;
+
   @override
-  User? get currentUser => null;
+  String get uid => _uid;
+}
+
+class _FakeFirebaseAuthService extends Fake implements FirebaseAuthService {
+  _FakeFirebaseAuthService([this._user]);
+
+  final User? _user;
+
+  @override
+  User? get currentUser => _user;
 
   @override
   bool get isLoggedIn => currentUser != null;
 }
 
 class _FakeFirestoreService extends Fake implements FirestoreService {
+  int saveCallCount = 0;
+  String? lastUserId;
+  MealAnalysis? lastSavedAnalysis;
+  String? lastSavedImageUrl;
+  FirestoreServiceException? errorToThrow;
+
   @override
   Future<String> saveMeal({
     required String userId,
@@ -111,14 +131,27 @@ class _FakeFirestoreService extends Fake implements FirestoreService {
     String? imageUrl,
     String? mealId,
   }) async {
+    saveCallCount++;
+    if (errorToThrow != null) throw errorToThrow!;
+    lastUserId = userId;
+    lastSavedAnalysis = analysis;
+    lastSavedImageUrl = imageUrl;
     return mealId ?? 'fake-meal-id';
   }
 }
 
 class _FakeImageBBService extends Fake implements ImageBBService {
+  int uploadCallCount = 0;
+  String? lastUploadedPath;
+  String uploadedUrl = 'https://i.ibb.co/test/uploaded-meal.jpg';
+  ImageBBException? errorToThrow;
+
   @override
   Future<String> uploadImage(String imagePath) async {
-    return 'https://example.com/fake-meal.jpg';
+    uploadCallCount++;
+    lastUploadedPath = imagePath;
+    if (errorToThrow != null) throw errorToThrow!;
+    return uploadedUrl;
   }
 }
 
@@ -150,8 +183,10 @@ class _StubHttpClientAdapter implements HttpClientAdapter {
     RequestOptions options,
     Stream<Uint8List>? requestStream,
     Future<void>? cancelFuture,
-  ) =>
-      handler(options);
+  ) async {
+    await requestStream?.drain<void>();
+    return handler(options);
+  }
 
   @override
   void close({bool force = false}) {}
@@ -739,16 +774,362 @@ void main() {
     expect(parsed.alternatives.single.name, 'Legacy Alt');
     expect(parsed.alternatives.single.healthScore, 0);
     expect(parsed.alternatives.single.advice, isEmpty);
+  });
 
+  group('ImageBBService & .env configuration', () {
+    tearDown(() {
+      dotenv.loadFromString(
+        envString: 'AI_WORKFLOW_BASE_URL=https://example.com',
+      );
+    });
 
+    test('imagebbApiKey is safe when dotenv is uninitialized or key is set in .env', () {
+      dotenv.clean();
+      expect(() => imagebbApiKey, returnsNormally);
 
+      dotenv.loadFromString(
+        envString:
+            'AI_WORKFLOW_BASE_URL=https://example.com\n'
+            'IMAGEBB_API_KEY=env_test_key_123',
+      );
+      expect(imagebbApiKey, 'env_test_key_123');
+    });
 
+    test('uploads local image via Dio and returns hosted ImageBB URL', () async {
+      final tempDir = await Directory.systemTemp.createTemp('imagebb_test_');
+      addTearDown(() => tempDir.delete(recursive: true));
+      final imageFile = File('${tempDir.path}/local_meal.jpg');
+      await imageFile.writeAsBytes([10, 20, 30, 40]);
 
+      dotenv.loadFromString(
+        envString:
+            'AI_WORKFLOW_BASE_URL=https://example.com\n'
+            'IMAGEBB_API_KEY=secret_test_api_key',
+      );
 
+      RequestOptions? capturedOptions;
+      final dio = Dio()
+        ..httpClientAdapter = _StubHttpClientAdapter((options) async {
+          capturedOptions = options;
+          return _jsonResponseBody({
+            'success': true,
+            'data': {
+              'url': 'https://i.ibb.co/abc123/local_meal.jpg',
+            },
+          }, 200);
+        });
 
+      final service = ImageBBService(dio: dio);
+      final url = await service.uploadImage(imageFile.path);
 
+      expect(url, 'https://i.ibb.co/abc123/local_meal.jpg');
+      expect(
+        capturedOptions?.uri.toString(),
+        'https://api.imgbb.com/1/upload',
+      );
+      expect(capturedOptions?.data, isA<FormData>());
+      final formData = capturedOptions!.data as FormData;
+      expect(
+        formData.fields.any(
+          (entry) => entry.key == 'key' && entry.value == 'secret_test_api_key',
+        ),
+        isTrue,
+      );
+      expect(formData.files.any((entry) => entry.key == 'image'), isTrue);
+    });
 
+    test('handles upload failures and invalid inputs without exposing API key', () async {
+      final tempDir = await Directory.systemTemp.createTemp('imagebb_err_');
+      addTearDown(() => tempDir.delete(recursive: true));
+      final imageFile = File('${tempDir.path}/meal.jpg');
+      await imageFile.writeAsBytes([1, 2, 3]);
 
+      const secretKey = 'super_secret_imgbb_key';
 
+      // Missing API key -> FailureCode.notConfigured
+      final unconfiguredService = ImageBBService(dio: Dio(), apiKey: '');
+      await expectLater(
+        () => unconfiguredService.uploadImage(imageFile.path),
+        throwsA(
+          isA<ImageBBException>().having(
+            (e) => e.code,
+            'code',
+            FailureCode.notConfigured,
+          ),
+        ),
+      );
+
+      // Remote URL mistakenly passed to uploadImage -> FailureCode.invalidInput
+      final dio = Dio();
+      final service = ImageBBService(dio: dio, apiKey: secretKey);
+      await expectLater(
+        () => service.uploadImage('https://images.pexels.com/meal.jpg'),
+        throwsA(
+          isA<ImageBBException>().having(
+            (e) => e.code,
+            'code',
+            FailureCode.invalidInput,
+          ),
+        ),
+      );
+
+      // Network / HTTP failure -> mapped FailureCode and never leaks API key
+      dio.httpClientAdapter = _StubHttpClientAdapter((options) async {
+        throw DioException(
+          requestOptions: options,
+          response: Response<dynamic>(
+            requestOptions: options,
+            statusCode: 500,
+          ),
+          type: DioExceptionType.badResponse,
+        );
+      });
+
+      try {
+        await service.uploadImage(imageFile.path);
+        fail('Expected ImageBBException');
+      } on ImageBBException catch (e) {
+        expect(e.code, FailureCode.server);
+        expect(e.toString().contains(secretKey), isFalse);
+        expect(e.serverMessage?.contains(secretKey) ?? false, isFalse);
+      }
+    });
+  });
+
+  group('AddMealRepositoryImpl.saveMeal & SavedMeal', () {
+    const sampleAnalysisWithAlternatives = MealAnalysis(
+      name: 'Grilled Salmon',
+      calories: 510,
+      healthLabel: 'High Protein',
+      imageQuery: 'grilled salmon',
+      imageUrl: 'https://images.pexels.com/photos/999/stock-salmon.jpg',
+      macros: Macros(proteinG: 46, carbsG: 12, fatG: 28),
+      macrosPercent: MacrosPercent(protein: 40, carbs: 10, fat: 50),
+      healthScore: 9.1,
+      healthHeadline: 'Rich in Omega-3',
+      healthSummary: 'Great protein and healthy fats.',
+      advice: ['Add steamed broccoli.'],
+      alternatives: [
+        Alternative(
+          name: 'Baked Trout',
+          calories: 430,
+          imageQuery: 'baked trout',
+        ),
+      ],
+    );
+
+    test('uploads local image to ImageBB even when analysis has a remote imageUrl and excludes alternatives', () async {
+      final authService = _FakeFirebaseAuthService(_FakeUser('user-123'));
+      final firestoreService = _FakeFirestoreService();
+      final imageBBService = _FakeImageBBService()
+        ..uploadedUrl = 'https://i.ibb.co/real/user-photo.jpg';
+
+      final repo = AddMealRepositoryImpl(
+        MealAnalysisService(dio: Dio()),
+        authService: authService,
+        firestoreService: firestoreService,
+        imageBBService: imageBBService,
+      );
+
+      final result = await repo.saveMeal(
+        analysis: sampleAnalysisWithAlternatives,
+        imagePath: '/storage/emulated/0/DCIM/Camera/user_meal.jpg',
+        imageUrl: 'https://images.pexels.com/photos/999/stock-salmon.jpg',
+      );
+
+      expect(result.dataOrNull, 'fake-meal-id');
+      expect(imageBBService.uploadCallCount, 1);
+      expect(
+        imageBBService.lastUploadedPath,
+        '/storage/emulated/0/DCIM/Camera/user_meal.jpg',
+      );
+      expect(firestoreService.saveCallCount, 1);
+      expect(firestoreService.lastUserId, 'user-123');
+      expect(
+        firestoreService.lastSavedImageUrl,
+        'https://i.ibb.co/real/user-photo.jpg',
+      );
+      expect(firestoreService.lastSavedAnalysis?.name, 'Grilled Salmon');
+      expect(firestoreService.lastSavedAnalysis?.alternatives, isEmpty);
+      // Original in-memory analysis keeps its alternatives for the UI screen.
+      expect(sampleAnalysisWithAlternatives.alternatives, hasLength(1));
+    });
+
+    test('reuses existing analysis imageUrl without uploading to ImageBB when no local image is selected', () async {
+      final authService = _FakeFirebaseAuthService(_FakeUser('user-123'));
+      final firestoreService = _FakeFirestoreService();
+      final imageBBService = _FakeImageBBService();
+
+      final repo = AddMealRepositoryImpl(
+        MealAnalysisService(dio: Dio()),
+        authService: authService,
+        firestoreService: firestoreService,
+        imageBBService: imageBBService,
+      );
+
+      final result = await repo.saveMeal(
+        analysis: sampleAnalysisWithAlternatives,
+      );
+
+      expect(result.dataOrNull, 'fake-meal-id');
+      expect(imageBBService.uploadCallCount, 0);
+      expect(firestoreService.saveCallCount, 1);
+      expect(
+        firestoreService.lastSavedImageUrl,
+        'https://images.pexels.com/photos/999/stock-salmon.jpg',
+      );
+      expect(firestoreService.lastSavedAnalysis?.alternatives, isEmpty);
+    });
+
+    test('does not confuse local file paths with remote URLs', () async {
+      final authService = _FakeFirebaseAuthService(_FakeUser('user-123'));
+      final firestoreService = _FakeFirestoreService();
+      final imageBBService = _FakeImageBBService();
+
+      final repo = AddMealRepositoryImpl(
+        MealAnalysisService(dio: Dio()),
+        authService: authService,
+        firestoreService: firestoreService,
+        imageBBService: imageBBService,
+      );
+
+      // Local path mistakenly placed in imageUrl must not be saved as a remote URL.
+      const analysisWithoutUrl = MealAnalysis(
+        name: 'Oatmeal',
+        calories: 280,
+      );
+      final result1 = await repo.saveMeal(
+        analysis: analysisWithoutUrl,
+        imageUrl: '/data/user/0/cache/local_only.jpg',
+      );
+      expect(result1.dataOrNull, 'fake-meal-id');
+      expect(imageBBService.uploadCallCount, 0);
+      expect(firestoreService.lastSavedImageUrl, isNull);
+
+      // Remote URL mistakenly placed in imagePath must be reused, not uploaded.
+      final result2 = await repo.saveMeal(
+        analysis: analysisWithoutUrl,
+        imagePath: 'https://images.pexels.com/photos/42/oatmeal.jpg',
+      );
+      expect(result2.dataOrNull, 'fake-meal-id');
+      expect(imageBBService.uploadCallCount, 0);
+      expect(
+        firestoreService.lastSavedImageUrl,
+        'https://images.pexels.com/photos/42/oatmeal.jpg',
+      );
+    });
+
+    test('returns failure and does not save wrong fallback URL to Firestore when ImageBB upload fails', () async {
+      final authService = _FakeFirebaseAuthService(_FakeUser('user-123'));
+      final firestoreService = _FakeFirestoreService();
+      final imageBBService = _FakeImageBBService()
+        ..errorToThrow = const ImageBBException(
+          code: FailureCode.network,
+          serverMessage: 'Upload connection failed',
+        );
+
+      final repo = AddMealRepositoryImpl(
+        MealAnalysisService(dio: Dio()),
+        authService: authService,
+        firestoreService: firestoreService,
+        imageBBService: imageBBService,
+      );
+
+      final result = await repo.saveMeal(
+        analysis: sampleAnalysisWithAlternatives,
+        imagePath: '/storage/emulated/0/DCIM/Camera/user_meal.jpg',
+        imageUrl: 'https://images.pexels.com/photos/999/stock-salmon.jpg',
+      );
+
+      expect(imageBBService.uploadCallCount, 1);
+      expect(firestoreService.saveCallCount, 0);
+      expect(
+        result,
+        isA<Err<String>>().having(
+          (e) => e.failure.code,
+          'failure.code',
+          FailureCode.network,
+        ),
+      );
+    });
+
+    test('SavedMeal excludes alternatives on write and keeps backward compatibility on read', () {
+      const saved = SavedMeal(
+        id: 'meal-1',
+        analysis: sampleAnalysisWithAlternatives,
+        imageUrl: 'https://i.ibb.co/real/user-photo.jpg',
+      );
+
+      final firestoreMap = saved.toJson();
+      expect(firestoreMap.containsKey('alternatives'), isFalse);
+      expect(firestoreMap['name'], 'Grilled Salmon');
+      expect(firestoreMap['calories'], 510);
+      expect(firestoreMap['imageUrl'], 'https://i.ibb.co/real/user-photo.jpg');
+
+      // Reading newly saved document (no alternatives field)
+      final roundTripNew = SavedMeal.fromJson(firestoreMap, id: 'meal-1');
+      expect(roundTripNew.analysis.name, 'Grilled Salmon');
+      expect(roundTripNew.analysis.alternatives, isEmpty);
+
+      // Reading legacy Firestore document that already contains alternatives
+      final legacyMap = <String, dynamic>{
+        ...firestoreMap,
+        'alternatives': [
+          {
+            'name': 'Baked Trout',
+            'calories': 430,
+            'healthLabel': 'Lean Protein',
+            'imageQuery': 'baked trout',
+          },
+        ],
+      };
+      final legacyLoaded = SavedMeal.fromJson(legacyMap, id: 'legacy-meal');
+      expect(legacyLoaded.analysis.name, 'Grilled Salmon');
+      expect(legacyLoaded.analysis.alternatives, hasLength(1));
+      expect(legacyLoaded.analysis.alternatives.single.name, 'Baked Trout');
+    });
+
+    testWidgets('MealResultScreen keeps alternatives visible and saves local image priority', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final repo = _FakeAddMealRepository();
+      getIt.registerFactory<MealResultCubit>(() => MealResultCubit(repo));
+
+      await tester.pumpWidget(
+        _wrapScreen(
+          child: const MealResultScreen(
+            args: MealResultArgs(
+              analysis: sampleAnalysisWithAlternatives,
+              imagePath: '/tmp/device_meal.jpg',
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 200));
+
+      final enStrings = await S.delegate.load(const Locale('en'));
+      // Alternatives remain visible on the analysis screen
+      expect(find.text(enStrings.healthyAlternativesTitle), findsOneWidget);
+      expect(find.text('Baked Trout'), findsOneWidget);
+
+      await tester.ensureVisible(find.text(enStrings.saveMeal));
+      await tester.pump();
+      await tester.tap(find.text(enStrings.saveMeal));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+
+      expect(repo.saveCallCount, 1);
+      expect(repo.lastSavedImagePath, '/tmp/device_meal.jpg');
+      expect(repo.lastSavedImageUrl, isNull);
+
+      // Allow top snackbar timer to complete cleanly
+      await tester.pump(const Duration(seconds: 5));
+    });
   });
 }
