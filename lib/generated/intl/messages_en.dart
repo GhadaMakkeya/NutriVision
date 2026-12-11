@@ -366,6 +366,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "preferencesSaved": MessageLookupByLibrary.simpleMessage(
       "Preferences saved.",
     ),
+    "profileLoadError": MessageLookupByLibrary.simpleMessage(
+      "Couldn\'t load profile. Please try again.",
+    ),
+    "profileSaveError": MessageLookupByLibrary.simpleMessage(
+      "Couldn\'t save profile. Please try again.",
+    ),
     "profileSettingsTitle": MessageLookupByLibrary.simpleMessage(
       "Profile & Settings",
     ),
