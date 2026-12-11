@@ -22,6 +22,7 @@ import 'package:nutrivision/features/ai_chat/data/repos/ai_chat_repository_impl.
 import 'package:nutrivision/features/ai_chat/domain/repos/ai_chat_repository.dart';
 import 'package:nutrivision/features/dietary_preferences/data/repos/dietary_preferences_store.dart';
 import 'package:nutrivision/features/dietary_preferences/presentation/cubits/dietary_preferences_cubit.dart';
+import 'package:nutrivision/features/profile/presentation/cubits/profile_cubit.dart';
 import 'package:nutrivision/features/healthy_alternatives/presentation/cubit/healthy_alternatives_cubit.dart';
 
 final getIt = GetIt.instance;
@@ -83,6 +84,16 @@ Future<void> configureDependencies() async {
   if (!getIt.isRegistered<DietaryPreferencesCubit>()) {
     getIt.registerFactory<DietaryPreferencesCubit>(
       () => DietaryPreferencesCubit(getIt<DietaryPreferencesStore>()),
+    );
+  }
+
+  if (!getIt.isRegistered<ProfileCubit>()) {
+    getIt.registerFactory<ProfileCubit>(
+      () => ProfileCubit(
+        getIt<FirestoreService>(),
+        getIt<ImageBBService>(),
+        getIt<AuthRepository>(),
+      ),
     );
   }
 
