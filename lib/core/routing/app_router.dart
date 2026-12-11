@@ -269,10 +269,9 @@ class AuthRefreshListenable extends ChangeNotifier {
 
 class _SplashRedirect extends ChangeNotifier {
   _SplashRedirect({
-    required CachHelper cachHelper,
-    required Duration splashDuration,
-  }) : _cachHelper = cachHelper,
-       _splashDuration = splashDuration {
+    required this._cachHelper,
+    required this._splashDuration,
+  }) {
     _resolveDestination();
   }
 

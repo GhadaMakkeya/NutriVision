@@ -64,7 +64,7 @@ class MealHistoryItem extends StatelessWidget {
                     ? Image.network(
                         meal.imageUrl!,
                         fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => _imagePlaceholder(colors),
+                        errorBuilder: (_, _, _) => _imagePlaceholder(colors),
                       )
                     : _imagePlaceholder(colors),
               ),
