@@ -267,6 +267,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "fullNameHint": MessageLookupByLibrary.simpleMessage("Enter your name"),
     "getStarted": MessageLookupByLibrary.simpleMessage("Get Started"),
     "glutenFreeDiet": MessageLookupByLibrary.simpleMessage("Gluten-Free"),
+    "goodAfternoon": MessageLookupByLibrary.simpleMessage("Good afternoon"),
+    "goodEvening": MessageLookupByLibrary.simpleMessage("Good evening"),
     "goodMorning": MessageLookupByLibrary.simpleMessage("Good morning"),
     "gramsWithPercent": m2,
     "gramsWithUnit": m3,

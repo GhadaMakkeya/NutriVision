@@ -139,6 +139,17 @@ class FirestoreService {
     });
   }
 
+  /// Live stream of the user's profile document.
+  Stream<UserProfile?> watchUserProfile(String userId) {
+    final uid = _requireId(userId, 'userId');
+    return _userDoc(uid)
+        .snapshots()
+        .map(
+          (snapshot) => snapshot.exists ? UserProfile.fromDoc(snapshot) : null,
+        )
+        .handleError(_throwMapped);
+  }
+
   /// Updates name and/or image URL. At least one field must be given.
   /// The original `createdAt` is preserved: this method never writes it.
   Future<void> updateUserProfile({

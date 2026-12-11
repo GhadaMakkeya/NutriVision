@@ -186,6 +186,8 @@
 
 
   "goodMorning": "Good morning",
+  "goodAfternoon": "Good afternoon",
+  "goodEvening": "Good evening",
   "homeSubtitle": "Small steps make big changes.",
   "searchHint": "Search for meals, recipes or nutrients...",
   "todaysCalories": "Today's Calories",

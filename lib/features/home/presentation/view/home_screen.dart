@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -6,12 +8,15 @@ import 'package:intl/intl.dart';
 import 'package:nutrivision/core/services/firebase/firestore_service.dart';
 import 'package:nutrivision/core/routing/routes.dart';
 import 'package:nutrivision/core/theme/app_colors/custom_app_colors.dart';
+import 'package:nutrivision/features/add_meal/data/models/meal_analysis_dummy.dart';
 import 'package:nutrivision/features/add_meal/data/models/saved_meal.dart';
 import 'package:nutrivision/features/add_meal/presentation/models/meal_result_args.dart';
+import 'package:nutrivision/features/auth/data/models/user_profile.dart';
 import 'package:nutrivision/features/home/presentation/widgets/home_serach_bar.dart';
 import 'package:nutrivision/features/home/presentation/widgets/quick_actions_card.dart';
 import 'package:nutrivision/features/main_layout/presentation/cubit/main_layout_cubit.dart';
 import 'package:nutrivision/generated/l10n.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 import '../widgets/home_header.dart';
 import '../widgets/recent_meal_card.dart';
@@ -21,11 +26,13 @@ import '../widgets/todays_calories_card.dart';
 class HomeScreen extends StatefulWidget {
   final String userId;
   final FirestoreService firestoreService;
+  final String? fallbackAvatarUrl;
 
   const HomeScreen({
     super.key,
     required this.userId,
     required this.firestoreService,
+    this.fallbackAvatarUrl,
   });
 
   @override
@@ -33,13 +40,55 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  static const _loadingMeals = [
+    SavedMeal(id: 'loading-meal-1', analysis: MealAnalysisDummy.skeleton),
+    SavedMeal(id: 'loading-meal-2', analysis: MealAnalysisDummy.skeleton),
+  ];
+
   late final Stream<List<SavedMeal>> _mealsStream;
+  late final Stream<UserProfile?> _profileStream;
+  Timer? _greetingTimer;
 
   @override
   void initState() {
     super.initState();
 
     _mealsStream = widget.firestoreService.watchMeals(widget.userId);
+    _profileStream = widget.firestoreService.watchUserProfile(widget.userId);
+    _scheduleGreetingRefresh();
+  }
+
+  void _scheduleGreetingRefresh() {
+    final now = DateTime.now();
+    final todayTransitions = [5, 12, 17]
+        .map((hour) => DateTime(now.year, now.month, now.day, hour))
+        .where((transition) => transition.isAfter(now));
+    final nextTransition = todayTransitions.isNotEmpty
+        ? todayTransitions.first
+        : DateTime(now.year, now.month, now.day + 1, 5);
+
+    _greetingTimer = Timer(nextTransition.difference(now), () {
+      if (!mounted) return;
+      setState(() {});
+      _scheduleGreetingRefresh();
+    });
+  }
+
+  @override
+  void dispose() {
+    _greetingTimer?.cancel();
+    super.dispose();
+  }
+
+  ({String title, String emoji}) _homeGreeting(S strings) {
+    final hour = DateTime.now().hour;
+    if (hour >= 5 && hour < 12) {
+      return (title: strings.goodMorning, emoji: '☀️');
+    }
+    if (hour >= 12 && hour < 17) {
+      return (title: strings.goodAfternoon, emoji: '🌤️');
+    }
+    return (title: strings.goodEvening, emoji: '🌙');
   }
 
   bool _isToday(DateTime? date) {
@@ -74,8 +123,13 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildHomeContent(BuildContext context, List<SavedMeal> meals) {
+  Widget _buildHomeContent(
+    BuildContext context,
+    List<SavedMeal> meals, {
+    String? profileImageUrl,
+  }) {
     final l10n = S.of(context);
+    final greeting = _homeGreeting(l10n);
 
     final todayMeals = meals.where((meal) => _isToday(meal.createdAt));
 
@@ -105,10 +159,10 @@ class _HomeScreenState extends State<HomeScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         HomeHeader(
-          title: l10n.goodMorning,
+          title: greeting.title,
           subtitle: l10n.homeSubtitle,
-          chatTooltip: l10n.navChat,
-          onChatTap: () => context.push(Routes.aiChatScreen),
+          emoji: greeting.emoji,
+          avatarUrl: profileImageUrl,
           onAvatarTap: () {
             context.read<MainLayoutCubit>().changeTab(3);
           },
@@ -116,7 +170,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
         const SizedBox(height: 18),
 
-        HomeSearchBar(hintText: l10n.searchHint, readOnly: true, onTap: () {}),
+        HomeSearchBar(
+          hintText: l10n.searchHint,
+          readOnly: true,
+          onTap: () => context.push(Routes.healthyAlternativesScreen),
+        ),
 
         const SizedBox(height: 18),
 
@@ -164,9 +222,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
             Expanded(
               child: QuickActionCard(
-                label: l10n.aiAnalysis,
-                icon: Icons.auto_awesome_rounded,
-                onTap: () => context.push(Routes.addMealScreen),
+                label: l10n.navChat,
+                icon: Icons.chat_bubble_outline_rounded,
+                onTap: () => context.push(Routes.aiChatScreen),
               ),
             ),
 
@@ -224,6 +282,24 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  Widget _buildLoadingContent(
+    BuildContext context, {
+    String? profileImageUrl,
+  }) {
+    return Skeletonizer(
+      enabled: true,
+      ignorePointers: true,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+        child: _buildHomeContent(
+          context,
+          _loadingMeals,
+          profileImageUrl: profileImageUrl,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<CustomAppColors>()!;
@@ -231,35 +307,52 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       backgroundColor: colors.background,
       body: SafeArea(
-        child: StreamBuilder<List<SavedMeal>>(
-          stream: _mealsStream,
-          builder: (context, snapshot) {
-            if (snapshot.hasError) {
-              return Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Text(
-                    S.of(context).homeLoadError,
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: Theme.of(
-                        context,
-                      ).extension<CustomAppColors>()!.error,
+        child: StreamBuilder<UserProfile?>(
+          stream: _profileStream,
+          builder: (context, profileSnapshot) {
+            final firestoreImageUrl = profileSnapshot.data?.imageUrl?.trim();
+            final profileImageUrl = firestoreImageUrl?.isNotEmpty == true
+                ? firestoreImageUrl
+                : widget.fallbackAvatarUrl;
+
+            return StreamBuilder<List<SavedMeal>>(
+              stream: _mealsStream,
+              builder: (context, snapshot) {
+                if (snapshot.hasError) {
+                  return Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: Text(
+                        S.of(context).homeLoadError,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: Theme.of(
+                            context,
+                          ).extension<CustomAppColors>()!.error,
+                        ),
+                      ),
                     ),
+                  );
+                }
+
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return _buildLoadingContent(
+                    context,
+                    profileImageUrl: profileImageUrl,
+                  );
+                }
+
+                final meals = snapshot.data ?? [];
+
+                return SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+                  child: _buildHomeContent(
+                    context,
+                    meals,
+                    profileImageUrl: profileImageUrl,
                   ),
-                ),
-              );
-            }
-
-            if (snapshot.connectionState == ConnectionState.waiting) {
-              return const Center(child: CircularProgressIndicator());
-            }
-
-            final meals = snapshot.data ?? [];
-
-            return SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
-              child: _buildHomeContent(context, meals),
+                );
+              },
             );
           },
         ),

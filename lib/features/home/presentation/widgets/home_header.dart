@@ -8,18 +8,16 @@ class HomeHeader extends StatelessWidget {
     required this.subtitle,
     this.emoji = '☀️',
     this.avatar,
+    this.avatarUrl,
     this.onAvatarTap,
-    this.chatTooltip,
-    this.onChatTap,
   });
 
   final String title;
   final String subtitle;
   final String? emoji;
   final Widget? avatar;
+  final String? avatarUrl;
   final VoidCallback? onAvatarTap;
-  final String? chatTooltip;
-  final VoidCallback? onChatTap;
 
   @override
   Widget build(BuildContext context) {
@@ -63,17 +61,6 @@ class HomeHeader extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 12),
-        if (onChatTap != null) ...[
-          IconButton(
-            tooltip: chatTooltip,
-            onPressed: onChatTap,
-            icon: Icon(
-              Icons.chat_bubble_outline_rounded,
-              color: colors.primary700,
-            ),
-          ),
-          const SizedBox(width: 4),
-        ],
         GestureDetector(
           onTap: onAvatarTap,
           child: Container(
@@ -85,12 +72,31 @@ class HomeHeader extends StatelessWidget {
               border: Border.all(color: colors.divider, width: 1.5),
             ),
             clipBehavior: Clip.antiAlias,
-            child:
-                avatar ??
-                Icon(Icons.person_rounded, color: colors.muted, size: 26),
+            child: avatar ?? _buildAvatar(colors),
           ),
         ),
       ],
+    );
+  }
+
+  Widget _buildAvatar(CustomAppColors colors) {
+    final url = avatarUrl?.trim();
+    if (url == null || url.isEmpty) {
+      return Icon(Icons.person_rounded, color: colors.muted, size: 26);
+    }
+
+    Widget placeholder() => Icon(
+      Icons.person_rounded,
+      color: colors.muted,
+      size: 26,
+    );
+
+    return Image.network(
+      url,
+      fit: BoxFit.cover,
+      errorBuilder: (context, error, stackTrace) => placeholder(),
+      loadingBuilder: (context, child, loadingProgress) =>
+          loadingProgress == null ? child : placeholder(),
     );
   }
 }

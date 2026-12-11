@@ -184,6 +184,8 @@
 
 
   "goodMorning": "صباح الخير",
+  "goodAfternoon": "مساء الخير",
+  "goodEvening": "مساء الخير",
   "homeSubtitle": "خطوات صغيرة تصنع تغييرًا كبيرًا.",
   "searchHint": "ابحث عن وجبات أو وصفات أو عناصر غذائية...",
   "todaysCalories": "سعرات اليوم",

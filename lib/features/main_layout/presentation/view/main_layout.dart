@@ -40,13 +40,15 @@ class _MainLayoutViewState extends State<_MainLayoutView> {
   void initState() {
     super.initState();
 
-    userId = getIt<FirebaseAuthService>().currentUser!.uid;
+    final currentUser = getIt<FirebaseAuthService>().currentUser!;
+    userId = currentUser.uid;
     firestoreService = getIt<FirestoreService>();
 
     _tabs = [
       HomeScreen(
         userId: userId,
         firestoreService: firestoreService,
+        fallbackAvatarUrl: currentUser.photoURL,
       ),
 
       // MealHistoryScreen بتعمل الـ BlocProvider بتاعها بنفسها
