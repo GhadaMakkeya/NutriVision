@@ -60,12 +60,12 @@ class _HomeScreenState extends State<HomeScreen> {
 
   void _scheduleGreetingRefresh() {
     final now = DateTime.now();
-    final todayTransitions = [5, 12, 17]
+    final todayTransitions = [0, 12, 17]
         .map((hour) => DateTime(now.year, now.month, now.day, hour))
         .where((transition) => transition.isAfter(now));
     final nextTransition = todayTransitions.isNotEmpty
         ? todayTransitions.first
-        : DateTime(now.year, now.month, now.day + 1, 5);
+        : DateTime(now.year, now.month, now.day + 1);
 
     _greetingTimer = Timer(nextTransition.difference(now), () {
       if (!mounted) return;
@@ -82,7 +82,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   ({String title, String emoji}) _homeGreeting(S strings) {
     final hour = DateTime.now().hour;
-    if (hour >= 5 && hour < 12) {
+    if (hour < 12) {
       return (title: strings.goodMorning, emoji: '☀️');
     }
     if (hour >= 12 && hour < 17) {
