@@ -116,7 +116,10 @@ abstract class AppRouter {
         ),
         GoRoute(
           path: Routes.chatHistoryScreen,
-          builder: (context, state) => const ChatHistoryScreen(),
+          builder: (context, state) => ChatHistoryScreen(
+            onOpenChat: (chatId) =>
+                context.push(Routes.aiChatScreen, extra: chatId),
+          ),
         ),
         GoRoute(
           path: Routes.mealHistoryScreen,
@@ -152,6 +155,7 @@ abstract class AppRouter {
             mealContext: state.extra is MealAnalysis
                 ? state.extra as MealAnalysis
                 : null,
+            chatId: state.extra is String ? state.extra as String : null,
           ),
         ),
         GoRoute(
