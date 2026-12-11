@@ -77,21 +77,26 @@ class AddMealRepositoryImpl implements AddMealRepository {
     }
 
     try {
-      String? finalImageUrl = _firstValidHostedUrl([
-        imageUrl,
-        analysis.imageUrl,
-      ]);
+      final localPath = _normalizeLocalPath(imagePath);
+      final String? finalImageUrl;
 
-      final trimmedPath = imagePath?.trim();
-      if (finalImageUrl == null &&
-          trimmedPath != null &&
-          trimmedPath.isNotEmpty) {
-        finalImageUrl = await _imageBBService.uploadImage(trimmedPath);
+      if (localPath != null) {
+        // Case 1: User selected a local image from their device — ALWAYS
+        // takes priority over any remote image URL returned by AI analysis.
+        finalImageUrl = await _imageBBService.uploadImage(localPath);
+      } else {
+        // Case 2: No local image — reuse an existing remote HTTP(S) URL
+        // from the analysis result without re-uploading to ImageBB.
+        finalImageUrl = _firstValidHostedUrl([
+          imageUrl,
+          analysis.imageUrl,
+          imagePath,
+        ]);
       }
 
       final mealId = await _firestoreService.saveMeal(
         userId: userId,
-        analysis: analysis,
+        analysis: analysis.withoutAlternatives(),
         imageUrl: finalImageUrl,
       );
       return Success(mealId);
@@ -100,7 +105,7 @@ class AddMealRepositoryImpl implements AddMealRepository {
         AppFailure(
           code: e.code,
           statusCode: e.statusCode,
-          customMessage: e.serverMessage,
+          debugDetails: e.serverMessage,
         ),
       );
     } on FirestoreServiceException catch (e) {
@@ -121,14 +126,31 @@ class AddMealRepositoryImpl implements AddMealRepository {
     }
   }
 
+  String? _normalizeLocalPath(String? candidate) {
+    final trimmed = candidate?.trim();
+    if (trimmed == null || trimmed.isEmpty) return null;
+    if (_isRemoteHttpUrl(trimmed)) return null;
+
+    final uri = Uri.tryParse(trimmed);
+    if (uri != null && uri.scheme.toLowerCase() == 'file') {
+      final filePath = uri.toFilePath().trim();
+      return filePath.isEmpty ? null : filePath;
+    }
+    return trimmed;
+  }
+
+  bool _isRemoteHttpUrl(String value) {
+    final uri = Uri.tryParse(value);
+    if (uri == null) return false;
+    final scheme = uri.scheme.toLowerCase();
+    return (scheme == 'http' || scheme == 'https') && uri.host.isNotEmpty;
+  }
+
   String? _firstValidHostedUrl(List<String?> candidates) {
     for (final candidate in candidates) {
       final trimmed = candidate?.trim();
       if (trimmed == null || trimmed.isEmpty) continue;
-      final uri = Uri.tryParse(trimmed);
-      if (uri != null &&
-          (uri.scheme == 'http' || uri.scheme == 'https') &&
-          uri.host.isNotEmpty) {
+      if (_isRemoteHttpUrl(trimmed)) {
         return trimmed;
       }
     }

@@ -40,8 +40,6 @@ class TodaysCaloriesCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.extension<CustomAppColors>()!;
-    final isDark = theme.brightness == Brightness.dark;
-    final softCircleBg = isDark ? const Color(0xFF23402C) : colors.primary100;
 
     return Card(
       child: InkWell(

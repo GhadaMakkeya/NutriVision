@@ -8,21 +8,10 @@
 //   multipart/form-data fields: key = API key, image = image file.
 //   Method: Future<String> uploadImage(String imagePath)
 //
-// The API key comes from app_config (imagebbApiKey, read from the
-// IMAGEBB_API_KEY dart-define). It is never hardcoded here.
-// WARNING: a key embedded in the client can be extracted from the app
-// binary. That is acceptable for this graduation project, but for
-// production route uploads through a backend proxy instead.
-//
-// Dio: there is NO shared Dio singleton in this project — every service
-// creates its own Dio (see MealAnalysisService and PexelsImageService).
-// This service follows the same pattern, with the same 60-second
-// timeouts as MealAnalysisService. It does NOT swallow errors like
-// PexelsImageService does: every failure throws a typed
-// ImageBBException carrying a FailureCode (same pattern as
-// MealAnalysisException). DioException is converted with the existing
-// DioFailureMapper, exactly like the repositories do.
+// The API key comes from app_config (imagebbApiKey, read from .env).
+// It is never hardcoded or exposed in logs or error messages.
 
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
@@ -53,7 +42,7 @@ class ImageBBException implements Exception {
 
 class ImageBBService {
   ImageBBService({Dio? dio, String? apiKey})
-      : _apiKey = apiKey ?? imagebbApiKey,
+      : _apiKeyOverride = apiKey,
         _dio = dio ??
             Dio(
               BaseOptions(
@@ -66,49 +55,52 @@ class ImageBBService {
   static const String _uploadUrl = 'https://api.imgbb.com/1/upload';
 
   final Dio _dio;
-  final String _apiKey;
+  final String? _apiKeyOverride;
 
-  /// Uploads the image at [imagePath] to ImageBB and returns the direct
+  String get _resolvedApiKey => (_apiKeyOverride ?? imagebbApiKey).trim();
+
+  /// Uploads the local image at [imagePath] to ImageBB and returns the direct
   /// image URL (e.g. https://i.ibb.co/.../photo.jpg).
   ///
   /// Throws [ImageBBException]:
-  ///   * [FailureCode.invalidInput] — empty path, or the file does not exist.
+  ///   * [FailureCode.invalidInput] — empty path, remote URL, or missing file.
   ///   * [FailureCode.notConfigured] — IMAGEBB_API_KEY was not provided.
   ///   * [FailureCode.invalidResponse] — HTTP error status or a response
   ///     without a usable `data.url`.
   ///   * [FailureCode.network] / [FailureCode.timeout] / others — mapped
   ///     from DioException via DioFailureMapper.
   Future<String> uploadImage(String imagePath) async {
-    final trimmedPath = imagePath.trim();
-    if (trimmedPath.isEmpty) {
+    final normalizedPath = _normalizeLocalPath(imagePath);
+    if (normalizedPath == null) {
       throw const ImageBBException(
         code: FailureCode.invalidInput,
-        serverMessage: 'Image path must not be empty.',
+        serverMessage: 'A valid local image file path is required.',
       );
     }
-    if (_apiKey.trim().isEmpty) {
+
+    final apiKey = _resolvedApiKey;
+    if (apiKey.isEmpty) {
       throw const ImageBBException(
         code: FailureCode.notConfigured,
-        serverMessage:
-            'IMAGEBB_API_KEY is not configured. Run the app with '
-            '--dart-define=IMAGEBB_API_KEY=YOUR_KEY.',
+        serverMessage: 'IMAGEBB_API_KEY is not configured in .env.',
       );
     }
-    final file = File(trimmedPath);
+
+    final file = File(normalizedPath);
     if (!await file.exists()) {
-      throw ImageBBException(
+      throw const ImageBBException(
         code: FailureCode.invalidInput,
-        serverMessage: 'Image file does not exist: $trimmedPath',
+        serverMessage: 'Selected local image file does not exist.',
       );
     }
 
     try {
       final formData = FormData.fromMap({
-        'key': _apiKey.trim(),
-        'image': await MultipartFile.fromFile(trimmedPath),
+        'key': apiKey,
+        'image': await MultipartFile.fromFile(normalizedPath),
       });
 
-      final response = await _dio.post<Map<String, dynamic>>(
+      final response = await _dio.post<dynamic>(
         _uploadUrl,
         data: formData,
       );
@@ -121,7 +113,8 @@ class ImageBBService {
         );
       }
 
-      final url = _extractImageUrl(response.data);
+      final responseMap = _decodeResponseMap(response.data);
+      final url = _extractImageUrl(responseMap);
       if (url == null) {
         throw ImageBBException(
           code: FailureCode.invalidResponse,
@@ -132,7 +125,6 @@ class ImageBBService {
     } on ImageBBException {
       rethrow;
     } on DioException catch (e) {
-      // Reuse the existing mapper — same as the repositories do.
       final failure = DioFailureMapper.map(e);
       throw ImageBBException(
         code: failure.code,
@@ -146,15 +138,54 @@ class ImageBBService {
     }
   }
 
+  String? _normalizeLocalPath(String rawPath) {
+    final trimmed = rawPath.trim();
+    if (trimmed.isEmpty) return null;
+
+    final uri = Uri.tryParse(trimmed);
+    if (uri != null) {
+      final scheme = uri.scheme.toLowerCase();
+      if (scheme == 'http' || scheme == 'https') {
+        return null;
+      }
+      if (scheme == 'file') {
+        final filePath = uri.toFilePath().trim();
+        return filePath.isEmpty ? null : filePath;
+      }
+    }
+    return trimmed;
+  }
+
+  Map<String, dynamic>? _decodeResponseMap(dynamic rawData) {
+    if (rawData == null) return null;
+    if (rawData is Map) {
+      return Map<String, dynamic>.from(rawData);
+    }
+    if (rawData is String && rawData.trim().isNotEmpty) {
+      final decoded = jsonDecode(rawData);
+      if (decoded is Map) {
+        return Map<String, dynamic>.from(decoded);
+      }
+    }
+    throw const FormatException('Expected JSON object response');
+  }
+
   /// ImageBB returns `{ "success": true, "data": { "url": "...", ... } }`.
-  /// Returns null when the shape is wrong or the URL is empty.
+  /// Returns null when the shape is wrong or the URL is not a valid HTTP(S) URL.
   String? _extractImageUrl(Map<String, dynamic>? data) {
     if (data == null) return null;
     if (data['success'] != true) return null;
     final inner = data['data'];
     if (inner is! Map) return null;
-    final url = inner['url']?.toString().trim();
-    if (url == null || url.isEmpty) return null;
-    return url;
+    final rawUrl =
+        (inner['url'] ?? inner['display_url'])?.toString().trim();
+    if (rawUrl == null || rawUrl.isEmpty) return null;
+    final uri = Uri.tryParse(rawUrl);
+    if (uri == null) return null;
+    final scheme = uri.scheme.toLowerCase();
+    if ((scheme != 'http' && scheme != 'https') || uri.host.isEmpty) {
+      return null;
+    }
+    return rawUrl;
   }
 }
