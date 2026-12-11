@@ -1,4 +1,3 @@
-
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -11,10 +10,8 @@ import 'package:nutrivision/features/meal_history/domain/repositories/meal_histo
 import 'meal_history_state.dart';
 
 class MealHistoryCubit extends Cubit<MealHistoryState> {
-  MealHistoryCubit({
-    required this._repository,
-    required this._authService,
-  }) : super(const MealHistoryInitial());
+  MealHistoryCubit({required this._repository, required this._authService})
+    : super(const MealHistoryInitial());
 
   final MealHistoryRepository _repository;
   final FirebaseAuthService _authService;
@@ -33,10 +30,7 @@ class MealHistoryCubit extends Cubit<MealHistoryState> {
     if (userId == null) {
       emit(
         MealHistoryError(
-          AppFailure(
-            code: FailureCode.unauthorized,
-            customMessage: 'Please log in to view your meal history.',
-          ),
+          AppFailure(code: FailureCode.unauthorized, customMessage: null),
         ),
       );
       return;
@@ -46,37 +40,39 @@ class MealHistoryCubit extends Cubit<MealHistoryState> {
 
     await _subscription?.cancel();
 
-    _subscription = _repository.watchMeals(userId).listen(
-      (meals) {
-        _allMeals = List<SavedMeal>.from(meals)
-          ..sort((a, b) {
-            final dateA = a.createdAt ?? DateTime.fromMillisecondsSinceEpoch(0);
-            final dateB = b.createdAt ?? DateTime.fromMillisecondsSinceEpoch(0);
-            return dateB.compareTo(dateA);
-          });
+    _subscription = _repository
+        .watchMeals(userId)
+        .listen(
+          (meals) {
+            _allMeals = List<SavedMeal>.from(meals)
+              ..sort((a, b) {
+                final dateA =
+                    a.createdAt ?? DateTime.fromMillisecondsSinceEpoch(0);
+                final dateB =
+                    b.createdAt ?? DateTime.fromMillisecondsSinceEpoch(0);
+                return dateB.compareTo(dateA);
+              });
 
-        _emitFilteredMeals();
-      },
-      onError: (Object error) {
-        if (error is FirestoreServiceException) {
-          emit(
-            MealHistoryError(
-              AppFailure(
-                code: error.code,
-                statusCode: error.statusCode,
-                debugDetails: error.debugDetails,
-              ),
-            ),
-          );
-        } else {
-          emit(
-            MealHistoryError(
-              const AppFailure(code: FailureCode.unknown),
-            ),
-          );
-        }
-      },
-    );
+            _emitFilteredMeals();
+          },
+          onError: (Object error) {
+            if (error is FirestoreServiceException) {
+              emit(
+                MealHistoryError(
+                  AppFailure(
+                    code: error.code,
+                    statusCode: error.statusCode,
+                    debugDetails: error.debugDetails,
+                  ),
+                ),
+              );
+            } else {
+              emit(
+                MealHistoryError(const AppFailure(code: FailureCode.unknown)),
+              );
+            }
+          },
+        );
   }
 
   void selectDate(DateTime date) {
@@ -92,9 +88,7 @@ class MealHistoryCubit extends Cubit<MealHistoryState> {
     );
 
     final lastDay = DateTime(newDate.year, newDate.month + 1, 0).day;
-    final day = _selectedDate.day > lastDay
-        ? lastDay
-        : _selectedDate.day;
+    final day = _selectedDate.day > lastDay ? lastDay : _selectedDate.day;
 
     _selectedDate = DateTime(newDate.year, newDate.month, day);
     _emitFilteredMeals();
@@ -112,12 +106,7 @@ class MealHistoryCubit extends Cubit<MealHistoryState> {
           createdAt.day == _selectedDate.day;
     }).toList();
 
-    emit(
-      MealHistoryLoaded(
-        meals: filteredMeals,
-        selectedDate: _selectedDate,
-      ),
-    );
+    emit(MealHistoryLoaded(meals: filteredMeals, selectedDate: _selectedDate));
   }
 
   Future<void> deleteMeal(String mealId) async {
@@ -125,10 +114,7 @@ class MealHistoryCubit extends Cubit<MealHistoryState> {
     if (userId == null) return;
 
     try {
-      await _repository.deleteMeal(
-        userId: userId,
-        mealId: mealId,
-      );
+      await _repository.deleteMeal(userId: userId, mealId: mealId);
       // The Firestore stream updates the displayed list automatically.
     } on FirestoreServiceException catch (e) {
       emit(
@@ -141,11 +127,7 @@ class MealHistoryCubit extends Cubit<MealHistoryState> {
         ),
       );
     } catch (e) {
-      emit(
-        const MealHistoryError(
-          AppFailure(code: FailureCode.unknown),
-        ),
-      );
+      emit(const MealHistoryError(AppFailure(code: FailureCode.unknown)));
     }
   }
 
