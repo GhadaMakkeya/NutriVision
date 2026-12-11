@@ -12,11 +12,9 @@ import 'meal_history_state.dart';
 
 class MealHistoryCubit extends Cubit<MealHistoryState> {
   MealHistoryCubit({
-    required MealHistoryRepository repository,
-    required FirebaseAuthService authService,
-  })  : _repository = repository,
-        _authService = authService,
-        super(const MealHistoryInitial());
+    required this._repository,
+    required this._authService,
+  }) : super(const MealHistoryInitial());
 
   final MealHistoryRepository _repository;
   final FirebaseAuthService _authService;

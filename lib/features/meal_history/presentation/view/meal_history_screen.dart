@@ -1,7 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
+import 'package:nutrivision/core/di/service_locator.dart';
 import 'package:nutrivision/core/theme/app_colors/custom_app_colors.dart';
 import 'package:nutrivision/features/meal_history/presentation/cubit/meal_history_cubit/meal_history_cubit.dart';
 import 'package:nutrivision/features/meal_history/presentation/cubit/meal_history_cubit/meal_history_state.dart';
@@ -9,19 +9,31 @@ import 'package:nutrivision/features/meal_history/presentation/widgets/meal_hist
 import 'package:nutrivision/features/meal_history/presentation/widgets/meal_history_item.dart';
 import 'package:nutrivision/generated/l10n.dart';
 
+<<<<<<< HEAD
 class MealHistoryScreen extends StatefulWidget {
   const MealHistoryScreen({
     super.key,
     this.onNavigationTap,
   });
+=======
+class MealHistoryScreen extends StatelessWidget {
+  const MealHistoryScreen({super.key, this.onNavigationTap});
+>>>>>>> origin/main
 
   final ValueChanged<int>? onNavigationTap;
 
   @override
-  State<MealHistoryScreen> createState() => _MealHistoryScreenState();
+  Widget build(BuildContext context) {
+    return BlocProvider<MealHistoryCubit>(
+      create: (_) => getIt<MealHistoryCubit>()..loadMeals(),
+      child: const _MealHistoryView(),
+    );
+  }
 }
 
-class _MealHistoryScreenState extends State<MealHistoryScreen> {
+class _MealHistoryView extends StatelessWidget {
+  const _MealHistoryView();
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);

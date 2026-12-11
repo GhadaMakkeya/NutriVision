@@ -31,22 +31,19 @@ import 'package:nutrivision/features/healthy_alternatives/presentation/views/hea
 
 abstract class AppRouter {
   static final _splashRedirect = _SplashRedirect();
-
   static final _authRefresh = AuthRefreshListenable(
     getIt<AuthRepository>().userChanges,
   );
-
   static final Listenable _routerRefresh = Listenable.merge([
     _splashRedirect,
     _authRefresh,
   ]);
 
   static final GoRouter router = GoRouter(
-    initialLocation: Routes.splashScreen,
+    initialLocation: Routes.mealHistoryScreen,
     refreshListenable: _routerRefresh,
     redirect: (context, state) {
       final user = getIt<AuthRepository>().currentUser;
-
       final authDestination = AuthRoutePolicy.resolve(
         location: state.matchedLocation,
         authReady: _authRefresh.isInitialized,
@@ -54,9 +51,9 @@ abstract class AppRouter {
         isEmailVerified: user?.emailVerified ?? false,
       );
 
-      if (authDestination != null || !_authRefresh.isInitialized) {
-        return authDestination;
-      }
+        if (authDestination != null || !authRefresh.isInitialized) {
+          return authDestination;
+        }
 
       return _splashRedirect.redirect(state);
     },
@@ -95,15 +92,12 @@ abstract class AppRouter {
         builder: (context, state) => const ChatHistoryScreen(),
       ),
       GoRoute(
-        path: Routes.mealHistoryScreen,
-        builder: (context, state) => BlocProvider(
-          create: (_) => getIt<MealHistoryCubit>()..loadMeals(),
-          child: const MealHistoryScreen(),
-        ),
-      ),
+  path: Routes.mealHistoryScreen,
+  builder: (context, state) => const MealHistoryScreen(),
+),
       GoRoute(
         path: Routes.mainNavScreen,
-        builder: (context, state) => const MainLayoutPage(),
+        builder: (context, state) => MainLayoutPage(),
       ),
       GoRoute(
         path: Routes.addMealScreen,
@@ -230,11 +224,19 @@ class AuthRefreshListenable extends ChangeNotifier {
 }
 
 class _SplashRedirect extends ChangeNotifier {
-  String? _destination;
-
-  _SplashRedirect() {
+  _SplashRedirect({
+    required CachHelper cachHelper,
+    required Duration splashDuration,
+  })  : _cachHelper = cachHelper,
+        _splashDuration = splashDuration {
     _resolveDestination();
   }
+
+  final CachHelper _cachHelper;
+  final Duration _splashDuration;
+  String? _destination;
+
+  bool get isCompleted => _destination != null;
 
   String? redirect(GoRouterState state) {
     if (state.matchedLocation != Routes.splashScreen) {
@@ -245,11 +247,10 @@ class _SplashRedirect extends ChangeNotifier {
   }
 
   Future<void> _resolveDestination() async {
-    await Future<void>.delayed(SplashDurations.screen);
+    await Future<void>.delayed(_splashDuration);
 
     try {
-      final onboardingComplete =
-          await getIt<CachHelper>().getBool(
+      final onboardingComplete = await getIt<CachHelper>().getBool(
         AppConstants.hasSeenOnboardingKey,
       );
 

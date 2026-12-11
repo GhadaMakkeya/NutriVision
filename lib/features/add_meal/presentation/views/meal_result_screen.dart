@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:nutrivision/core/di/service_locator.dart';
+import 'package:nutrivision/core/localization/failure_localization.dart';
 import 'package:nutrivision/core/utils/app_snackbar.dart';
 import 'package:nutrivision/features/add_meal/presentation/cubit/meal_result_cubit.dart';
 import 'package:nutrivision/features/add_meal/presentation/cubit/meal_result_state.dart';
@@ -46,13 +47,16 @@ class _MealResultView extends StatelessWidget {
         } else if (state.saveFailure != null) {
           AppSnackBar.showError(
             context,
-            state.saveFailure!.customMessage ?? S.of(context).errorUnknown,
+            state.saveFailure!.customMessage ??
+                state.saveFailure!.code.localizedMessage(S.of(context)),
           );
         }
       },
       builder: (context, state) {
         final isAlternative = args?.isAlternative ?? false;
         final imagePath = isAlternative ? null : args?.imagePath;
+        final hasLocalImage =
+            imagePath != null && imagePath.trim().isNotEmpty;
         final imageUrl = context.read<MealResultCubit>().resolveImageUrl(
           argumentImageUrl: args?.imageUrl,
           isAlternative: isAlternative,
@@ -76,7 +80,7 @@ class _MealResultView extends StatelessWidget {
               isSaved: state.isSaved,
               onSave: () => context.read<MealResultCubit>().saveMeal(
                 imagePath: imagePath,
-                imageUrl: imageUrl,
+                imageUrl: hasLocalImage ? null : imageUrl,
               ),
             ),
           ),
