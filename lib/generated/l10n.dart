@@ -1749,6 +1749,66 @@ class S {
     );
   }
 
+  /// `Meal reminders`
+  String get notificationMealReminders {
+    return Intl.message(
+      'Meal reminders',
+      name: 'notificationMealReminders',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Get reminders at your usual meal times.`
+  String get notificationMealRemindersSubtitle {
+    return Intl.message(
+      'Get reminders at your usual meal times.',
+      name: 'notificationMealRemindersSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Water reminders`
+  String get notificationWaterReminders {
+    return Intl.message(
+      'Water reminders',
+      name: 'notificationWaterReminders',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Stay on track with regular hydration reminders.`
+  String get notificationWaterRemindersSubtitle {
+    return Intl.message(
+      'Stay on track with regular hydration reminders.',
+      name: 'notificationWaterRemindersSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Weekly summary`
+  String get notificationWeeklySummary {
+    return Intl.message(
+      'Weekly summary',
+      name: 'notificationWeeklySummary',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Receive a weekly overview of your nutrition progress.`
+  String get notificationWeeklySummarySubtitle {
+    return Intl.message(
+      'Receive a weekly overview of your nutrition progress.',
+      name: 'notificationWeeklySummarySubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `App Settings`
   String get appSettings {
     return Intl.message(

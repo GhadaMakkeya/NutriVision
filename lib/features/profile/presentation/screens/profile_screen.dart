@@ -123,6 +123,7 @@ class _ProfileView extends StatelessWidget {
                       item: _ProfileMenuItemData(
                         label: strings.notifications,
                         icon: Icons.notifications_none_rounded,
+                        onTap: () => context.push(Routes.notificationsScreen),
                       ),
                     ),
                     _menuDivider(colors),

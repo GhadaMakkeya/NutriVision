@@ -325,6 +325,24 @@ class MessageLookup extends MessageLookupByLibrary {
       "Add a note (optional)...",
     ),
     "notesLabel": MessageLookupByLibrary.simpleMessage("Notes"),
+    "notificationMealReminders": MessageLookupByLibrary.simpleMessage(
+      "Meal reminders",
+    ),
+    "notificationMealRemindersSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Get reminders at your usual meal times.",
+    ),
+    "notificationWaterReminders": MessageLookupByLibrary.simpleMessage(
+      "Water reminders",
+    ),
+    "notificationWaterRemindersSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Stay on track with regular hydration reminders.",
+    ),
+    "notificationWeeklySummary": MessageLookupByLibrary.simpleMessage(
+      "Weekly summary",
+    ),
+    "notificationWeeklySummarySubtitle": MessageLookupByLibrary.simpleMessage(
+      "Receive a weekly overview of your nutrition progress.",
+    ),
     "notifications": MessageLookupByLibrary.simpleMessage("Notifications"),
     "nutritionChartsTitle": MessageLookupByLibrary.simpleMessage(
       "Nutrition Charts",

@@ -335,6 +335,24 @@ class MessageLookup extends MessageLookupByLibrary {
       "أضف ملاحظة (اختياري)...",
     ),
     "notesLabel": MessageLookupByLibrary.simpleMessage("ملاحظات"),
+    "notificationMealReminders": MessageLookupByLibrary.simpleMessage(
+      "تذكيرات الوجبات",
+    ),
+    "notificationMealRemindersSubtitle": MessageLookupByLibrary.simpleMessage(
+      "احصل على تذكيرات في أوقات وجباتك المعتادة.",
+    ),
+    "notificationWaterReminders": MessageLookupByLibrary.simpleMessage(
+      "تذكيرات شرب الماء",
+    ),
+    "notificationWaterRemindersSubtitle": MessageLookupByLibrary.simpleMessage(
+      "حافظ على انتظام شرب الماء بتذكيرات دورية.",
+    ),
+    "notificationWeeklySummary": MessageLookupByLibrary.simpleMessage(
+      "ملخص أسبوعي",
+    ),
+    "notificationWeeklySummarySubtitle": MessageLookupByLibrary.simpleMessage(
+      "احصل على نظرة أسبوعية لتقدمك في التغذية.",
+    ),
     "notifications": MessageLookupByLibrary.simpleMessage("الإشعارات"),
     "nutritionChartsTitle": MessageLookupByLibrary.simpleMessage(
       "رسوم التغذية البيانية",
