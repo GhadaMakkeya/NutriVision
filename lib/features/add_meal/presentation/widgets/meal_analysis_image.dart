@@ -4,16 +4,14 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nutrivision/core/constants/app_assets.dart';
-import 'package:nutrivision/core/di/service_locator.dart';
-import 'package:nutrivision/core/services/pexels/pexels_image_service.dart';
 import 'package:nutrivision/core/theme/theme_manager/theme_extensions.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
-/// Displays the user-selected meal photo, a Pexels lookup by [imageQuery],
-/// or a local placeholder asset.
+/// Displays the user-selected meal photo or the workflow-provided photo URL.
 class MealAnalysisImage extends StatelessWidget {
   const MealAnalysisImage({
     required this.imagePath,
-    this.imageQuery,
+    this.imageUrl,
     this.height = 190,
     this.borderRadius = 16,
     this.horizontalInset = 0,
@@ -22,7 +20,7 @@ class MealAnalysisImage extends StatelessWidget {
   });
 
   final String? imagePath;
-  final String? imageQuery;
+  final String? imageUrl;
   final double height;
   final double borderRadius;
   final double horizontalInset;
@@ -32,8 +30,6 @@ class MealAnalysisImage extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.customAppColors;
     final hasFile = imagePath != null && imagePath!.trim().isNotEmpty;
-    final hasQuery = imageQuery != null && imageQuery!.trim().isNotEmpty;
-
     Widget content;
     if (hasFile) {
       content = Image.file(
@@ -42,16 +38,18 @@ class MealAnalysisImage extends StatelessWidget {
         height: height.h,
         fit: BoxFit.cover,
         filterQuality: FilterQuality.high,
+        frameBuilder: (_, child, frame, wasSynchronouslyLoaded) {
+          if (wasSynchronouslyLoaded || frame != null) return child;
+          return _ImageShimmerPlaceholder(height: height.h);
+        },
         errorBuilder: (_, _, _) => const _LocalPlaceholderAsset(),
       );
-    } else if (hasQuery) {
-      content = PexelsQueryImage(
-        query: imageQuery!,
+    } else {
+      content = FoodPhotoImage(
+        imageUrl: imageUrl,
         width: double.infinity,
         height: height.h,
       );
-    } else {
-      content = const _LocalPlaceholderAsset();
     }
 
     return Padding(
@@ -85,81 +83,58 @@ class MealAnalysisImage extends StatelessWidget {
   }
 }
 
-/// Fetches a meal photo from Pexels for [query] and renders it with
-/// [CachedNetworkImage], falling back to a local placeholder asset on failure.
-class PexelsQueryImage extends StatefulWidget {
-  const PexelsQueryImage({
-    required this.query,
+/// Renders a photo URL returned by the nutrition workflow. When the workflow
+/// has no usable URL, the app shows its local placeholder rather than querying
+/// a client-side stock-photo API.
+class FoodPhotoImage extends StatelessWidget {
+  const FoodPhotoImage({
+    this.imageUrl,
     this.width,
     this.height,
     this.fit = BoxFit.cover,
     super.key,
   });
 
-  final String query;
+  final String? imageUrl;
   final double? width;
   final double? height;
   final BoxFit fit;
 
   @override
-  State<PexelsQueryImage> createState() => _PexelsQueryImageState();
+  Widget build(BuildContext context) {
+    final url = imageUrl?.trim() ?? '';
+    if (url.startsWith('https://')) {
+      return CachedNetworkImage(
+        key: ValueKey(url),
+        imageUrl: url,
+        width: width,
+        height: height,
+        fit: fit,
+        fadeInDuration: Duration.zero,
+        fadeOutDuration: Duration.zero,
+        placeholderFadeInDuration: Duration.zero,
+        placeholder: (_, _) => _ImageShimmerPlaceholder(height: height),
+        errorWidget: (_, _, _) => _fallback(),
+      );
+    }
+    return _fallback();
+  }
+
+  Widget _fallback() {
+    return _LocalPlaceholderAsset(width: width, height: height, fit: fit);
+  }
 }
 
-class _PexelsQueryImageState extends State<PexelsQueryImage> {
-  late Future<String?> _urlFuture;
+class _ImageShimmerPlaceholder extends StatelessWidget {
+  const _ImageShimmerPlaceholder({this.height});
 
-  @override
-  void initState() {
-    super.initState();
-    _urlFuture = _fetchUrl();
-  }
-
-  @override
-  void didUpdateWidget(covariant PexelsQueryImage oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.query != widget.query) {
-      _urlFuture = _fetchUrl();
-    }
-  }
-
-  Future<String?> _fetchUrl() {
-    if (!getIt.isRegistered<PexelsImageService>()) {
-      return Future.value(null);
-    }
-    return getIt<PexelsImageService>().fetchImageUrl(widget.query);
-  }
+  final double? height;
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<String?>(
-      future: _urlFuture,
-      builder: (context, snapshot) {
-        final url = snapshot.data;
-        if (url == null || url.isEmpty) {
-          return _LocalPlaceholderAsset(
-            width: widget.width,
-            height: widget.height,
-            fit: widget.fit,
-          );
-        }
-
-        return CachedNetworkImage(
-          imageUrl: url,
-          width: widget.width,
-          height: widget.height,
-          fit: widget.fit,
-          placeholder: (_, _) => _LocalPlaceholderAsset(
-            width: widget.width,
-            height: widget.height,
-            fit: widget.fit,
-          ),
-          errorWidget: (_, _, _) => _LocalPlaceholderAsset(
-            width: widget.width,
-            height: widget.height,
-            fit: widget.fit,
-          ),
-        );
-      },
+    return Skeletonizer(
+      enabled: true,
+      child: Bone(height: height, borderRadius: BorderRadius.circular(12.r)),
     );
   }
 }
@@ -201,10 +176,7 @@ class _LocalPlaceholderAsset extends StatelessWidget {
 }
 
 /// Opens a fullscreen zoomable preview of the selected meal image.
-Future<void> showFullscreenMealImage(
-  BuildContext context,
-  String imagePath,
-) {
+Future<void> showFullscreenMealImage(BuildContext context, String imagePath) {
   final colors = context.customAppColors;
   return showDialog<void>(
     context: context,
@@ -244,11 +216,7 @@ Future<void> showFullscreenMealImage(
                 style: IconButton.styleFrom(
                   backgroundColor: colors.surface.withValues(alpha: 0.9),
                 ),
-                icon: Icon(
-                  Icons.close,
-                  size: 22.r,
-                  color: colors.text,
-                ),
+                icon: Icon(Icons.close, size: 22.r, color: colors.text),
               ),
             ),
           ],

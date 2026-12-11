@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:nutrivision/core/routing/routes.dart';
 import 'package:nutrivision/features/home/presentation/widgets/home_serach_bar.dart';
 import 'package:nutrivision/features/home/presentation/widgets/quick_actions_card.dart';
+import 'package:nutrivision/features/main_layout/presentation/cubit/main_layout_cubit.dart';
 import 'package:nutrivision/generated/l10n.dart';
 import '../widgets/home_header.dart';
 import '../widgets/recent_meal_card.dart';
@@ -24,6 +28,9 @@ class HomeScreen extends StatelessWidget {
               HomeHeader(
                 title: l10n.goodMorning,
                 subtitle: l10n.homeSubtitle,
+                chatTooltip: l10n.navChat,
+                onChatTap: () => context.push(Routes.aiChatScreen),
+                onAvatarTap: () => context.read<MainLayoutCubit>().changeTab(3),
               ),
               const SizedBox(height: 18),
               HomeSearchBar(
@@ -62,15 +69,16 @@ class HomeScreen extends StatelessWidget {
                     child: QuickActionCard(
                       label: l10n.aiAnalysis,
                       icon: Icons.auto_awesome_rounded,
-                      onTap: () {},
+                      onTap: () => context.push(Routes.addMealScreen),
                     ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: QuickActionCard(
                       label: l10n.healthyAlternatives,
-                      icon: Icons.bar_chart_rounded,
-                      onTap: () {},
+                      icon: Icons.restaurant_menu_rounded,
+                      onTap: () =>
+                          context.push(Routes.healthyAlternativesScreen),
                     ),
                   ),
                 ],

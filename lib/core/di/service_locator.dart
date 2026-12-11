@@ -1,10 +1,13 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:nutrivision/core/config/app_config.dart';
+import 'package:nutrivision/core/services/firebase/firestore_service.dart';
 import 'package:nutrivision/core/services/firebase/firebase_auth_service.dart';
 import 'package:nutrivision/core/services/firebase/google_sign_in_service.dart';
+import 'package:nutrivision/core/services/imagebb/imagebb_service.dart';
 import 'package:nutrivision/core/utils/cach_helper.dart';
 import 'package:get_it/get_it.dart';
 import 'package:nutrivision/core/localization/locale_cubit.dart';
-import 'package:nutrivision/core/services/pexels/pexels_image_service.dart';
 import 'package:nutrivision/core/theme/theme_manager/theme_cubit.dart';
 import 'package:nutrivision/features/auth/data/repos/auth_repository.dart';
 import 'package:nutrivision/features/auth/data/repos/auth_repository_impl.dart';
@@ -14,6 +17,13 @@ import 'package:nutrivision/features/add_meal/data/repos/add_meal_repository_imp
 import 'package:nutrivision/features/add_meal/data/services/meal_analysis_service.dart';
 import 'package:nutrivision/features/add_meal/domain/repos/add_meal_repository.dart';
 import 'package:nutrivision/features/add_meal/presentation/cubit/add_meal_cubit.dart';
+import 'package:nutrivision/features/add_meal/presentation/cubit/meal_result_cubit.dart';
+import 'package:nutrivision/features/ai_chat/data/repos/ai_chat_repository_impl.dart';
+import 'package:nutrivision/features/ai_chat/domain/repos/ai_chat_repository.dart';
+import 'package:nutrivision/features/dietary_preferences/data/repos/dietary_preferences_store.dart';
+import 'package:nutrivision/features/dietary_preferences/presentation/cubits/dietary_preferences_cubit.dart';
+import 'package:nutrivision/features/profile/presentation/cubits/profile_cubit.dart';
+import 'package:nutrivision/features/healthy_alternatives/presentation/cubit/healthy_alternatives_cubit.dart';
 
 final getIt = GetIt.instance;
 Future<void> configureDependencies() async {
@@ -21,6 +31,18 @@ Future<void> configureDependencies() async {
   getIt.registerLazySingleton<FirebaseAuthService>(
     () => FirebaseAuthService(FirebaseAuth.instance),
   );
+
+  if (!getIt.isRegistered<FirestoreService>()) {
+    getIt.registerLazySingleton<FirestoreService>(
+      () => FirestoreService(firestore: FirebaseFirestore.instance),
+    );
+  }
+
+  if (!getIt.isRegistered<ImageBBService>()) {
+    getIt.registerLazySingleton<ImageBBService>(
+      () => ImageBBService(apiKey: imagebbApiKey),
+    );
+  }
 
   // Google Sign-In Service
   getIt.registerLazySingleton<GoogleSignInService>(() => GoogleSignInService());
@@ -30,6 +52,7 @@ Future<void> configureDependencies() async {
     () => AuthRepositoryImpl(
       firebaseAuthService: getIt<FirebaseAuthService>(),
       googleSignInService: getIt<GoogleSignInService>(),
+      firestoreService: getIt<FirestoreService>(),
     ),
   );
 
@@ -48,24 +71,73 @@ Future<void> configureDependencies() async {
     getIt.registerFactory<LocaleCubit>(() => LocaleCubit(getIt<CachHelper>()));
   }
 
-  // Meal Analysis (n8n webhook) & Pexels Image Service
-  if (!getIt.isRegistered<PexelsImageService>()) {
-    getIt.registerLazySingleton<PexelsImageService>(PexelsImageService.new);
+  if (!getIt.isRegistered<DietaryPreferencesStore>()) {
+    getIt.registerLazySingleton<DietaryPreferencesStore>(
+      () => DietaryPreferencesStore(
+        getIt<CachHelper>(),
+        getIt<FirestoreService>(),
+        getIt<AuthRepository>(),
+      ),
+    );
   }
 
+  if (!getIt.isRegistered<DietaryPreferencesCubit>()) {
+    getIt.registerFactory<DietaryPreferencesCubit>(
+      () => DietaryPreferencesCubit(getIt<DietaryPreferencesStore>()),
+    );
+  }
+
+  if (!getIt.isRegistered<ProfileCubit>()) {
+    getIt.registerFactory<ProfileCubit>(
+      () => ProfileCubit(
+        getIt<FirestoreService>(),
+        getIt<ImageBBService>(),
+        getIt<AuthRepository>(),
+      ),
+    );
+  }
+
+  // Meal Analysis (n8n webhook)
   if (!getIt.isRegistered<MealAnalysisService>()) {
-    getIt.registerLazySingleton<MealAnalysisService>(MealAnalysisService.new);
+    getIt.registerLazySingleton<MealAnalysisService>(
+      () => MealAnalysisService(
+        preferencesStore: getIt<DietaryPreferencesStore>(),
+      ),
+    );
   }
 
   if (!getIt.isRegistered<AddMealRepository>()) {
     getIt.registerLazySingleton<AddMealRepository>(
-      () => AddMealRepositoryImpl(getIt<MealAnalysisService>()),
+      () => AddMealRepositoryImpl(
+        getIt<MealAnalysisService>(),
+        authService: getIt<FirebaseAuthService>(),
+        firestoreService: getIt<FirestoreService>(),
+        imageBBService: getIt<ImageBBService>(),
+      ),
     );
   }
 
   if (!getIt.isRegistered<AddMealCubit>()) {
     getIt.registerFactory<AddMealCubit>(
       () => AddMealCubit(getIt<AddMealRepository>()),
+    );
+  }
+
+  if (!getIt.isRegistered<MealResultCubit>()) {
+    getIt.registerFactory<MealResultCubit>(
+      () => MealResultCubit(getIt<AddMealRepository>()),
+    );
+  }
+
+  if (!getIt.isRegistered<AiChatRepository>()) {
+    getIt.registerLazySingleton<AiChatRepository>(
+      () => AiChatRepositoryImpl(getIt<MealAnalysisService>()),
+    );
+  }
+
+  if (!getIt.isRegistered<HealthyAlternativesCubit>()) {
+    getIt.registerFactory<HealthyAlternativesCubit>(
+      () => HealthyAlternativesCubit(getIt<MealAnalysisService>()),
     );
   }
 }

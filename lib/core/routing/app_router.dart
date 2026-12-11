@@ -8,10 +8,12 @@ import 'package:nutrivision/core/di/service_locator.dart';
 import 'package:nutrivision/core/routing/routes.dart';
 import 'package:nutrivision/features/auth/data/repos/auth_repository.dart';
 import 'package:nutrivision/core/utils/cach_helper.dart';
+import 'package:nutrivision/features/add_meal/data/models/meal_analysis.dart';
 import 'package:nutrivision/features/auth/presentation/views/forget_password_screen.dart';
 import 'package:nutrivision/features/auth/presentation/views/login_screen.dart';
 import 'package:nutrivision/features/auth/presentation/views/signup_screen.dart';
 import 'package:nutrivision/features/auth/presentation/views/verify_email_screen.dart';
+import 'package:nutrivision/features/chat/presentation/screens/chat_history_screen.dart';
 import 'package:nutrivision/features/main_layout/presentation/view/main_layout.dart';
 import 'package:nutrivision/features/onboarding/presentation/view/onboarding_screen.dart';
 import 'package:nutrivision/features/splash/presentation/view/splash_screen.dart';
@@ -20,6 +22,11 @@ import 'package:nutrivision/features/add_meal/presentation/models/meal_result_ar
 import 'package:nutrivision/features/add_meal/presentation/views/add_meal_screen.dart';
 import 'package:nutrivision/features/add_meal/presentation/views/meal_details_screen.dart';
 import 'package:nutrivision/features/add_meal/presentation/views/meal_result_screen.dart';
+import 'package:nutrivision/features/ai_chat/presentation/views/ai_chat_screen.dart';
+import 'package:nutrivision/features/dietary_preferences/presentation/views/dietary_preferences_screen.dart';
+import 'package:nutrivision/features/profile/presentation/screens/personal_information_screen.dart';
+import 'package:nutrivision/features/healthy_alternatives/presentation/views/healthy_alternatives_screen.dart';
+
 /*
  * ROUTING IMPLEMENTATION –  NOTES
  *
@@ -45,7 +52,7 @@ abstract class AppRouter {
   ]);
 
   static final GoRouter router = GoRouter(
-    initialLocation: Routes.addMealScreen,
+    initialLocation: Routes.splashScreen,
     refreshListenable: _routerRefresh,
     redirect: (context, state) {
       final user = getIt<AuthRepository>().currentUser;
@@ -93,9 +100,13 @@ abstract class AppRouter {
         builder: (context, state) => TestScreen(),
       ),
       GoRoute(
+        path: Routes.chatHistoryScreen,
+        builder: (context, state) => const ChatHistoryScreen(),
+      ),
+      GoRoute(
         path: Routes.mainNavScreen,
         builder: (context, state) => MainLayoutPage(),
-        ),
+      ),
       GoRoute(
         path: Routes.addMealScreen,
         builder: (context, state) => const AddMealScreen(),
@@ -115,6 +126,26 @@ abstract class AppRouter {
               ? state.extra as MealResultArgs
               : null,
         ),
+      ),
+      GoRoute(
+        path: Routes.aiChatScreen,
+        builder: (context, state) => AiChatScreen(
+          mealContext: state.extra is MealAnalysis
+              ? state.extra as MealAnalysis
+              : null,
+        ),
+      ),
+      GoRoute(
+        path: Routes.dietaryPreferencesScreen,
+        builder: (context, state) => const DietaryPreferencesScreen(),
+      ),
+      GoRoute(
+        path: Routes.personalInformationScreen,
+        builder: (context, state) => const PersonalInformationScreen(),
+      ),
+      GoRoute(
+        path: Routes.healthyAlternativesScreen,
+        builder: (context, state) => const HealthyAlternativesScreen(),
       ),
     ],
   );
@@ -154,10 +185,7 @@ abstract final class AuthRoutePolicy {
     }
 
     if (!isSignedIn) {
-      return location == Routes.mainNavScreen ||
-              location == Routes.verifyEmailScreen
-          ? Routes.loginScreen
-          : null;
+      return _authPages.contains(location) ? null : Routes.loginScreen;
     }
 
     if (!isEmailVerified) {

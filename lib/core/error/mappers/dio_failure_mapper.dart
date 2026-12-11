@@ -1,3 +1,4 @@
+import 'dart:io';
 
 import 'package:dio/dio.dart';
 
@@ -30,7 +31,9 @@ abstract final class DioFailureMapper {
               _mapStatusCode(statusCode),
 
             DioExceptionType.unknown =>
-              FailureCode.unknown,
+              exception.error is SocketException
+                  ? FailureCode.network
+                  : FailureCode.unknown,
           };
 
     return AppFailure(
