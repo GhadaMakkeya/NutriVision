@@ -34,6 +34,7 @@ class _MainLayoutView extends StatefulWidget {
 class _MainLayoutViewState extends State<_MainLayoutView> {
   late final String userId;
   late final FirestoreService firestoreService;
+  late final List<Widget> _tabs;
 
   @override
   void initState() {
@@ -41,8 +42,6 @@ class _MainLayoutViewState extends State<_MainLayoutView> {
 
     userId = getIt<FirebaseAuthService>().currentUser!.uid;
     firestoreService = getIt<FirestoreService>();
-<<<<<<< HEAD
-=======
 
     _tabs = [
       HomeScreen(
@@ -50,6 +49,7 @@ class _MainLayoutViewState extends State<_MainLayoutView> {
         firestoreService: firestoreService,
       ),
 
+      // MealHistoryScreen بتعمل الـ BlocProvider بتاعها بنفسها
       const MealHistoryScreen(),
 
       NutritionCharts(
@@ -63,7 +63,6 @@ class _MainLayoutViewState extends State<_MainLayoutView> {
         },
       ),
     ];
->>>>>>> origin/main
   }
 
   @override
@@ -73,26 +72,7 @@ class _MainLayoutViewState extends State<_MainLayoutView> {
         return Scaffold(
           body: IndexedStack(
             index: index,
-            children: [
-              HomeScreen(
-                userId: userId,
-                firestoreService: firestoreService,
-              ),
-              BlocProvider(
-                create: (_) =>
-                    getIt<MealHistoryCubit>()..loadMeals(),
-                child: const MealHistoryScreen(),
-              ),
-              NutritionCharts(
-                userId: userId,
-                firestoreService: firestoreService,
-              ),
-              ProfileScreen(
-                onBack: () {
-                  context.read<MainLayoutCubit>().changeTab(0);
-                },
-              ),
-            ],
+            children: _tabs,
           ),
           bottomNavigationBar: CustomBottomNavBar(
             currentIndex: index,

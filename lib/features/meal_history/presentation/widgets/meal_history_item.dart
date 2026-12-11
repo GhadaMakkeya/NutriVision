@@ -42,7 +42,6 @@ class MealHistoryItem extends StatelessWidget {
         : '${meal.analysis.calories} kcal • '
             '${_formatTime(date)}';
 
-<<<<<<< HEAD
     return InkWell(
       onTap: () {
         context.push(
@@ -79,31 +78,6 @@ class MealHistoryItem extends StatelessWidget {
                       )
                     : _imagePlaceholder(colors),
               ),
-=======
-    return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: BorderRadius.circular(15),
-        border: Border.all(color: colors.border),
-      ),
-      child: Row(
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: SizedBox(
-              width: 42,
-              height: 42,
-              child: meal.imageUrl != null
-                  ? Image.network(
-                      meal.imageUrl!,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, _, _) =>
-                          _imagePlaceholder(colors),
-                    )
-                  : _imagePlaceholder(colors),
->>>>>>> origin/main
             ),
             const SizedBox(width: 12),
             Expanded(

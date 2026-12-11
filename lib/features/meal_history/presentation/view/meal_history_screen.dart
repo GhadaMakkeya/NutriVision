@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:nutrivision/core/di/service_locator.dart';
@@ -9,16 +8,8 @@ import 'package:nutrivision/features/meal_history/presentation/widgets/meal_hist
 import 'package:nutrivision/features/meal_history/presentation/widgets/meal_history_item.dart';
 import 'package:nutrivision/generated/l10n.dart';
 
-<<<<<<< HEAD
-class MealHistoryScreen extends StatefulWidget {
-  const MealHistoryScreen({
-    super.key,
-    this.onNavigationTap,
-  });
-=======
 class MealHistoryScreen extends StatelessWidget {
   const MealHistoryScreen({super.key, this.onNavigationTap});
->>>>>>> origin/main
 
   final ValueChanged<int>? onNavigationTap;
 
