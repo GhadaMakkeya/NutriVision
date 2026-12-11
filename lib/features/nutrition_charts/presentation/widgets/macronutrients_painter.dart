@@ -27,24 +27,16 @@ class MacronutrientsPainter extends CustomPainter {
 
     final center = Offset(size.width / 2, size.height / 2);
     final radius = (size.width - strokeWidth) / 2;
-    final rect = Rect.fromCircle(
-      center: center,
-      radius: radius,
-    );
+    final rect = Rect.fromCircle(center: center, radius: radius);
 
     final paint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = strokeWidth
       ..strokeCap = StrokeCap.butt;
 
-    canvas.drawCircle(
-      center,
-      radius,
-      paint..color = backgroundColor,
-    );
+    canvas.drawCircle(center, radius, paint..color = backgroundColor);
 
-    final total =
-        proteinPercent + carbsPercent + fatPercent;
+    final total = proteinPercent + carbsPercent + fatPercent;
 
     if (total <= 0) return;
 
@@ -60,8 +52,7 @@ class MacronutrientsPainter extends CustomPainter {
     for (final segment in segments) {
       if (segment.$2 <= 0) continue;
 
-      final sweep =
-          (2 * math.pi * segment.$2 / total) - gap;
+      final sweep = (2 * math.pi * segment.$2 / total) - gap;
 
       if (sweep > 0) {
         canvas.drawArc(
@@ -78,9 +69,7 @@ class MacronutrientsPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(
-    covariant MacronutrientsPainter oldDelegate,
-  ) {
+  bool shouldRepaint(covariant MacronutrientsPainter oldDelegate) {
     return oldDelegate.proteinPercent != proteinPercent ||
         oldDelegate.carbsPercent != carbsPercent ||
         oldDelegate.fatPercent != fatPercent ||

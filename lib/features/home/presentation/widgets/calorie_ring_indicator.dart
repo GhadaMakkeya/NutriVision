@@ -3,7 +3,6 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:nutrivision/core/theme/app_colors/custom_app_colors.dart';
 
-
 class CalorieRingIndicator extends StatelessWidget {
   const CalorieRingIndicator({
     super.key,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:nutrivision/core/di/service_locator.dart';
 import 'package:nutrivision/core/theme/app_colors/custom_app_colors.dart';
+import 'package:nutrivision/core/error/failure_code.dart';
 import 'package:nutrivision/features/meal_history/presentation/cubit/meal_history_cubit/meal_history_cubit.dart';
 import 'package:nutrivision/features/meal_history/presentation/cubit/meal_history_cubit/meal_history_state.dart';
 import 'package:nutrivision/features/meal_history/presentation/widgets/meal_history_calender.dart';
@@ -33,26 +34,12 @@ class _MealHistoryView extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: colors.background,
-      appBar: AppBar(
-        backgroundColor: colors.background,
-        elevation: 0,
-        centerTitle: true,
-        title: Text(
-          l10n.mealHistory,
-          style: theme.textTheme.titleLarge?.copyWith(
-            fontWeight: FontWeight.w700,
-            color: colors.text,
-          ),
-        ),
-      ),
+      appBar: AppBar(centerTitle: true, title: Text(l10n.mealHistory)),
       body: BlocBuilder<MealHistoryCubit, MealHistoryState>(
         builder: (context, state) {
-          if (state is MealHistoryLoading ||
-              state is MealHistoryInitial) {
+          if (state is MealHistoryLoading || state is MealHistoryInitial) {
             return Center(
-              child: CircularProgressIndicator(
-                color: colors.primary500,
-              ),
+              child: CircularProgressIndicator(color: colors.primary500),
             );
           }
 
@@ -71,7 +58,9 @@ class _MealHistoryView extends StatelessWidget {
                     const SizedBox(height: 12),
                     Text(
                       state.failure.customMessage ??
-                          l10n.somethingWentWrong,
+                          (state.failure.code == FailureCode.unauthorized
+                              ? l10n.mealHistoryLoginRequired
+                              : l10n.somethingWentWrong),
                       textAlign: TextAlign.center,
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: colors.text,
@@ -84,8 +73,10 @@ class _MealHistoryView extends StatelessWidget {
                       },
                       child: Text(
                         l10n.tryAgain,
-                        style: TextStyle(
-                          color: colors.primary500,
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          color: theme.brightness == Brightness.dark
+                              ? colors.success
+                              : colors.primary700,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -100,23 +91,14 @@ class _MealHistoryView extends StatelessWidget {
             return Column(
               children: [
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    16,
-                    0,
-                    16,
-                    16,
-                  ),
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                   child: MealHistoryCalendar(
                     selectedDate: state.selectedDate,
                     onDateSelected: (date) {
-                      context
-                          .read<MealHistoryCubit>()
-                          .selectDate(date);
+                      context.read<MealHistoryCubit>().selectDate(date);
                     },
                     onMonthChanged: (offset) {
-                      context
-                          .read<MealHistoryCubit>()
-                          .changeMonth(offset);
+                      context.read<MealHistoryCubit>().changeMonth(offset);
                     },
                   ),
                 ),
@@ -143,19 +125,12 @@ class _MealHistoryView extends StatelessWidget {
                           ),
                         )
                       : ListView.separated(
-                          padding: const EdgeInsets.fromLTRB(
-                            16,
-                            0,
-                            16,
-                            20,
-                          ),
+                          padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
                           itemCount: state.meals.length,
                           separatorBuilder: (_, __) =>
                               const SizedBox(height: 8),
                           itemBuilder: (context, index) {
-                            return MealHistoryItem(
-                              meal: state.meals[index],
-                            );
+                            return MealHistoryItem(meal: state.meals[index]);
                           },
                         ),
                 ),

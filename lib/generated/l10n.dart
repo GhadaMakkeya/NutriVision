@@ -1803,6 +1803,156 @@ class S {
       args: [],
     );
   }
+
+  /// `Nutrition Charts`
+  String get nutritionChartsTitle {
+    return Intl.message(
+      'Nutrition Charts',
+      name: 'nutritionChartsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Failed to load nutrition charts.`
+  String get failedToLoadNutritionCharts {
+    return Intl.message(
+      'Failed to load nutrition charts.',
+      name: 'failedToLoadNutritionCharts',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Total Calories`
+  String get totalCalories {
+    return Intl.message(
+      'Total Calories',
+      name: 'totalCalories',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Macronutrients`
+  String get macronutrients {
+    return Intl.message(
+      'Macronutrients',
+      name: 'macronutrients',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Week`
+  String get weekPeriod {
+    return Intl.message('Week', name: 'weekPeriod', desc: '', args: []);
+  }
+
+  /// `Month`
+  String get monthPeriod {
+    return Intl.message('Month', name: 'monthPeriod', desc: '', args: []);
+  }
+
+  /// `Mon`
+  String get chartMondayShort {
+    return Intl.message('Mon', name: 'chartMondayShort', desc: '', args: []);
+  }
+
+  /// `Tue`
+  String get chartTuesdayShort {
+    return Intl.message('Tue', name: 'chartTuesdayShort', desc: '', args: []);
+  }
+
+  /// `Wed`
+  String get chartWednesdayShort {
+    return Intl.message('Wed', name: 'chartWednesdayShort', desc: '', args: []);
+  }
+
+  /// `Thu`
+  String get chartThursdayShort {
+    return Intl.message('Thu', name: 'chartThursdayShort', desc: '', args: []);
+  }
+
+  /// `Fri`
+  String get chartFridayShort {
+    return Intl.message('Fri', name: 'chartFridayShort', desc: '', args: []);
+  }
+
+  /// `Sat`
+  String get chartSaturdayShort {
+    return Intl.message('Sat', name: 'chartSaturdayShort', desc: '', args: []);
+  }
+
+  /// `Sun`
+  String get chartSundayShort {
+    return Intl.message('Sun', name: 'chartSundayShort', desc: '', args: []);
+  }
+
+  /// `W1`
+  String get chartWeekOne {
+    return Intl.message('W1', name: 'chartWeekOne', desc: '', args: []);
+  }
+
+  /// `W2`
+  String get chartWeekTwo {
+    return Intl.message('W2', name: 'chartWeekTwo', desc: '', args: []);
+  }
+
+  /// `W3`
+  String get chartWeekThree {
+    return Intl.message('W3', name: 'chartWeekThree', desc: '', args: []);
+  }
+
+  /// `W4`
+  String get chartWeekFour {
+    return Intl.message('W4', name: 'chartWeekFour', desc: '', args: []);
+  }
+
+  /// `W5`
+  String get chartWeekFive {
+    return Intl.message('W5', name: 'chartWeekFive', desc: '', args: []);
+  }
+
+  /// `Today`
+  String get today {
+    return Intl.message('Today', name: 'today', desc: '', args: []);
+  }
+
+  /// `{count}d`
+  String daysAgo(int count) {
+    return Intl.message('${count}d', name: 'daysAgo', desc: '', args: [count]);
+  }
+
+  /// `No meals added yet`
+  String get noMealsAdded {
+    return Intl.message(
+      'No meals added yet',
+      name: 'noMealsAdded',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Something went wrong.`
+  String get homeLoadError {
+    return Intl.message(
+      'Something went wrong.',
+      name: 'homeLoadError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please log in to view your meal history.`
+  String get mealHistoryLoginRequired {
+    return Intl.message(
+      'Please log in to view your meal history.',
+      name: 'mealHistoryLoginRequired',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

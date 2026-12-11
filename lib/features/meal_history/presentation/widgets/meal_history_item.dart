@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -6,41 +5,34 @@ import 'package:nutrivision/core/theme/app_colors/custom_app_colors.dart';
 import 'package:nutrivision/core/routing/routes.dart';
 import 'package:nutrivision/features/add_meal/data/models/saved_meal.dart';
 import 'package:nutrivision/features/add_meal/presentation/models/meal_result_args.dart';
+import 'package:nutrivision/generated/l10n.dart';
+import 'package:intl/intl.dart';
 
 class MealHistoryItem extends StatelessWidget {
-  const MealHistoryItem({
-    super.key,
-    required this.meal,
-  });
+  const MealHistoryItem({super.key, required this.meal});
 
   final SavedMeal meal;
 
-  String _formatTime(DateTime date) {
-    final hour = date.hour % 12 == 0 ? 12 : date.hour % 12;
-    final minute = date.minute.toString().padLeft(2, '0');
-    final period = date.hour >= 12 ? 'PM' : 'AM';
-
-    return '$hour:$minute $period';
+  String _formatTime(BuildContext context, DateTime date) {
+    final locale = Localizations.localeOf(context).languageCode;
+    return DateFormat.jm(locale).format(date);
   }
 
-  String _formatDate(DateTime date) {
-    const months = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
-    ];
-
-    return '${months[date.month - 1]} ${date.day}';
+  String _formatDate(BuildContext context, DateTime date) {
+    final locale = Localizations.localeOf(context).languageCode;
+    return DateFormat('MMM d', locale).format(date);
   }
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<CustomAppColors>()!;
+    final l10n = S.of(context);
     final date = meal.createdAt;
 
     final subtitle = date == null
-        ? '${meal.analysis.calories} kcal'
-        : '${meal.analysis.calories} kcal • '
-            '${_formatTime(date)}';
+        ? '${meal.analysis.calories} ${l10n.kcal}'
+        : '${meal.analysis.calories} ${l10n.kcal} • '
+              '${_formatTime(context, date)}';
 
     return InkWell(
       onTap: () {
@@ -68,13 +60,11 @@ class MealHistoryItem extends StatelessWidget {
               child: SizedBox(
                 width: 42,
                 height: 42,
-                child: meal.imageUrl != null &&
-                        meal.imageUrl!.isNotEmpty
+                child: meal.imageUrl != null && meal.imageUrl!.isNotEmpty
                     ? Image.network(
                         meal.imageUrl!,
                         fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) =>
-                            _imagePlaceholder(colors),
+                        errorBuilder: (_, __, ___) => _imagePlaceholder(colors),
                       )
                     : _imagePlaceholder(colors),
               ),
@@ -88,9 +78,8 @@ class MealHistoryItem extends StatelessWidget {
                     meal.analysis.name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: colors.text,
-                      fontSize: 13,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -98,17 +87,20 @@ class MealHistoryItem extends StatelessWidget {
                   Text(
                     date == null
                         ? subtitle
-                        : '$subtitle • ${_formatDate(date)}',
-                    style: TextStyle(
-                      color: colors.muted,
-                      fontSize: 10,
-                    ),
+                        : '$subtitle • ${_formatDate(context, date)}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(
+                      context,
+                    ).textTheme.labelSmall?.copyWith(color: colors.muted),
                   ),
                 ],
               ),
             ),
             Icon(
-              Icons.chevron_right,
+              Localizations.localeOf(context).languageCode == 'ar'
+                  ? Icons.chevron_left
+                  : Icons.chevron_right,
               color: colors.text,
               size: 22,
             ),
@@ -122,11 +114,7 @@ class MealHistoryItem extends StatelessWidget {
     return Container(
       color: colors.primary100,
       alignment: Alignment.center,
-      child: Icon(
-        Icons.restaurant,
-        color: colors.primary600,
-        size: 22,
-      ),
+      child: Icon(Icons.restaurant, color: colors.primary600, size: 22),
     );
   }
 }

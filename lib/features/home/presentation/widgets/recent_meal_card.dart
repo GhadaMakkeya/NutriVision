@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:nutrivision/core/theme/app_colors/custom_app_colors.dart';
 
@@ -26,20 +25,13 @@ class RecentMealCard extends StatelessWidget {
     final colors = theme.extension<CustomAppColors>()!;
     final isDark = theme.brightness == Brightness.dark;
 
-    final softBg = isDark
-        ? const Color(0xFF23402C)
-        : colors.primary100;
+    final softBg = isDark ? const Color(0xFF23402C) : colors.primary100;
 
-    final iconColor = isDark
-        ? colors.success
-        : colors.primary700;
+    final iconColor = isDark ? colors.success : colors.primary700;
 
     Widget mealImage() {
       if (imageUrl == null || imageUrl!.trim().isEmpty) {
-        return Icon(
-          Icons.restaurant_rounded,
-          color: iconColor,
-        );
+        return Icon(Icons.restaurant_rounded, color: iconColor);
       }
 
       return Image.network(
@@ -48,10 +40,7 @@ class RecentMealCard extends StatelessWidget {
         height: 58,
         fit: BoxFit.cover,
         errorBuilder: (context, error, stackTrace) {
-          return Icon(
-            Icons.restaurant_rounded,
-            color: iconColor,
-          );
+          return Icon(Icons.restaurant_rounded, color: iconColor);
         },
         loadingBuilder: (context, child, loadingProgress) {
           if (loadingProgress == null) return child;
@@ -75,10 +64,7 @@ class RecentMealCard extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(18),
         child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 14,
-            vertical: 12,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           child: Row(
             children: [
               Container(
@@ -100,6 +86,8 @@ class RecentMealCard extends StatelessWidget {
                   children: [
                     Text(
                       title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.titleSmall?.copyWith(
                         fontWeight: FontWeight.w700,
                       ),
@@ -107,6 +95,8 @@ class RecentMealCard extends StatelessWidget {
                     const SizedBox(height: 3),
                     Text(
                       subtitle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.labelSmall?.copyWith(
                         color: colors.muted,
                       ),

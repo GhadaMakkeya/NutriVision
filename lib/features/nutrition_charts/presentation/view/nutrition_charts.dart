@@ -4,6 +4,7 @@ import 'package:nutrivision/core/theme/app_colors/custom_app_colors.dart';
 import 'package:nutrivision/features/add_meal/data/models/saved_meal.dart';
 import 'package:nutrivision/features/nutrition_charts/data/models/chart_data.dart';
 import 'package:nutrivision/features/nutrition_charts/presentation/widgets/charts_body.dart';
+import 'package:nutrivision/generated/l10n.dart';
 
 class NutritionCharts extends StatefulWidget {
   const NutritionCharts({
@@ -40,12 +41,8 @@ class _NutritionChartsState extends State<NutritionCharts> {
     return Scaffold(
       backgroundColor: colors.background,
       appBar: AppBar(
-        automaticallyImplyLeading: false,
         centerTitle: true,
-        titleSpacing: 8,
-        title: Text(
-          'Nutrition Charts',
-        ),
+        title: Text(S.of(context).nutritionChartsTitle),
       ),
       body: SafeArea(
         child: StreamBuilder<List<SavedMeal>>(
@@ -79,14 +76,15 @@ class _ErrorView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<CustomAppColors>()!;
+    final theme = Theme.of(context);
 
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
         child: Text(
-          'Failed to load nutrition charts.',
+          S.of(context).failedToLoadNutritionCharts,
           textAlign: TextAlign.center,
-          style: TextStyle(color: colors.error),
+          style: theme.textTheme.bodyMedium?.copyWith(color: colors.error),
         ),
       ),
     );

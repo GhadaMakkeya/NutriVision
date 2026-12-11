@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nutrivision/core/theme/app_colors/custom_app_colors.dart';
+import 'package:nutrivision/features/home/presentation/widgets/macro_column.dart';
 import 'calorie_ring_indicator.dart';
 
 class MacroDisplayData {
@@ -54,6 +55,8 @@ class TodaysCaloriesCard extends StatelessWidget {
                 children: [
                   Text(
                     title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.titleSmall?.copyWith(
                       fontWeight: FontWeight.w700,
                     ),
@@ -76,7 +79,6 @@ class TodaysCaloriesCard extends StatelessWidget {
                 targetSummaryText,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: colors.muted,
-                  fontSize: 13,
                 ),
               ),
               const SizedBox(height: 16),
@@ -87,17 +89,14 @@ class TodaysCaloriesCard extends StatelessWidget {
                   children: [
                     for (var i = 0; i < macros.length; i++) ...[
                       Expanded(
-                        child: _MacroColumn(
+                        child: MacroColumn(
                           label: macros[i].label,
                           value: macros[i].value,
                           valueColor: macros[i].valueColor,
                         ),
                       ),
                       if (i < macros.length - 1)
-                        VerticalDivider(
-                          width: 1,
-                          color: colors.divider,
-                        ),
+                        VerticalDivider(width: 1, color: colors.divider),
                     ],
                   ],
                 ),
@@ -106,44 +105,6 @@ class TodaysCaloriesCard extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _MacroColumn extends StatelessWidget {
-  const _MacroColumn({
-    required this.label,
-    required this.value,
-    this.valueColor,
-  });
-
-  final String label;
-  final String value;
-  final Color? valueColor;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.extension<CustomAppColors>()!;
-
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          label,
-          style: theme.textTheme.labelSmall?.copyWith(
-            color: colors.muted,
-          ),
-        ),
-        const SizedBox(height: 6),
-        Text(
-          value,
-          style: theme.textTheme.titleSmall?.copyWith(
-            fontWeight: FontWeight.w700,
-            color: valueColor ?? colors.text,
-          ),
-        ),
-      ],
     );
   }
 }
