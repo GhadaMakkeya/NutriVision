@@ -14,9 +14,9 @@ class SectionTitle extends StatelessWidget {
     return Text(
       title,
       style: Theme.of(context).textTheme.titleSmall?.copyWith(
-            fontWeight: FontWeight.bold,
-            color: colors.text,
-          ),
+        fontWeight: FontWeight.bold,
+        color: colors.text,
+      ),
     );
   }
 }

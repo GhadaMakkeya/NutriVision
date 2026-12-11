@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nutrivision/core/theme/app_colors/custom_app_colors.dart';
+import 'package:nutrivision/generated/l10n.dart';
 
 class PeriodSelector extends StatelessWidget {
   final int selectedIndex;
@@ -11,14 +12,13 @@ class PeriodSelector extends StatelessWidget {
     required this.onChanged,
   });
 
-  static const periods = ['Week', 'Month'];
-
   @override
   Widget build(BuildContext context) {
-    final colors =
-        Theme.of(context).extension<CustomAppColors>()!;
+    final colors = Theme.of(context).extension<CustomAppColors>()!;
 
     final textTheme = Theme.of(context).textTheme;
+    final l10n = S.of(context);
+    final periods = [l10n.weekPeriod, l10n.monthPeriod];
 
     return Container(
       height: 38,
@@ -38,18 +38,15 @@ class PeriodSelector extends StatelessWidget {
                 duration: const Duration(milliseconds: 200),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: selected
-                      ? colors.background
-                      : Colors.transparent,
+                  color: selected ? colors.background : Colors.transparent,
                   borderRadius: BorderRadius.circular(25),
                 ),
                 child: Text(
                   periods[index],
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: textTheme.bodySmall?.copyWith(
-                    fontSize: 11,
-                    fontWeight: selected
-                        ? FontWeight.w600
-                        : FontWeight.normal,
+                    fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
                     color: colors.text,
                   ),
                 ),

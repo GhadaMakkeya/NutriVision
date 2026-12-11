@@ -1,13 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
+
 import 'package:nutrivision/core/services/firebase/firestore_service.dart';
 import 'package:nutrivision/core/routing/routes.dart';
+import 'package:nutrivision/core/theme/app_colors/custom_app_colors.dart';
 import 'package:nutrivision/features/add_meal/data/models/saved_meal.dart';
+import 'package:nutrivision/features/add_meal/presentation/models/meal_result_args.dart';
 import 'package:nutrivision/features/home/presentation/widgets/home_serach_bar.dart';
 import 'package:nutrivision/features/home/presentation/widgets/quick_actions_card.dart';
 import 'package:nutrivision/features/main_layout/presentation/cubit/main_layout_cubit.dart';
 import 'package:nutrivision/generated/l10n.dart';
+
 import '../widgets/home_header.dart';
 import '../widgets/recent_meal_card.dart';
 import '../widgets/section_header.dart';
@@ -47,28 +52,32 @@ class _HomeScreenState extends State<HomeScreen> {
         date.day == now.day;
   }
 
-  String _mealDate(DateTime? date) {
+  String _mealDate(BuildContext context, DateTime? date) {
     if (date == null) return '';
 
+    final l10n = S.of(context);
     final now = DateTime.now();
     final difference = now.difference(date).inDays;
 
-    if (_isToday(date)) return 'Today';
-    if (difference == 1) return '1d';
-    if (difference > 1) return '${difference}d';
+    if (_isToday(date)) return l10n.today;
+    if (difference == 1) return l10n.daysAgo(1);
+    if (difference > 1) return l10n.daysAgo(difference);
 
-    return '${date.day}/${date.month}';
+    final locale = Localizations.localeOf(context).languageCode;
+    return DateFormat('d/M', locale).format(date);
   }
 
-  Widget _buildHomeContent(
-    BuildContext context,
-    List<SavedMeal> meals,
-  ) {
+  void _openMealDetails(BuildContext context, SavedMeal meal) {
+    context.push(
+      Routes.mealDetailsScreen,
+      extra: MealResultArgs(analysis: meal.analysis, imageUrl: meal.imageUrl),
+    );
+  }
+
+  Widget _buildHomeContent(BuildContext context, List<SavedMeal> meals) {
     final l10n = S.of(context);
 
-    final todayMeals = meals.where(
-      (meal) => _isToday(meal.createdAt),
-    );
+    final todayMeals = meals.where((meal) => _isToday(meal.createdAt));
 
     final calories = todayMeals.fold<double>(
       0,
@@ -107,11 +116,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
         const SizedBox(height: 18),
 
-        HomeSearchBar(
-          hintText: l10n.searchHint,
-          readOnly: true,
-          onTap: () {},
-        ),
+        HomeSearchBar(hintText: l10n.searchHint, readOnly: true, onTap: () {}),
 
         const SizedBox(height: 18),
 
@@ -171,8 +176,7 @@ class _HomeScreenState extends State<HomeScreen> {
               child: QuickActionCard(
                 label: l10n.healthyAlternatives,
                 icon: Icons.restaurant_menu_rounded,
-                onTap: () =>
-                    context.push(Routes.healthyAlternativesScreen),
+                onTap: () => context.push(Routes.healthyAlternativesScreen),
               ),
             ),
           ],
@@ -191,10 +195,16 @@ class _HomeScreenState extends State<HomeScreen> {
         const SizedBox(height: 12),
 
         if (recentMeals.isEmpty)
-          const Center(
+          Center(
             child: Padding(
-              padding: EdgeInsets.symmetric(vertical: 20),
-              child: Text('No meals added yet'),
+              padding: const EdgeInsets.symmetric(vertical: 20),
+              child: Text(
+                l10n.noMealsAdded,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: Theme.of(context).extension<CustomAppColors>()!.muted,
+                ),
+              ),
             ),
           )
         else
@@ -204,8 +214,9 @@ class _HomeScreenState extends State<HomeScreen> {
               child: RecentMealCard(
                 title: meal.analysis.name,
                 subtitle:
-                    '${meal.analysis.calories.toStringAsFixed(0)} ${l10n.kcal} • ${_mealDate(meal.createdAt)}',
-                onTap: () {},
+                    '${meal.analysis.calories.toStringAsFixed(0)} ${l10n.kcal} • ${_mealDate(context, meal.createdAt)}',
+                imageUrl: meal.imageUrl,
+                onTap: () => _openMealDetails(context, meal),
               ),
             ),
           ),
@@ -215,23 +226,33 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<CustomAppColors>()!;
+
     return Scaffold(
+      backgroundColor: colors.background,
       body: SafeArea(
         child: StreamBuilder<List<SavedMeal>>(
           stream: _mealsStream,
           builder: (context, snapshot) {
             if (snapshot.hasError) {
               return Center(
-                child: Text(
-                  'Something went wrong: ${snapshot.error}',
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Text(
+                    S.of(context).homeLoadError,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: Theme.of(
+                        context,
+                      ).extension<CustomAppColors>()!.error,
+                    ),
+                  ),
                 ),
               );
             }
 
             if (snapshot.connectionState == ConnectionState.waiting) {
-              return const Center(
-                child: CircularProgressIndicator(),
-              );
+              return const Center(child: CircularProgressIndicator());
             }
 
             final meals = snapshot.data ?? [];

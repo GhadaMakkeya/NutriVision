@@ -8,6 +8,7 @@ import 'package:nutrivision/features/nutrition_charts/presentation/widgets/calor
 import 'package:nutrivision/features/nutrition_charts/presentation/widgets/macronutrients.dart';
 import 'package:nutrivision/features/nutrition_charts/presentation/widgets/period_selector.dart';
 import 'package:nutrivision/features/nutrition_charts/presentation/widgets/section_title.dart';
+import 'package:nutrivision/generated/l10n.dart';
 
 class ChartsBody extends StatelessWidget {
   const ChartsBody({
@@ -25,6 +26,7 @@ class ChartsBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<CustomAppColors>()!;
     final textTheme = Theme.of(context).textTheme;
+    final l10n = S.of(context);
 
     final ChartData data = ChartCalculator.calculate(
       meals: meals,
@@ -41,10 +43,10 @@ class ChartsBody extends StatelessWidget {
             onChanged: onPeriodChanged,
           ),
           const SizedBox(height: 20),
-          const SectionTitle('Total Calories'),
+          SectionTitle(l10n.totalCalories),
           const SizedBox(height: 8),
           Text(
-            '${data.totalCalories.round()} kcal',
+            '${data.totalCalories.round()} ${l10n.kcal}',
             style: textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.bold,
               color: colors.success,
@@ -53,7 +55,7 @@ class ChartsBody extends StatelessWidget {
           const SizedBox(height: 18),
           CaloriesChart(buckets: data.buckets),
           const SizedBox(height: 24),
-          const SectionTitle('Macronutrients'),
+          SectionTitle(l10n.macronutrients),
           const SizedBox(height: 16),
           Macronutrients(data: data),
         ],

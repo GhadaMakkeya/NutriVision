@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -35,7 +34,6 @@ class _MainLayoutView extends StatefulWidget {
 class _MainLayoutViewState extends State<_MainLayoutView> {
   late final String userId;
   late final FirestoreService firestoreService;
-
   late final List<Widget> _tabs;
 
   @override
@@ -51,6 +49,7 @@ class _MainLayoutViewState extends State<_MainLayoutView> {
         firestoreService: firestoreService,
       ),
 
+      // MealHistoryScreen بتعمل الـ BlocProvider بتاعها بنفسها
       const MealHistoryScreen(),
 
       NutritionCharts(
