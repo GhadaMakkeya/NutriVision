@@ -28,6 +28,46 @@ class AiChatCubit extends Cubit<AiChatState> {
   final String conversationId;
   String? chatId;
 
+  void startNewChat() {
+    if (isClosed) return;
+    chatId = null;
+    emit(
+      state.copyWith(messages: const [], isSending: false, clearFailure: true),
+    );
+  }
+
+  Future<void> loadChat(String chatId) async {
+    this.chatId = chatId;
+
+    final user = _authService.currentUser;
+    if (user == null) return;
+
+    try {
+      final chatMessages = await _firestoreService
+          .watchMessages(userId: user.uid, chatId: chatId)
+          .first;
+
+      if (isClosed) return;
+
+      final messages = chatMessages
+          .map(
+            (chatMessage) => AiChatMessage(
+              role: chatMessage.role == MessageRole.user
+                  ? AiChatRole.user
+                  : AiChatRole.ai,
+              message: chatMessage.text,
+            ),
+          )
+          .toList();
+
+      emit(state.copyWith(messages: messages));
+    } catch (error) {
+      if (isClosed) return;
+      debugPrint('AI chat Firestore load failed: $error');
+      emit(state.copyWith(messages: const []));
+    }
+  }
+
   Future<void> sendMessage(String rawMessage) async {
     if (isClosed || state.isSending) return;
     final message = rawMessage.trim();

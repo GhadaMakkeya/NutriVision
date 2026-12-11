@@ -73,7 +73,7 @@ class FirestoreServiceException implements Exception {
 
 class FirestoreService {
   FirestoreService({FirebaseFirestore? firestore})
-      : _db = firestore ?? FirebaseFirestore.instance;
+    : _db = firestore ?? FirebaseFirestore.instance;
 
   final FirebaseFirestore _db;
 
@@ -93,8 +93,7 @@ class FirestoreService {
   CollectionReference<Map<String, dynamic>> _messages(
     String userId,
     String chatId,
-  ) =>
-      _chats(userId).doc(chatId).collection('messages');
+  ) => _chats(userId).doc(chatId).collection('messages');
 
   // ------------------------------------------------------------------
   // User profile
@@ -166,9 +165,7 @@ class FirestoreService {
     if (trimmedImageUrl != null && trimmedImageUrl.isNotEmpty) {
       updates['imageUrl'] = trimmedImageUrl;
     }
-    return _guard(
-      () => _userDoc(uid).set(updates, SetOptions(merge: true)),
-    );
+    return _guard(() => _userDoc(uid).set(updates, SetOptions(merge: true)));
   }
 
   /// Returns dietary preferences for [userId], or empty preferences when the
@@ -199,6 +196,46 @@ class FirestoreService {
     );
   }
 
+  /// Returns notification settings for [userId], defaulting missing values
+  /// to enabled.
+  Future<Map<String, bool>> getNotificationSettings(String userId) async {
+    final uid = _requireId(userId, 'userId');
+    return _guard(() async {
+      final snapshot = await _userDoc(uid).get();
+      final value = snapshot.data()?['notificationSettings'];
+      final settings = value is Map
+          ? Map<String, dynamic>.from(value)
+          : <String, dynamic>{};
+
+      bool readSetting(String key) =>
+          settings[key] is bool ? settings[key] as bool : true;
+
+      return {
+        'mealReminders': readSetting('mealReminders'),
+        'waterReminders': readSetting('waterReminders'),
+        'weeklySummary': readSetting('weeklySummary'),
+      };
+    });
+  }
+
+  /// Saves notification settings without replacing other user profile fields.
+  Future<void> saveNotificationSettings({
+    required String userId,
+    required Map<String, bool> settings,
+  }) async {
+    final uid = _requireId(userId, 'userId');
+    return _guard(
+      () => _userDoc(uid).set({
+        'notificationSettings': {
+          'mealReminders': settings['mealReminders'] ?? true,
+          'waterReminders': settings['waterReminders'] ?? true,
+          'weeklySummary': settings['weeklySummary'] ?? true,
+        },
+        'updatedAt': FieldValue.serverTimestamp(),
+      }, SetOptions(merge: true)),
+    );
+  }
+
   // ------------------------------------------------------------------
   // Meals
   // ------------------------------------------------------------------
@@ -223,9 +260,7 @@ class FirestoreService {
       final saved = SavedMeal(
         id: docRef.id,
         analysis: analysis.withoutAlternatives(),
-        imageUrl: imageUrl?.trim().isEmpty ?? true
-            ? null
-            : imageUrl!.trim(),
+        imageUrl: imageUrl?.trim().isEmpty ?? true ? null : imageUrl!.trim(),
       );
       await docRef.set({
         ...saved.toJson(),
@@ -410,9 +445,7 @@ class FirestoreService {
         'role': role.value,
         'createdAt': FieldValue.serverTimestamp(),
       });
-      batch.update(chatRef, {
-        'updatedAt': FieldValue.serverTimestamp(),
-      });
+      batch.update(chatRef, {'updatedAt': FieldValue.serverTimestamp()});
       await batch.commit();
       return messageRef.id;
     });

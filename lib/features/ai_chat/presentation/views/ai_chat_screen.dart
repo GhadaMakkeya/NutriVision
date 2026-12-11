@@ -7,6 +7,7 @@ import 'package:nutrivision/features/add_meal/data/models/meal_analysis.dart';
 import 'package:nutrivision/features/ai_chat/domain/repos/ai_chat_repository.dart';
 import 'package:nutrivision/features/ai_chat/presentation/widgets/chat_composer.dart';
 import 'package:nutrivision/features/ai_chat/presentation/widgets/chat_failure_banner.dart';
+import 'package:nutrivision/features/ai_chat/presentation/widgets/chat_history_drawer.dart';
 import 'package:nutrivision/features/ai_chat/presentation/widgets/chat_message_list.dart';
 import 'package:nutrivision/features/ai_chat/presentation/widgets/meal_context_banner.dart';
 import 'package:nutrivision/generated/l10n.dart';
@@ -21,13 +22,19 @@ class AiChatScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => AiChatCubit(
-        getIt<AiChatRepository>(),
-        getIt<FirestoreService>(),
-        getIt<FirebaseAuthService>(),
-        mealContext: mealContext,
-        chatId: chatId,
-      ),
+      create: (_) {
+        final cubit = AiChatCubit(
+          getIt<AiChatRepository>(),
+          getIt<FirestoreService>(),
+          getIt<FirebaseAuthService>(),
+          mealContext: mealContext,
+          chatId: chatId,
+        );
+        if (chatId != null) {
+          cubit.loadChat(chatId!);
+        }
+        return cubit;
+      },
       child: _AiChatView(mealContext: mealContext),
     );
   }
@@ -70,7 +77,26 @@ class _AiChatViewState extends State<_AiChatView> {
     final strings = S.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: Text(strings.aiChatTitle)),
+      drawer: const ChatHistoryDrawer(),
+      appBar: AppBar(
+        title: Text(strings.aiChatTitle),
+        leadingWidth: 96,
+        leading: Builder(
+          builder: (context) {
+            final canPop = Navigator.of(context).canPop();
+            return Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (canPop) const BackButton(),
+                IconButton(
+                  icon: const Icon(Icons.menu),
+                  onPressed: () => Scaffold.of(context).openDrawer(),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
       body: SafeArea(
         child: Column(
           children: [

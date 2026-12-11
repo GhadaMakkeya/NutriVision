@@ -26,6 +26,7 @@ import 'package:nutrivision/features/add_meal/presentation/views/meal_result_scr
 import 'package:nutrivision/features/ai_chat/presentation/views/ai_chat_screen.dart';
 import 'package:nutrivision/features/dietary_preferences/presentation/views/dietary_preferences_screen.dart';
 import 'package:nutrivision/features/profile/presentation/screens/personal_information_screen.dart';
+import 'package:nutrivision/features/profile/presentation/screens/notifications_screen.dart';
 import 'package:nutrivision/features/healthy_alternatives/presentation/views/healthy_alternatives_screen.dart';
 
 /*
@@ -85,6 +86,7 @@ abstract class AppRouter {
         return splashRedirect.redirect(state);
       },
       routes: [
+        GoRoute(path: '/', redirect: (context, state) => Routes.mainNavScreen),
         GoRoute(
           path: Routes.splashScreen,
           builder: (context, state) => const SplashScreen(),
@@ -116,7 +118,10 @@ abstract class AppRouter {
         ),
         GoRoute(
           path: Routes.chatHistoryScreen,
-          builder: (context, state) => const ChatHistoryScreen(),
+          builder: (context, state) => ChatHistoryScreen(
+            onOpenChat: (chatId) =>
+                context.push(Routes.aiChatScreen, extra: chatId),
+          ),
         ),
         GoRoute(
           path: Routes.mealHistoryScreen,
@@ -152,6 +157,7 @@ abstract class AppRouter {
             mealContext: state.extra is MealAnalysis
                 ? state.extra as MealAnalysis
                 : null,
+            chatId: state.extra is String ? state.extra as String : null,
           ),
         ),
         GoRoute(
@@ -161,6 +167,10 @@ abstract class AppRouter {
         GoRoute(
           path: Routes.personalInformationScreen,
           builder: (context, state) => const PersonalInformationScreen(),
+        ),
+        GoRoute(
+          path: Routes.notificationsScreen,
+          builder: (context, state) => const NotificationsScreen(),
         ),
         GoRoute(
           path: Routes.healthyAlternativesScreen,
@@ -194,6 +204,8 @@ abstract final class AuthRoutePolicy {
     Routes.forgetPasswordScreen,
   };
 
+  static const _signedInPages = {Routes.notificationsScreen};
+
   static String? resolve({
     required String location,
     required bool authReady,
@@ -214,9 +226,14 @@ abstract final class AuthRoutePolicy {
           : Routes.verifyEmailScreen;
     }
 
-    return _authPages.contains(location) || location == Routes.verifyEmailScreen
-        ? Routes.mainNavScreen
-        : null;
+    if (_signedInPages.contains(location)) {
+      return null;
+    }
+
+    if (_authPages.contains(location) || location == Routes.verifyEmailScreen) {
+      return Routes.mainNavScreen;
+    }
+    return null;
   }
 }
 
