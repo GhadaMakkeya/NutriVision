@@ -8,7 +8,7 @@
 //     name, email, imageUrl, dietaryPreferences, createdAt, updatedAt
 //   users/{userId}/meals/{mealId}
 //     name, calories, healthLabel, imageQuery, macros, macrosPercent,
-//     healthScore, healthHeadline, healthSummary, advice, alternatives,
+//     healthScore, healthHeadline, healthSummary, advice,
 //     imageUrl, createdAt
 //   users/{userId}/chats/{chatId}
 //     title, createdAt, updatedAt
@@ -222,7 +222,7 @@ class FirestoreService {
           : _meals(uid).doc();
       final saved = SavedMeal(
         id: docRef.id,
-        analysis: analysis,
+        analysis: analysis.withoutAlternatives(),
         imageUrl: imageUrl?.trim().isEmpty ?? true
             ? null
             : imageUrl!.trim(),

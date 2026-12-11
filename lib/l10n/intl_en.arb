@@ -237,5 +237,37 @@
   "appSettings": "App Settings",
   "helpSupport": "Help & Support",
   "profileSaveError": "Couldn't save profile. Please try again.",
-  "profileLoadError": "Couldn't load profile. Please try again."
+  "profileLoadError": "Couldn't load profile. Please try again.",
+  "mealHistory": "Meal History",
+  "somethingWentWrong": "Something went wrong. Please try again.",
+  "tryAgain": "Try again",
+  "noMealsForThisDay": "No meals for this day",
+  "nutritionChartsTitle": "Nutrition Charts",
+  "failedToLoadNutritionCharts": "Failed to load nutrition charts.",
+  "totalCalories": "Total Calories",
+  "macronutrients": "Macronutrients",
+  "weekPeriod": "Week",
+  "monthPeriod": "Month",
+  "chartMondayShort": "Mon",
+  "chartTuesdayShort": "Tue",
+  "chartWednesdayShort": "Wed",
+  "chartThursdayShort": "Thu",
+  "chartFridayShort": "Fri",
+  "chartSaturdayShort": "Sat",
+  "chartSundayShort": "Sun",
+  "chartWeekOne": "W1",
+  "chartWeekTwo": "W2",
+  "chartWeekThree": "W3",
+  "chartWeekFour": "W4",
+  "chartWeekFive": "W5",
+  "today": "Today",
+  "daysAgo": "{count}d",
+  "@daysAgo": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "noMealsAdded": "No meals added yet",
+  "homeLoadError": "Something went wrong.",
+  "mealHistoryLoginRequired": "Please log in to view your meal history."
 }

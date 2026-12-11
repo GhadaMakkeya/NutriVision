@@ -235,5 +235,37 @@
   "appSettings": "إعدادات التطبيق",
   "helpSupport": "المساعدة والدعم",
   "profileSaveError": "تعذر حفظ الملف الشخصي. حاول مرة أخرى.",
-  "profileLoadError": "تعذر تحميل الملف الشخصي. حاول مرة أخرى."
+  "profileLoadError": "تعذر تحميل الملف الشخصي. حاول مرة أخرى.",
+  "mealHistory": "سجل الوجبات",
+  "somethingWentWrong": "حدث خطأ ما. حاول مرة أخرى.",
+  "tryAgain": "حاول مرة أخرى",
+  "noMealsForThisDay": "لا توجد وجبات في هذا اليوم",
+  "nutritionChartsTitle": "رسوم التغذية البيانية",
+  "failedToLoadNutritionCharts": "تعذر تحميل رسوم التغذية البيانية.",
+  "totalCalories": "إجمالي السعرات",
+  "macronutrients": "العناصر الغذائية الكبرى",
+  "weekPeriod": "أسبوع",
+  "monthPeriod": "شهر",
+  "chartMondayShort": "إث",
+  "chartTuesdayShort": "ثلا",
+  "chartWednesdayShort": "أرب",
+  "chartThursdayShort": "خمي",
+  "chartFridayShort": "جم",
+  "chartSaturdayShort": "سبت",
+  "chartSundayShort": "أحد",
+  "chartWeekOne": "أ1",
+  "chartWeekTwo": "أ2",
+  "chartWeekThree": "أ3",
+  "chartWeekFour": "أ4",
+  "chartWeekFive": "أ5",
+  "today": "اليوم",
+  "daysAgo": "منذ {count} يوم",
+  "@daysAgo": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "noMealsAdded": "لا توجد وجبات مضافة بعد",
+  "homeLoadError": "حدث خطأ ما.",
+  "mealHistoryLoginRequired": "يرجى تسجيل الدخول لعرض سجل وجباتك."
 }
