@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -37,37 +36,12 @@ class _MainLayoutViewState extends State<_MainLayoutView> {
   late final String userId;
   late final FirestoreService firestoreService;
 
-  late final List<Widget> _tabs;
-
   @override
   void initState() {
     super.initState();
 
     userId = getIt<FirebaseAuthService>().currentUser!.uid;
     firestoreService = getIt<FirestoreService>();
-
-    _tabs = [
-      HomeScreen(
-        userId: userId,
-        firestoreService: firestoreService,
-      ),
-
-      BlocProvider(
-        create: (_) => getIt<MealHistoryCubit>()..loadMeals(),
-        child: const MealHistoryScreen(),
-      ),
-
-      NutritionCharts(
-        userId: userId,
-        firestoreService: firestoreService,
-      ),
-
-      ProfileScreen(
-        onBack: () {
-          context.read<MainLayoutCubit>().changeTab(0);
-        },
-      ),
-    ];
   }
 
   @override
@@ -77,7 +51,26 @@ class _MainLayoutViewState extends State<_MainLayoutView> {
         return Scaffold(
           body: IndexedStack(
             index: index,
-            children: _tabs,
+            children: [
+              HomeScreen(
+                userId: userId,
+                firestoreService: firestoreService,
+              ),
+              BlocProvider(
+                create: (_) =>
+                    getIt<MealHistoryCubit>()..loadMeals(),
+                child: const MealHistoryScreen(),
+              ),
+              NutritionCharts(
+                userId: userId,
+                firestoreService: firestoreService,
+              ),
+              ProfileScreen(
+                onBack: () {
+                  context.read<MainLayoutCubit>().changeTab(0);
+                },
+              ),
+            ],
           ),
           bottomNavigationBar: CustomBottomNavBar(
             currentIndex: index,

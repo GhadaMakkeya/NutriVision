@@ -1,6 +1,6 @@
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
-final String aiWorkflowBaseUrl = dotenv.env['AI_WORKFLOW_BASE_URL']??"";
+final String aiWorkflowBaseUrl = "https://mahmoud-me.app.n8n.cloud/webhook";
 
 const String aiWorkflowPath = '/nutrivision-ai';
 const String aiChatWorkflowPath = '/nutrivision-chat';

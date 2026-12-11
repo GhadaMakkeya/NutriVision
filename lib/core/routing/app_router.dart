@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nutrivision/core/constants/app_constants.dart';
@@ -16,6 +17,7 @@ import 'package:nutrivision/features/auth/presentation/views/verify_email_screen
 import 'package:nutrivision/features/chat/presentation/screens/chat_history_screen.dart';
 import 'package:nutrivision/features/main_layout/presentation/view/main_layout.dart';
 import 'package:nutrivision/features/meal_history/presentation/view/meal_history_screen.dart';
+import 'package:nutrivision/features/meal_history/presentation/cubit/meal_history_cubit/meal_history_cubit.dart';
 import 'package:nutrivision/features/onboarding/presentation/view/onboarding_screen.dart';
 import 'package:nutrivision/features/splash/presentation/view/splash_screen.dart';
 import 'package:nutrivision/features/test_screen.dart';
@@ -27,35 +29,24 @@ import 'package:nutrivision/features/ai_chat/presentation/views/ai_chat_screen.d
 import 'package:nutrivision/features/dietary_preferences/presentation/views/dietary_preferences_screen.dart';
 import 'package:nutrivision/features/healthy_alternatives/presentation/views/healthy_alternatives_screen.dart';
 
-/*
- * ROUTING IMPLEMENTATION –  NOTES
- *
- * This router uses GoRouter with a centralized redirect policy,
- * similar to GetX Middleware.
- *
- * Implemented:
- * 1. Splash screen with configurable display duration.
- * 2. Onboarding completion tracking using local storage.
- * 3. Firebase authentication state monitoring.
- * 4. Automatic redirects based on authentication status.
- * 5. Email verification route protection.
- * 6. Centralized authentication navigation rules through AuthRoutePolicy.
- * 7. Automatic router refresh whenever Firebase authentication changes.*/
 abstract class AppRouter {
   static final _splashRedirect = _SplashRedirect();
+
   static final _authRefresh = AuthRefreshListenable(
     getIt<AuthRepository>().userChanges,
   );
+
   static final Listenable _routerRefresh = Listenable.merge([
     _splashRedirect,
     _authRefresh,
   ]);
 
   static final GoRouter router = GoRouter(
-    initialLocation: Routes.mealHistoryScreen,
+    initialLocation: Routes.splashScreen,
     refreshListenable: _routerRefresh,
     redirect: (context, state) {
       final user = getIt<AuthRepository>().currentUser;
+
       final authDestination = AuthRoutePolicy.resolve(
         location: state.matchedLocation,
         authReady: _authRefresh.isInitialized,
@@ -104,12 +95,15 @@ abstract class AppRouter {
         builder: (context, state) => const ChatHistoryScreen(),
       ),
       GoRoute(
-  path: Routes.mealHistoryScreen,
-  builder: (context, state) => const MealHistoryScreen(),
-),
+        path: Routes.mealHistoryScreen,
+        builder: (context, state) => BlocProvider(
+          create: (_) => getIt<MealHistoryCubit>()..loadMeals(),
+          child: const MealHistoryScreen(),
+        ),
+      ),
       GoRoute(
         path: Routes.mainNavScreen,
-        builder: (context, state) => MainLayoutPage(),
+        builder: (context, state) => const MainLayoutPage(),
       ),
       GoRoute(
         path: Routes.addMealScreen,
@@ -164,7 +158,6 @@ abstract class AppRouter {
   }
 }
 
-//to do edit test screen to main nav screen
 abstract final class AuthRoutePolicy {
   static const _authPages = {
     Routes.splashScreen,
@@ -181,11 +174,15 @@ abstract final class AuthRoutePolicy {
     required bool isEmailVerified,
   }) {
     if (!authReady) {
-      return location == Routes.splashScreen ? null : Routes.splashScreen;
+      return location == Routes.splashScreen
+          ? null
+          : Routes.splashScreen;
     }
 
     if (!isSignedIn) {
-      return _authPages.contains(location) ? null : Routes.loginScreen;
+      return _authPages.contains(location)
+          ? null
+          : Routes.loginScreen;
     }
 
     if (!isEmailVerified) {
@@ -194,7 +191,8 @@ abstract final class AuthRoutePolicy {
           : Routes.verifyEmailScreen;
     }
 
-    return _authPages.contains(location) || location == Routes.verifyEmailScreen
+    return _authPages.contains(location) ||
+            location == Routes.verifyEmailScreen
         ? Routes.mainNavScreen
         : null;
   }
@@ -219,6 +217,7 @@ class AuthRefreshListenable extends ChangeNotifier {
   }
 
   late final StreamSubscription<User?> subscription;
+
   bool _isInitialized = false;
 
   bool get isInitialized => _isInitialized;
@@ -238,7 +237,10 @@ class _SplashRedirect extends ChangeNotifier {
   }
 
   String? redirect(GoRouterState state) {
-    if (state.matchedLocation != Routes.splashScreen) return null;
+    if (state.matchedLocation != Routes.splashScreen) {
+      return null;
+    }
+
     return _destination;
   }
 
@@ -246,14 +248,15 @@ class _SplashRedirect extends ChangeNotifier {
     await Future<void>.delayed(SplashDurations.screen);
 
     try {
-      final onboardingComplete = await getIt<CachHelper>().getBool(
+      final onboardingComplete =
+          await getIt<CachHelper>().getBool(
         AppConstants.hasSeenOnboardingKey,
       );
+
       _destination = onboardingComplete
           ? Routes.loginScreen
           : Routes.onboardingScreen;
     } on Exception {
-      // Treat unavailable preferences as a first launch.
       _destination = Routes.onboardingScreen;
     }
 

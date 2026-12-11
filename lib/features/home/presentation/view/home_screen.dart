@@ -1,13 +1,17 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+
 import 'package:nutrivision/core/services/firebase/firestore_service.dart';
 import 'package:nutrivision/core/routing/routes.dart';
 import 'package:nutrivision/features/add_meal/data/models/saved_meal.dart';
+import 'package:nutrivision/features/add_meal/presentation/models/meal_result_args.dart';
 import 'package:nutrivision/features/home/presentation/widgets/home_serach_bar.dart';
 import 'package:nutrivision/features/home/presentation/widgets/quick_actions_card.dart';
 import 'package:nutrivision/features/main_layout/presentation/cubit/main_layout_cubit.dart';
 import 'package:nutrivision/generated/l10n.dart';
+
 import '../widgets/home_header.dart';
 import '../widgets/recent_meal_card.dart';
 import '../widgets/section_header.dart';
@@ -58,6 +62,16 @@ class _HomeScreenState extends State<HomeScreen> {
     if (difference > 1) return '${difference}d';
 
     return '${date.day}/${date.month}';
+  }
+
+  void _openMealDetails(BuildContext context, SavedMeal meal) {
+    context.push(
+      Routes.mealDetailsScreen,
+      extra: MealResultArgs(
+        analysis: meal.analysis,
+        imageUrl: meal.imageUrl,
+      ),
+    );
   }
 
   Widget _buildHomeContent(
@@ -205,7 +219,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 title: meal.analysis.name,
                 subtitle:
                     '${meal.analysis.calories.toStringAsFixed(0)} ${l10n.kcal} • ${_mealDate(meal.createdAt)}',
-                onTap: () {},
+                imageUrl: meal.imageUrl,
+                onTap: () => _openMealDetails(context, meal),
               ),
             ),
           ),
