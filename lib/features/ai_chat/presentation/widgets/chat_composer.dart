@@ -50,21 +50,50 @@ class ChatComposer extends StatelessWidget {
           SizedBox(width: 8.w),
           BlocBuilder<AiChatCubit, AiChatState>(
             buildWhen: (previous, current) =>
-                previous.isSending != current.isSending,
-            builder: (context, state) => IconButton.filled(
-              tooltip: strings.sendMessage,
-              onPressed: state.isSending ? null : onSend,
-              icon: state.isSending
-                  ? SizedBox(
-                      width: 18.r,
-                      height: 18.r,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2.r,
-                        color: colors.surface,
-                      ),
-                    )
-                  : const Icon(Icons.send_rounded),
-            ),
+                previous.isSending != current.isSending ||
+                previous.isLoadingHistory != current.isLoadingHistory,
+            builder: (context, state) {
+              final isBusy = state.isSending || state.isLoadingHistory;
+              final tooltip = state.isSending
+                  ? strings.aiChatTyping
+                  : state.isLoadingHistory
+                  ? strings.chatHistoryLoading
+                  : strings.sendMessage;
+
+              return IconButton.filled(
+                tooltip: tooltip,
+                onPressed: isBusy ? null : onSend,
+                style: IconButton.styleFrom(
+                  backgroundColor: colors.primary700,
+                  foregroundColor: colors.surface,
+                  disabledBackgroundColor: colors.primary700,
+                  disabledForegroundColor: colors.surface,
+                ),
+                icon: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 200),
+                  switchInCurve: Curves.easeOutBack,
+                  switchOutCurve: Curves.easeIn,
+                  transitionBuilder: (child, animation) => FadeTransition(
+                    opacity: animation,
+                    child: ScaleTransition(scale: animation, child: child),
+                  ),
+                  child: isBusy
+                      ? SizedBox(
+                          key: const ValueKey('chat-send-loading'),
+                          width: 18.r,
+                          height: 18.r,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2.r,
+                            color: colors.surface,
+                          ),
+                        )
+                      : Icon(
+                          Icons.send_rounded,
+                          key: const ValueKey('chat-send-idle'),
+                        ),
+                ),
+              );
+            },
           ),
         ],
       ),

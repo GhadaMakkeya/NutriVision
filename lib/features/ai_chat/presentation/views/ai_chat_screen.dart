@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:nutrivision/core/di/service_locator.dart';
+import 'package:nutrivision/core/quick_actions/launcher_quick_actions.dart';
+import 'package:nutrivision/core/routing/routes.dart';
 import 'package:nutrivision/core/services/firebase/firebase_auth_service.dart';
 import 'package:nutrivision/core/services/firebase/firestore_service.dart';
 import 'package:nutrivision/features/add_meal/data/models/meal_analysis.dart';
@@ -67,7 +70,11 @@ class _AiChatViewState extends State<_AiChatView> {
   void _sendMessage() {
     final cubit = context.read<AiChatCubit>();
     final text = _messageController.text;
-    if (text.trim().isEmpty || cubit.state.isSending) return;
+    if (text.trim().isEmpty ||
+        cubit.state.isSending ||
+        cubit.state.isLoadingHistory) {
+      return;
+    }
     _messageController.clear();
     cubit.sendMessage(text);
   }
@@ -84,10 +91,21 @@ class _AiChatViewState extends State<_AiChatView> {
         leading: Builder(
           builder: (context) {
             final canPop = Navigator.of(context).canPop();
+            final launchedFromShortcut =
+                LauncherQuickActions.isShortcutNavigation(context);
             return Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                if (canPop) const BackButton(),
+                if (canPop || launchedFromShortcut)
+                  BackButton(
+                    onPressed: () {
+                      if (launchedFromShortcut) {
+                        context.go(Routes.mainNavScreen);
+                      } else {
+                        context.pop();
+                      }
+                    },
+                  ),
                 IconButton(
                   icon: const Icon(Icons.menu),
                   onPressed: () => Scaffold.of(context).openDrawer(),

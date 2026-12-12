@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nutrivision/core/di/service_locator.dart';
+import 'package:nutrivision/core/quick_actions/launcher_quick_actions.dart';
 import 'package:nutrivision/core/routing/routes.dart';
 import 'package:nutrivision/core/theme/app_texts/app_text_styles.dart';
 import 'package:nutrivision/core/theme/theme_manager/theme_extensions.dart';
@@ -141,7 +142,15 @@ class _HealthyAlternativesViewState extends State<_HealthyAlternativesView> {
 
         return Scaffold(
           appBar: AppBar(
-            leading: BackButton(onPressed: () => context.pop()),
+            leading: BackButton(
+              onPressed: () {
+                if (LauncherQuickActions.isShortcutNavigation(context)) {
+                  context.go(Routes.mainNavScreen);
+                  return;
+                }
+                context.pop();
+              },
+            ),
             title: Text(strings.healthyAlternatives),
           ),
           body: SafeArea(

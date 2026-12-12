@@ -12,13 +12,15 @@ class ForgetPasswordButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onPressed,
-      child: Padding(
-        padding: EdgeInsetsDirectional.only(top: 7.h),
-        child: Text(
-          textAlign: TextAlign.start,
-          S.of(context).forgotPassword,
-          style: AppTextStyles.font14Regular.copyWith(
-            color: context.customAppColors.primary700,
+      child: Align(
+        alignment: Alignment.centerRight,
+        child: Padding(
+          padding: EdgeInsetsDirectional.only(top: 7.h),
+          child: Text(
+            S.of(context).forgotPassword,
+            style: AppTextStyles.font14Regular.copyWith(
+              color: context.customAppColors.primary700,
+            ),
           ),
         ),
       ),

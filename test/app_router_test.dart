@@ -53,7 +53,7 @@ class _FakeUser extends Fake implements User {
 class _FakeFirebaseAuthService extends Fake implements FirebaseAuthService {
   _FakeFirebaseAuthService(this._user);
 
-  User? _user;
+  final User? _user;
 
   @override
   User? get currentUser => _user;

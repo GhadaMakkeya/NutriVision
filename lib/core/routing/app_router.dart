@@ -1,11 +1,12 @@
 import 'dart:async';
-import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nutrivision/core/constants/app_constants.dart';
 import 'package:nutrivision/core/constants/splash_durations.dart';
 import 'package:nutrivision/core/di/service_locator.dart';
 import 'package:nutrivision/core/routing/routes.dart';
+import 'package:nutrivision/core/quick_actions/launcher_quick_actions.dart';
 import 'package:nutrivision/features/auth/data/repos/auth_repository.dart';
 import 'package:nutrivision/core/utils/cach_helper.dart';
 import 'package:nutrivision/features/add_meal/data/models/meal_analysis.dart';
@@ -13,7 +14,6 @@ import 'package:nutrivision/features/auth/presentation/views/forget_password_scr
 import 'package:nutrivision/features/auth/presentation/views/login_screen.dart';
 import 'package:nutrivision/features/auth/presentation/views/signup_screen.dart';
 import 'package:nutrivision/features/auth/presentation/views/verify_email_screen.dart';
-import 'package:nutrivision/features/chat/presentation/screens/chat_history_screen.dart';
 import 'package:nutrivision/features/main_layout/presentation/view/main_layout.dart';
 import 'package:nutrivision/features/meal_history/presentation/view/meal_history_screen.dart';
 import 'package:nutrivision/features/onboarding/presentation/view/onboarding_screen.dart';
@@ -51,6 +51,7 @@ abstract class AppRouter {
   static GoRouter createRouter({
     AuthRepository? authRepository,
     CachHelper? cachHelper,
+    LauncherQuickActions? launcherQuickActions,
     Duration splashDuration = SplashDurations.screen,
   }) {
     final resolvedAuthRepo = authRepository ?? getIt<AuthRepository>();
@@ -60,7 +61,12 @@ abstract class AppRouter {
       splashDuration: splashDuration,
     );
     final authRefresh = AuthRefreshListenable(resolvedAuthRepo.userChanges);
-    final routerRefresh = Listenable.merge([splashRedirect, authRefresh]);
+    final shortcuts = launcherQuickActions ?? LauncherQuickActions.instance;
+    final routerRefresh = Listenable.merge([
+      splashRedirect,
+      authRefresh,
+      shortcuts,
+    ]);
 
     return GoRouter(
       initialLocation: Routes.splashScreen,
@@ -73,6 +79,21 @@ abstract class AppRouter {
         }
 
         final user = resolvedAuthRepo.currentUser;
+        final pendingShortcut = shortcuts.takePendingRouteIfVerified(
+          authReady: authRefresh.isInitialized,
+          user: user,
+        );
+        if (pendingShortcut != null &&
+            pendingShortcut != state.matchedLocation) {
+          return Uri(
+            path: pendingShortcut,
+            queryParameters: {
+              LauncherQuickActions.sourceQueryParameter:
+                  LauncherQuickActions.launcherShortcutSource,
+            },
+          ).toString();
+        }
+
         final authDestination = AuthRoutePolicy.resolve(
           location: state.matchedLocation,
           authReady: authRefresh.isInitialized,
@@ -118,13 +139,6 @@ abstract class AppRouter {
           builder: (context, state) => TestScreen(),
         ),
         GoRoute(
-          path: Routes.chatHistoryScreen,
-          builder: (context, state) => ChatHistoryScreen(
-            onOpenChat: (chatId) =>
-                context.push(Routes.aiChatScreen, extra: chatId),
-          ),
-        ),
-        GoRoute(
           path: Routes.mealHistoryScreen,
           builder: (context, state) => const MealHistoryScreen(),
         ),
@@ -134,7 +148,10 @@ abstract class AppRouter {
         ),
         GoRoute(
           path: Routes.addMealScreen,
-          builder: (context, state) => const AddMealScreen(),
+          builder: (context, state) => _shortcutDestination(
+            state,
+            const AddMealScreen(),
+          ),
         ),
         GoRoute(
           path: Routes.mealResultScreen,
@@ -154,11 +171,14 @@ abstract class AppRouter {
         ),
         GoRoute(
           path: Routes.aiChatScreen,
-          builder: (context, state) => AiChatScreen(
-            mealContext: state.extra is MealAnalysis
-                ? state.extra as MealAnalysis
-                : null,
-            chatId: state.extra is String ? state.extra as String : null,
+          builder: (context, state) => _shortcutDestination(
+            state,
+            AiChatScreen(
+              mealContext: state.extra is MealAnalysis
+                  ? state.extra as MealAnalysis
+                  : null,
+              chatId: state.extra is String ? state.extra as String : null,
+            ),
           ),
         ),
         GoRoute(
@@ -179,7 +199,10 @@ abstract class AppRouter {
         ),
         GoRoute(
           path: Routes.healthyAlternativesScreen,
-          builder: (context, state) => const HealthyAlternativesScreen(),
+          builder: (context, state) => _shortcutDestination(
+            state,
+            const HealthyAlternativesScreen(),
+          ),
         ),
       ],
     );
@@ -196,6 +219,33 @@ abstract class AppRouter {
     }
 
     router.go(Routes.loginScreen);
+  }
+
+  static Widget _shortcutDestination(GoRouterState state, Widget child) {
+    final isLauncherShortcut =
+        state.uri.queryParameters[
+          LauncherQuickActions.sourceQueryParameter
+        ] ==
+        LauncherQuickActions.launcherShortcutSource;
+    if (!isLauncherShortcut) return child;
+    return _ShortcutBackToHome(child: child);
+  }
+}
+
+class _ShortcutBackToHome extends StatelessWidget {
+  const _ShortcutBackToHome({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return PopScope<Object?>(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) GoRouter.of(context).go(Routes.mainNavScreen);
+      },
+      child: child,
+    );
   }
 }
 
@@ -277,10 +327,9 @@ class AuthRefreshListenable extends ChangeNotifier {
 
 class _SplashRedirect extends ChangeNotifier {
   _SplashRedirect({
-    required CachHelper cachHelper,
-    required Duration splashDuration,
-  }) : _cachHelper = cachHelper,
-       _splashDuration = splashDuration {
+    required this._cachHelper,
+    required this._splashDuration,
+  }) {
     _resolveDestination();
   }
 

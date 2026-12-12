@@ -10,11 +10,6 @@ const String aiAlternativesWorkflowPath = '/nutrivision-alternatives';
 String get analyzeMealUrl => '$aiWorkflowBaseUrl$aiWorkflowPath';
 String get aiChatUrl => '$aiWorkflowBaseUrl$aiChatWorkflowPath';
 
-const String pexelsApiKey = String.fromEnvironment(
-  'PEXELS_API_KEY',
-  defaultValue: '',
-);
-
 const String _dartDefineImagebbApiKey = String.fromEnvironment(
   'IMAGEBB_API_KEY',
   defaultValue: '',

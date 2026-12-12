@@ -69,6 +69,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "aiChatTitle": MessageLookupByLibrary.simpleMessage(
       "محادثة التغذية بالذكاء الاصطناعي",
     ),
+    "aiChatTyping": MessageLookupByLibrary.simpleMessage(
+      "الذكاء الاصطناعي يكتب الآن",
+    ),
     "aiChatWelcome": MessageLookupByLibrary.simpleMessage(
       "اسألني عن التغذية أو عن وجبتك المحللة.",
     ),
@@ -126,6 +129,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "chartWeekOne": MessageLookupByLibrary.simpleMessage("أ1"),
     "chartWeekThree": MessageLookupByLibrary.simpleMessage("أ3"),
     "chartWeekTwo": MessageLookupByLibrary.simpleMessage("أ2"),
+    "chatHistoryLoadError": MessageLookupByLibrary.simpleMessage(
+      "تعذر تحميل هذه المحادثة.",
+    ),
+    "chatHistoryLoading": MessageLookupByLibrary.simpleMessage(
+      "جارٍ تحميل المحادثة",
+    ),
     "chooseAny": MessageLookupByLibrary.simpleMessage("اختر ما يناسبك"),
     "chooseFromGallery": MessageLookupByLibrary.simpleMessage(
       "الاختيار من المعرض",
@@ -275,6 +284,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "fullNameHint": MessageLookupByLibrary.simpleMessage("أدخل اسمك"),
     "getStarted": MessageLookupByLibrary.simpleMessage("ابدأ الآن"),
     "glutenFreeDiet": MessageLookupByLibrary.simpleMessage("خالٍ من الغلوتين"),
+    "goodAfternoon": MessageLookupByLibrary.simpleMessage("مساء الخير"),
+    "goodEvening": MessageLookupByLibrary.simpleMessage("مساء الخير"),
     "goodMorning": MessageLookupByLibrary.simpleMessage("صباح الخير"),
     "gramsWithPercent": m2,
     "gramsWithUnit": m3,

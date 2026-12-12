@@ -1,10 +1,8 @@
-
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:nutrivision/core/theme/app_colors/custom_app_colors.dart';
 
 class MacroColumn extends StatelessWidget {
-  const MacroColumn({
+  const MacroColumn({super.key, 
     required this.label,
     required this.value,
     this.valueColor,

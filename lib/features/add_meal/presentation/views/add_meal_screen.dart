@@ -7,6 +7,7 @@ import 'package:nutrivision/core/common/widgets/app_text_form_field.dart';
 import 'package:nutrivision/core/di/service_locator.dart';
 import 'package:nutrivision/core/error/failure_code.dart';
 import 'package:nutrivision/core/localization/failure_localization.dart';
+import 'package:nutrivision/core/quick_actions/launcher_quick_actions.dart';
 import 'package:nutrivision/core/routing/routes.dart';
 import 'package:nutrivision/core/utils/app_snackbar.dart';
 import 'package:nutrivision/generated/l10n.dart';
@@ -102,15 +103,21 @@ class _AddMealViewState extends State<_AddMealView> {
         final isLoading = state is AddMealLoading;
         final inputMethod = state.inputMethod;
         final imagePath = state.imagePath;
+        final launchedFromShortcut =
+            LauncherQuickActions.isShortcutNavigation(context);
         final canPop = GoRouter.maybeOf(context)?.canPop() ??
             Navigator.of(context).canPop();
 
         return Scaffold(
           appBar: AppBar(
             automaticallyImplyLeading: false,
-            leading: canPop
+            leading: canPop || launchedFromShortcut
                 ? BackButton(
                     onPressed: () {
+                      if (launchedFromShortcut) {
+                        GoRouter.of(context).go(Routes.mainNavScreen);
+                        return;
+                      }
                       final router = GoRouter.maybeOf(context);
                       if (router != null && router.canPop()) {
                         router.pop();

@@ -127,7 +127,7 @@ class _MealHistoryView extends StatelessWidget {
                       : ListView.separated(
                           padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
                           itemCount: state.meals.length,
-                          separatorBuilder: (_, __) =>
+                          separatorBuilder: (_, _) =>
                               const SizedBox(height: 8),
                           itemBuilder: (context, index) {
                             return MealHistoryItem(meal: state.meals[index]);

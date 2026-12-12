@@ -34,8 +34,7 @@ class PeriodSelector extends StatelessWidget {
           return Expanded(
             child: GestureDetector(
               onTap: () => onChanged(index),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
+              child: Container(
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: selected ? colors.background : Colors.transparent,

@@ -5,7 +5,7 @@ import 'package:nutrivision/core/services/firebase/firebase_auth_service.dart';
 import 'package:nutrivision/core/services/firebase/firestore_service.dart';
 import 'package:nutrivision/core/theme/theme_manager/theme_extensions.dart';
 import 'package:nutrivision/features/ai_chat/presentation/cubit/ai_chat_cubit.dart';
-import 'package:nutrivision/features/chat/data/models/chat_models.dart';
+import 'package:nutrivision/features/ai_chat/domain/models/chat_models.dart';
 
 class ChatHistoryDrawer extends StatelessWidget {
   const ChatHistoryDrawer({super.key});

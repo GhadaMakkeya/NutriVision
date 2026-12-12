@@ -1,0 +1,2 @@
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/quick_action_add_meal,@drawable/quick_action_healthy_alternatives,@drawable/quick_action_ai_chat" />

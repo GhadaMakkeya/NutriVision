@@ -1364,6 +1364,26 @@ class S {
     );
   }
 
+  /// `Good afternoon`
+  String get goodAfternoon {
+    return Intl.message(
+      'Good afternoon',
+      name: 'goodAfternoon',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Good evening`
+  String get goodEvening {
+    return Intl.message(
+      'Good evening',
+      name: 'goodEvening',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Small steps make big changes.`
   String get homeSubtitle {
     return Intl.message(
@@ -1809,6 +1829,36 @@ class S {
     return Intl.message(
       'Ask about nutrition or your meal...',
       name: 'aiChatInputHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `AI is typing`
+  String get aiChatTyping {
+    return Intl.message(
+      'AI is typing',
+      name: 'aiChatTyping',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Loading conversation`
+  String get chatHistoryLoading {
+    return Intl.message(
+      'Loading conversation',
+      name: 'chatHistoryLoading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Couldn't load this conversation.`
+  String get chatHistoryLoadError {
+    return Intl.message(
+      'Couldn\'t load this conversation.',
+      name: 'chatHistoryLoadError',
       desc: '',
       args: [],
     );
