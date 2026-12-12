@@ -69,6 +69,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "aiChatTitle": MessageLookupByLibrary.simpleMessage(
       "محادثة التغذية بالذكاء الاصطناعي",
     ),
+    "aiChatTyping": MessageLookupByLibrary.simpleMessage(
+      "الذكاء الاصطناعي يكتب الآن",
+    ),
     "aiChatWelcome": MessageLookupByLibrary.simpleMessage(
       "اسألني عن التغذية أو عن وجبتك المحللة.",
     ),
@@ -126,6 +129,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "chartWeekOne": MessageLookupByLibrary.simpleMessage("أ1"),
     "chartWeekThree": MessageLookupByLibrary.simpleMessage("أ3"),
     "chartWeekTwo": MessageLookupByLibrary.simpleMessage("أ2"),
+    "chatHistoryLoadError": MessageLookupByLibrary.simpleMessage(
+      "تعذر تحميل هذه المحادثة.",
+    ),
+    "chatHistoryLoading": MessageLookupByLibrary.simpleMessage(
+      "جارٍ تحميل المحادثة",
+    ),
     "chooseAny": MessageLookupByLibrary.simpleMessage("اختر ما يناسبك"),
     "chooseFromGallery": MessageLookupByLibrary.simpleMessage(
       "الاختيار من المعرض",

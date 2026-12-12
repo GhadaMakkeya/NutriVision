@@ -1834,6 +1834,36 @@ class S {
     );
   }
 
+  /// `AI is typing`
+  String get aiChatTyping {
+    return Intl.message(
+      'AI is typing',
+      name: 'aiChatTyping',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Loading conversation`
+  String get chatHistoryLoading {
+    return Intl.message(
+      'Loading conversation',
+      name: 'chatHistoryLoading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Couldn't load this conversation.`
+  String get chatHistoryLoadError {
+    return Intl.message(
+      'Couldn\'t load this conversation.',
+      name: 'chatHistoryLoadError',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Send message`
   String get sendMessage {
     return Intl.message(

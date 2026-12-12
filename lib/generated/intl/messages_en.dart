@@ -63,6 +63,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Ask about nutrition or your meal...",
     ),
     "aiChatTitle": MessageLookupByLibrary.simpleMessage("AI Nutrition Chat"),
+    "aiChatTyping": MessageLookupByLibrary.simpleMessage("AI is typing"),
     "aiChatWelcome": MessageLookupByLibrary.simpleMessage(
       "Ask a nutrition question or ask about your analyzed meal.",
     ),
@@ -118,6 +119,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "chartWeekOne": MessageLookupByLibrary.simpleMessage("W1"),
     "chartWeekThree": MessageLookupByLibrary.simpleMessage("W3"),
     "chartWeekTwo": MessageLookupByLibrary.simpleMessage("W2"),
+    "chatHistoryLoadError": MessageLookupByLibrary.simpleMessage(
+      "Couldn't load this conversation.",
+    ),
+    "chatHistoryLoading": MessageLookupByLibrary.simpleMessage(
+      "Loading conversation",
+    ),
     "chooseAny": MessageLookupByLibrary.simpleMessage("Choose any"),
     "chooseFromGallery": MessageLookupByLibrary.simpleMessage(
       "Choose from Gallery",

@@ -6,6 +6,8 @@ import 'package:nutrivision/core/theme/theme_manager/theme_extensions.dart';
 import 'package:nutrivision/features/ai_chat/presentation/cubit/ai_chat_cubit.dart';
 import 'package:nutrivision/features/ai_chat/presentation/cubit/ai_chat_state.dart';
 import 'package:nutrivision/features/ai_chat/presentation/widgets/chat_bubble.dart';
+import 'package:nutrivision/features/ai_chat/presentation/widgets/chat_history_loading.dart';
+import 'package:nutrivision/features/ai_chat/presentation/widgets/chat_typing_indicator.dart';
 import 'package:nutrivision/generated/l10n.dart';
 
 class ChatMessageList extends StatelessWidget {
@@ -19,8 +21,22 @@ class ChatMessageList extends StatelessWidget {
     return BlocBuilder<AiChatCubit, AiChatState>(
       buildWhen: (previous, current) =>
           previous.messages != current.messages ||
-          previous.isSending != current.isSending,
+          previous.isSending != current.isSending ||
+          previous.isLoadingHistory != current.isLoadingHistory ||
+          previous.historyLoadFailed != current.historyLoadFailed,
       builder: (context, state) {
+        if (state.isLoadingHistory) {
+          return ChatHistoryLoading(semanticLabel: strings.chatHistoryLoading);
+        }
+
+        if (state.historyLoadFailed) {
+          return ChatHistoryLoadFailure(
+            message: strings.chatHistoryLoadError,
+            retryLabel: strings.retry,
+            onRetry: context.read<AiChatCubit>().retryLoadChat,
+          );
+        }
+
         if (state.messages.isEmpty && !state.isSending) {
           return Center(
             child: Padding(
@@ -42,17 +58,7 @@ class ChatMessageList extends StatelessWidget {
           itemCount: state.messages.length + (state.isSending ? 1 : 0),
           itemBuilder: (context, index) {
             if (state.isSending && index == 0) {
-              return Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: Padding(
-                  padding: EdgeInsets.symmetric(vertical: 8.h),
-                  child: SizedBox(
-                    width: 20.r,
-                    height: 20.r,
-                    child: CircularProgressIndicator(strokeWidth: 2.r),
-                  ),
-                ),
-              );
+              return ChatTypingIndicator(semanticLabel: strings.aiChatTyping);
             }
 
             final messageIndex =

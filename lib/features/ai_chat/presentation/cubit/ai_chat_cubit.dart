@@ -27,27 +27,52 @@ class AiChatCubit extends Cubit<AiChatState> {
   final MealAnalysis? mealContext;
   final String conversationId;
   String? chatId;
+  int _historyLoadRequestId = 0;
+  int _conversationGeneration = 0;
 
   void startNewChat() {
     if (isClosed) return;
+    _historyLoadRequestId++;
+    _conversationGeneration++;
     chatId = null;
     emit(
-      state.copyWith(messages: const [], isSending: false, clearFailure: true),
+      state.copyWith(
+        messages: const [],
+        isSending: false,
+        isLoadingHistory: false,
+        historyLoadFailed: false,
+        clearFailure: true,
+      ),
     );
   }
 
   Future<void> loadChat(String chatId) async {
+    final requestId = ++_historyLoadRequestId;
+    _conversationGeneration++;
     this.chatId = chatId;
+    emit(
+      state.copyWith(
+        messages: const [],
+        isSending: false,
+        isLoadingHistory: true,
+        historyLoadFailed: false,
+        clearFailure: true,
+      ),
+    );
 
     final user = _authService.currentUser;
-    if (user == null) return;
+    if (user == null) {
+      if (isClosed || requestId != _historyLoadRequestId) return;
+      emit(state.copyWith(isLoadingHistory: false, historyLoadFailed: true));
+      return;
+    }
 
     try {
       final chatMessages = await _firestoreService
           .watchMessages(userId: user.uid, chatId: chatId)
           .first;
 
-      if (isClosed) return;
+      if (isClosed || requestId != _historyLoadRequestId) return;
 
       final messages = chatMessages
           .map(
@@ -60,30 +85,63 @@ class AiChatCubit extends Cubit<AiChatState> {
           )
           .toList();
 
-      emit(state.copyWith(messages: messages));
+      emit(
+        state.copyWith(
+          messages: messages,
+          isLoadingHistory: false,
+          historyLoadFailed: false,
+        ),
+      );
     } catch (error) {
-      if (isClosed) return;
+      if (isClosed || requestId != _historyLoadRequestId) return;
       debugPrint('AI chat Firestore load failed: $error');
-      emit(state.copyWith(messages: const []));
+      emit(
+        state.copyWith(
+          messages: const [],
+          isLoadingHistory: false,
+          historyLoadFailed: true,
+        ),
+      );
     }
   }
 
+  Future<void> retryLoadChat() async {
+    final currentChatId = chatId;
+    if (isClosed || currentChatId == null || state.isLoadingHistory) return;
+    await loadChat(currentChatId);
+  }
+
   Future<void> sendMessage(String rawMessage) async {
-    if (isClosed || state.isSending) return;
+    if (isClosed || state.isSending || state.isLoadingHistory) return;
     final message = rawMessage.trim();
     if (message.isEmpty) return;
 
-    await _persistUserMessage(message);
-
+    final conversationGeneration = _conversationGeneration;
     final previousMessages = List<AiChatMessage>.of(state.messages);
     final displayMessages = [
       ...previousMessages,
       AiChatMessage(role: AiChatRole.user, message: message),
     ];
+    emit(
+      state.copyWith(
+        messages: displayMessages,
+        isSending: true,
+        historyLoadFailed: false,
+        clearFailure: true,
+      ),
+    );
+
+    await _persistUserMessage(
+      message,
+      conversationGeneration: conversationGeneration,
+    );
+    if (isClosed || conversationGeneration != _conversationGeneration) return;
+
     await _requestReply(
       message: message,
       history: previousMessages,
       displayMessages: displayMessages,
+      conversationGeneration: conversationGeneration,
     );
   }
 
@@ -96,6 +154,7 @@ class AiChatCubit extends Cubit<AiChatState> {
       message: lastMessage.message,
       history: state.messages.sublist(0, state.messages.length - 1),
       displayMessages: state.messages,
+      conversationGeneration: _conversationGeneration,
     );
   }
 
@@ -103,11 +162,13 @@ class AiChatCubit extends Cubit<AiChatState> {
     required String message,
     required List<AiChatMessage> history,
     required List<AiChatMessage> displayMessages,
+    required int conversationGeneration,
   }) async {
     emit(
       state.copyWith(
         messages: displayMessages,
         isSending: true,
+        historyLoadFailed: false,
         clearFailure: true,
       ),
     );
@@ -118,7 +179,7 @@ class AiChatCubit extends Cubit<AiChatState> {
       history: history,
       mealContext: mealContext,
     );
-    if (isClosed) return;
+    if (isClosed || conversationGeneration != _conversationGeneration) return;
 
     if (result.isSuccess) {
       final reply = result.dataOrNull!;
@@ -139,15 +200,30 @@ class AiChatCubit extends Cubit<AiChatState> {
     }
   }
 
-  Future<void> _persistUserMessage(String message) async {
+  Future<void> _persistUserMessage(
+    String message, {
+    required int conversationGeneration,
+  }) async {
     final user = _authService.currentUser;
     if (user == null) return;
 
     try {
-      chatId ??= await _firestoreService.createChat(
-        userId: user.uid,
-        title: message.length > 60 ? message.substring(0, 60).trim() : message,
-      );
+      if (chatId == null) {
+        final newChatId = await _firestoreService.createChat(
+          userId: user.uid,
+          title: message.length > 60
+              ? message.substring(0, 60).trim()
+              : message,
+        );
+        if (isClosed || conversationGeneration != _conversationGeneration) {
+          return;
+        }
+        chatId = newChatId;
+      }
+
+      if (isClosed || conversationGeneration != _conversationGeneration) {
+        return;
+      }
 
       await _firestoreService.sendMessage(
         userId: user.uid,

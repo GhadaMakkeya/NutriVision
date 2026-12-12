@@ -67,7 +67,11 @@ class _AiChatViewState extends State<_AiChatView> {
   void _sendMessage() {
     final cubit = context.read<AiChatCubit>();
     final text = _messageController.text;
-    if (text.trim().isEmpty || cubit.state.isSending) return;
+    if (text.trim().isEmpty ||
+        cubit.state.isSending ||
+        cubit.state.isLoadingHistory) {
+      return;
+    }
     _messageController.clear();
     cubit.sendMessage(text);
   }
