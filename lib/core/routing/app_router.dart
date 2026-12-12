@@ -7,6 +7,7 @@ import 'package:nutrivision/core/constants/splash_durations.dart';
 import 'package:nutrivision/core/di/service_locator.dart';
 import 'package:nutrivision/core/routing/routes.dart';
 import 'package:nutrivision/core/quick_actions/launcher_quick_actions.dart';
+import 'package:nutrivision/core/services/firebase/firestore_service.dart';
 import 'package:nutrivision/features/auth/data/repos/auth_repository.dart';
 import 'package:nutrivision/core/utils/cach_helper.dart';
 import 'package:nutrivision/features/add_meal/data/models/meal_analysis.dart';
@@ -25,6 +26,7 @@ import 'package:nutrivision/features/add_meal/presentation/views/meal_details_sc
 import 'package:nutrivision/features/add_meal/presentation/views/meal_result_screen.dart';
 import 'package:nutrivision/features/ai_chat/presentation/views/ai_chat_screen.dart';
 import 'package:nutrivision/features/dietary_preferences/presentation/views/dietary_preferences_screen.dart';
+import 'package:nutrivision/features/onboarding/presentation/view/daily_calorie_goal_screen.dart';
 import 'package:nutrivision/features/profile/presentation/screens/personal_information_screen.dart';
 import 'package:nutrivision/features/profile/presentation/screens/notifications_screen.dart';
 import 'package:nutrivision/features/profile/presentation/screens/app_settings_screen.dart';
@@ -52,6 +54,7 @@ abstract class AppRouter {
     AuthRepository? authRepository,
     CachHelper? cachHelper,
     LauncherQuickActions? launcherQuickActions,
+    FirestoreService? firestoreService,
     Duration splashDuration = SplashDurations.screen,
   }) {
     final resolvedAuthRepo = authRepository ?? getIt<AuthRepository>();
@@ -62,6 +65,11 @@ abstract class AppRouter {
     );
     final authRefresh = AuthRefreshListenable(resolvedAuthRepo.userChanges);
     final shortcuts = launcherQuickActions ?? LauncherQuickActions.instance;
+    final resolvedFirestore =
+        firestoreService ??
+        (getIt.isRegistered<FirestoreService>()
+            ? getIt<FirestoreService>()
+            : null);
     final routerRefresh = Listenable.merge([
       splashRedirect,
       authRefresh,
@@ -71,7 +79,7 @@ abstract class AppRouter {
     return GoRouter(
       initialLocation: Routes.splashScreen,
       refreshListenable: routerRefresh,
-      redirect: (context, state) {
+      redirect: (context, state) async {
         final isOnSplash = state.matchedLocation == Routes.splashScreen;
         if (isOnSplash &&
             (!authRefresh.isInitialized || !splashRedirect.isCompleted)) {
@@ -79,6 +87,34 @@ abstract class AppRouter {
         }
 
         final user = resolvedAuthRepo.currentUser;
+        final authDestination = AuthRoutePolicy.resolve(
+          location: state.matchedLocation,
+          authReady: authRefresh.isInitialized,
+          isSignedIn: user != null,
+          isEmailVerified: user?.emailVerified ?? false,
+        );
+
+        if (!authRefresh.isInitialized) {
+          return authDestination;
+        }
+        if (user == null) {
+          return authDestination ?? splashRedirect.redirect(state);
+        }
+        if (!user.emailVerified) return authDestination;
+
+        final isSetupRoute =
+            state.matchedLocation == Routes.firstTimeDietaryPreferencesScreen ||
+            state.matchedLocation == Routes.dailyCalorieGoalScreen;
+        final setupComplete =
+            resolvedFirestore == null ||
+            await resolvedFirestore.hasCompletedInitialSetup(user.uid);
+        if (!setupComplete) {
+          return isSetupRoute ? null : Routes.firstTimeDietaryPreferencesScreen;
+        }
+        if (isSetupRoute) return Routes.mainNavScreen;
+
+        if (authDestination != null) return authDestination;
+
         final pendingShortcut = shortcuts.takePendingRouteIfVerified(
           authReady: authRefresh.isInitialized,
           user: user,
@@ -92,17 +128,6 @@ abstract class AppRouter {
                   LauncherQuickActions.launcherShortcutSource,
             },
           ).toString();
-        }
-
-        final authDestination = AuthRoutePolicy.resolve(
-          location: state.matchedLocation,
-          authReady: authRefresh.isInitialized,
-          isSignedIn: user != null,
-          isEmailVerified: user?.emailVerified ?? false,
-        );
-
-        if (authDestination != null || !authRefresh.isInitialized) {
-          return authDestination;
         }
 
         return splashRedirect.redirect(state);
@@ -148,10 +173,8 @@ abstract class AppRouter {
         ),
         GoRoute(
           path: Routes.addMealScreen,
-          builder: (context, state) => _shortcutDestination(
-            state,
-            const AddMealScreen(),
-          ),
+          builder: (context, state) =>
+              _shortcutDestination(state, const AddMealScreen()),
         ),
         GoRoute(
           path: Routes.mealResultScreen,
@@ -186,6 +209,21 @@ abstract class AppRouter {
           builder: (context, state) => const DietaryPreferencesScreen(),
         ),
         GoRoute(
+          path: Routes.firstTimeDietaryPreferencesScreen,
+          builder: (context, state) =>
+              const DietaryPreferencesScreen(firstTimeSetup: true),
+        ),
+        GoRoute(
+          path: Routes.dailyCalorieGoalScreen,
+          builder: (context, state) =>
+              const DailyCalorieGoalScreen(isOnboarding: true),
+        ),
+        GoRoute(
+          path: Routes.calorieGoalSettingsScreen,
+          builder: (context, state) =>
+              const DailyCalorieGoalScreen(isOnboarding: false),
+        ),
+        GoRoute(
           path: Routes.personalInformationScreen,
           builder: (context, state) => const PersonalInformationScreen(),
         ),
@@ -199,10 +237,8 @@ abstract class AppRouter {
         ),
         GoRoute(
           path: Routes.healthyAlternativesScreen,
-          builder: (context, state) => _shortcutDestination(
-            state,
-            const HealthyAlternativesScreen(),
-          ),
+          builder: (context, state) =>
+              _shortcutDestination(state, const HealthyAlternativesScreen()),
         ),
       ],
     );
@@ -223,9 +259,7 @@ abstract class AppRouter {
 
   static Widget _shortcutDestination(GoRouterState state, Widget child) {
     final isLauncherShortcut =
-        state.uri.queryParameters[
-          LauncherQuickActions.sourceQueryParameter
-        ] ==
+        state.uri.queryParameters[LauncherQuickActions.sourceQueryParameter] ==
         LauncherQuickActions.launcherShortcutSource;
     if (!isLauncherShortcut) return child;
     return _ShortcutBackToHome(child: child);
@@ -326,10 +360,7 @@ class AuthRefreshListenable extends ChangeNotifier {
 }
 
 class _SplashRedirect extends ChangeNotifier {
-  _SplashRedirect({
-    required this._cachHelper,
-    required this._splashDuration,
-  }) {
+  _SplashRedirect({required this._cachHelper, required this._splashDuration}) {
     _resolveDestination();
   }
 
