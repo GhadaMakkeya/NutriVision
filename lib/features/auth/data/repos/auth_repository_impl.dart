@@ -1,4 +1,3 @@
-
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
@@ -33,8 +32,7 @@ class AuthRepositoryImpl implements AuthRepository {
   User? get currentUser => _firebaseAuthService.currentUser;
 
   @override
-  Stream<User?> get authStateChanges =>
-      _firebaseAuthService.authStateChanges;
+  Stream<User?> get authStateChanges => _firebaseAuthService.authStateChanges;
 
   @override
   Stream<User?> get userChanges => _firebaseAuthService.userChanges;
@@ -90,6 +88,7 @@ class AuthRepositoryImpl implements AuthRepository {
             userId: user.uid,
             name: name,
             email: user.email ?? email.trim(),
+            initialSetupComplete: false,
           );
         } catch (_) {
           // Auth account creation succeeded; profile creation is best-effort.
@@ -108,29 +107,39 @@ class AuthRepositoryImpl implements AuthRepository {
     try {
       final idToken = await _googleSignInService.getIdToken();
 
-      final googleCredential = GoogleAuthProvider.credential(
-        idToken: idToken,
-      );
+      final googleCredential = GoogleAuthProvider.credential(idToken: idToken);
 
-      final credential =
-          await _firebaseAuthService.signInWithCredential(
+      final credential = await _firebaseAuthService.signInWithCredential(
         googleCredential,
       );
 
       final user = credential.user;
       if (user != null) {
+        final isNewUser = credential.additionalUserInfo?.isNewUser == true;
+        if (isNewUser) {
+          _firestoreService.markInitialSetupPending(user.uid);
+        }
         try {
           final profile = await _firestoreService.getUserProfile(user.uid);
           if (profile == null) {
             final email = user.email ?? '';
             final displayName = user.displayName?.trim() ?? '';
+            // A missing NutriVision profile means this user is new to the app,
+            // even if Firebase recognizes the Google account already.
+            _firestoreService.markInitialSetupPending(user.uid);
             await _firestoreService.createUserProfile(
               userId: user.uid,
               name: displayName.isNotEmpty
                   ? displayName
                   : email.split('@').first,
               email: email,
+              initialSetupComplete: false,
             );
+          } else if (isNewUser || !profile.hasInitialSetupStatus) {
+            _firestoreService.markInitialSetupPending(user.uid);
+            await _firestoreService.persistInitialSetupPending(user.uid);
+          } else if (!profile.initialSetupComplete) {
+            _firestoreService.markInitialSetupPending(user.uid);
           }
         } catch (_) {
           // Auth sign-in succeeded; profile creation is best-effort.
@@ -165,9 +174,7 @@ class AuthRepositoryImpl implements AuthRepository {
 
   // Password Reset
   @override
-  Future<AppResult<void>> sendResetPassword({
-    required String email,
-  }) async {
+  Future<AppResult<void>> sendResetPassword({required String email}) async {
     try {
       await _firebaseAuthService.sendResetPassword(email.trim());
 
@@ -181,9 +188,7 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<AppResult<void>> verifyEmail() async {
     if (currentUser == null) {
-      return const Err(
-        AppFailure(code: FailureCode.unauthorized),
-      );
+      return const Err(AppFailure(code: FailureCode.unauthorized));
     }
 
     try {
@@ -199,9 +204,7 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<AppResult<User?>> reloadUser() async {
     if (currentUser == null) {
-      return const Err(
-        AppFailure(code: FailureCode.unauthorized),
-      );
+      return const Err(AppFailure(code: FailureCode.unauthorized));
     }
 
     try {
@@ -217,9 +220,7 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<AppResult<void>> deleteAccount() async {
     if (currentUser == null) {
-      return const Err(
-        AppFailure(code: FailureCode.unauthorized),
-      );
+      return const Err(AppFailure(code: FailureCode.unauthorized));
     }
 
     try {
@@ -264,15 +265,11 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   // Email Verification
-  Future<AppFailure?> requireVerifiedEmail(
-    UserCredential credential,
-  ) async {
+  Future<AppFailure?> requireVerifiedEmail(UserCredential credential) async {
     final user = credential.user;
 
     if (user == null) {
-      return const AppFailure(
-        code: FailureCode.invalidCredentials,
-      );
+      return const AppFailure(code: FailureCode.invalidCredentials);
     }
 
     late final User? refreshedUser;
@@ -288,9 +285,7 @@ class AuthRepositoryImpl implements AuthRepository {
       return null;
     }
 
-    return const AppFailure(
-      code: FailureCode.emailNotVerified,
-    );
+    return const AppFailure(code: FailureCode.emailNotVerified);
   }
 
   // Best-effort cleanup without masking the original operation result.

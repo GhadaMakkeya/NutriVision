@@ -1,4 +1,3 @@
-
 import 'package:equatable/equatable.dart';
 
 import 'package:nutrivision/core/error/app_failure.dart';
@@ -35,26 +34,21 @@ final class AuthLoading extends AuthState {
 }
 
 final class AuthSuccess extends AuthState {
-  const AuthSuccess({required this.action});
+  const AuthSuccess({required this.action, this.isNewUser = false});
 
   final AuthAction action;
+  final bool isNewUser;
 
   @override
-  List<Object?> get props => [action];
+  List<Object?> get props => [action, isNewUser];
 }
 
 final class AuthFailure extends AuthState {
-  const AuthFailure({
-    required this.action,
-    required this.failure,
-  });
+  const AuthFailure({required this.action, required this.failure});
 
   final AuthAction action;
   final AppFailure failure;
 
   @override
-  List<Object?> get props => [
-        action,
-        failure,
-      ];
+  List<Object?> get props => [action, failure];
 }

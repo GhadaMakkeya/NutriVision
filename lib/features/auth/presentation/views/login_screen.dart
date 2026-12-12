@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -11,6 +13,7 @@ import 'package:nutrivision/core/utils/app_snackbar.dart';
 import 'package:nutrivision/core/utils/app_validator.dart';
 import 'package:nutrivision/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:nutrivision/features/auth/presentation/cubit/auth_state.dart';
+import 'package:nutrivision/features/auth/presentation/utils/google_sign_in_navigation.dart';
 import 'package:nutrivision/features/auth/presentation/widgets/auth_divider.dart';
 import 'package:nutrivision/features/auth/presentation/widgets/auth_header.dart';
 import 'package:nutrivision/features/auth/presentation/widgets/auth_logo.dart';
@@ -63,6 +66,20 @@ class _LoginScreenState extends State<LoginScreen> {
             AppSnackBar.showError(
               context,
               failure.code.localizedMessage(S.of(context)),
+            );
+          case AuthSuccess(
+            action: AuthAction.signInWithGoogle,
+            isNewUser: final isFirebaseNewUser,
+          ):
+            AppSnackBar.showSuccess(
+              context,
+              S.of(context).signedInSuccessfully,
+            );
+            unawaited(
+              GoogleSignInNavigation.openDestination(
+                context,
+                isFirebaseNewUser: isFirebaseNewUser,
+              ),
             );
           case AuthSuccess():
             emailController.clear();

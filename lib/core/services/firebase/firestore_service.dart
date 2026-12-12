@@ -76,6 +76,7 @@ class FirestoreService {
     : _db = firestore ?? FirebaseFirestore.instance;
 
   final FirebaseFirestore _db;
+  final Map<String, bool> _initialSetupCache = {};
 
   // ------------------------------------------------------------------
   // Collection / document references
@@ -106,6 +107,7 @@ class FirestoreService {
     required String name,
     required String email,
     String? imageUrl,
+    bool? initialSetupComplete,
   }) async {
     final uid = _requireId(userId, 'userId');
     final trimmedName = name.trim();
@@ -126,7 +128,92 @@ class FirestoreService {
     if (trimmedImageUrl != null && trimmedImageUrl.isNotEmpty) {
       data['imageUrl'] = trimmedImageUrl;
     }
+    if (initialSetupComplete != null) {
+      data['initialSetupComplete'] = initialSetupComplete;
+      _initialSetupCache[uid] = initialSetupComplete;
+    }
     return _guard(() => _userDoc(uid).set(data, SetOptions(merge: true)));
+  }
+
+  /// A missing profile is pending setup; a missing flag on an existing
+  /// profile belongs to an account created before onboarding existed.
+  Future<bool> hasCompletedInitialSetup(String userId) async {
+    final uid = _requireId(userId, 'userId');
+    final cached = _initialSetupCache[uid];
+    if (cached != null) return cached;
+
+    try {
+      final completed = await _guard(() async {
+        final snapshot = await _userDoc(uid).get();
+        if (!snapshot.exists) return false;
+        final value = snapshot.data()?['initialSetupComplete'];
+        return value is bool ? value : true;
+      });
+      _initialSetupCache[uid] = completed;
+      return completed;
+    } catch (_) {
+      // Keep existing users from being blocked when the profile is offline.
+      return true;
+    }
+  }
+
+  /// Keeps first-time Google sign-ins gated while their profile is created.
+  void markInitialSetupPending(String userId) {
+    _initialSetupCache[_requireId(userId, 'userId')] = false;
+  }
+
+  /// Persists the pending flag on an already existing profile document.
+  Future<void> persistInitialSetupPending(String userId) async {
+    final uid = _requireId(userId, 'userId');
+    await _guard(
+      () => _userDoc(uid).set({
+        'initialSetupComplete': false,
+        'updatedAt': FieldValue.serverTimestamp(),
+      }, SetOptions(merge: true)),
+    );
+    _initialSetupCache[uid] = false;
+  }
+
+  /// Stores the calorie goal and marks the two first-run steps as complete.
+  Future<void> completeInitialSetup({
+    required String userId,
+    required int dailyCalorieTarget,
+  }) async {
+    final uid = _requireId(userId, 'userId');
+    if (dailyCalorieTarget < 1000 || dailyCalorieTarget > 5000) {
+      throw const FirestoreServiceException(
+        code: FailureCode.invalidInput,
+        debugDetails: 'dailyCalorieTarget must be between 1000 and 5000.',
+      );
+    }
+    await _guard(
+      () => _userDoc(uid).set({
+        'dailyCalorieTarget': dailyCalorieTarget,
+        'initialSetupComplete': true,
+        'updatedAt': FieldValue.serverTimestamp(),
+      }, SetOptions(merge: true)),
+    );
+    _initialSetupCache[uid] = true;
+  }
+
+  /// Updates the saved daily target without changing onboarding status.
+  Future<void> updateDailyCalorieTarget({
+    required String userId,
+    required int dailyCalorieTarget,
+  }) async {
+    final uid = _requireId(userId, 'userId');
+    if (dailyCalorieTarget < 1000 || dailyCalorieTarget > 5000) {
+      throw const FirestoreServiceException(
+        code: FailureCode.invalidInput,
+        debugDetails: 'dailyCalorieTarget must be between 1000 and 5000.',
+      );
+    }
+    await _guard(
+      () => _userDoc(uid).set({
+        'dailyCalorieTarget': dailyCalorieTarget,
+        'updatedAt': FieldValue.serverTimestamp(),
+      }, SetOptions(merge: true)),
+    );
   }
 
   /// Returns the profile for [userId], or null when it does not exist.
@@ -199,12 +286,14 @@ class FirestoreService {
     required DietaryPreferences preferences,
   }) async {
     final uid = _requireId(userId, 'userId');
-    return _guard(
-      () => _userDoc(uid).set({
-        'dietaryPreferences': preferences.toFirestoreMap(),
-        'updatedAt': FieldValue.serverTimestamp(),
-      }, SetOptions(merge: true)),
-    );
+    final updates = <String, dynamic>{
+      'dietaryPreferences': preferences.toFirestoreMap(),
+      'updatedAt': FieldValue.serverTimestamp(),
+    };
+    if (_initialSetupCache[uid] == false) {
+      updates['initialSetupComplete'] = false;
+    }
+    return _guard(() => _userDoc(uid).set(updates, SetOptions(merge: true)));
   }
 
   /// Returns notification settings for [userId], defaulting missing values
