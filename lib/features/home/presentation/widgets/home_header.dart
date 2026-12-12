@@ -1,5 +1,7 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:nutrivision/core/theme/app_colors/custom_app_colors.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class HomeHeader extends StatelessWidget {
   const HomeHeader({
@@ -91,12 +93,22 @@ class HomeHeader extends StatelessWidget {
       size: 26,
     );
 
-    return Image.network(
-      url,
+    return CachedNetworkImage(
+      key: ValueKey(url),
+      imageUrl: url,
       fit: BoxFit.cover,
-      errorBuilder: (context, error, stackTrace) => placeholder(),
-      loadingBuilder: (context, child, loadingProgress) =>
-          loadingProgress == null ? child : placeholder(),
+      fadeInDuration: Duration.zero,
+      fadeOutDuration: Duration.zero,
+      placeholderFadeInDuration: Duration.zero,
+      placeholder: (context, url) => Skeletonizer(
+        enabled: true,
+        child: Bone(
+          width: 46,
+          height: 46,
+          borderRadius: BorderRadius.circular(23),
+        ),
+      ),
+      errorWidget: (context, url, error) => placeholder(),
     );
   }
 }
