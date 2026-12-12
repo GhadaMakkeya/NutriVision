@@ -19,6 +19,9 @@ class UserProfile extends Equatable {
     required this.name,
     required this.email,
     this.imageUrl,
+    this.initialSetupComplete = true,
+    this.hasInitialSetupStatus = true,
+    this.dailyCalorieTarget = 2000,
     this.createdAt,
     this.updatedAt,
   });
@@ -30,6 +33,13 @@ class UserProfile extends Equatable {
 
   /// ImageBB URL of the profile picture, or null when not set.
   final String? imageUrl;
+
+  /// Missing fields default to complete so existing accounts keep their flow.
+  final bool initialSetupComplete;
+
+  /// Distinguishes an explicit status from a profile created before setup.
+  final bool hasInitialSetupStatus;
+  final int dailyCalorieTarget;
   final DateTime? createdAt;
   final DateTime? updatedAt;
 
@@ -41,11 +51,15 @@ class UserProfile extends Equatable {
     Map<String, dynamic> json, {
     required String id,
   }) {
+    final setupStatus = json['initialSetupComplete'];
     return UserProfile(
       id: id,
       name: _parseString(json['name']),
       email: _parseString(json['email']),
       imageUrl: _parseStringOrNull(json['imageUrl']),
+      initialSetupComplete: setupStatus is bool ? setupStatus : true,
+      hasInitialSetupStatus: setupStatus is bool,
+      dailyCalorieTarget: _parsePositiveInt(json['dailyCalorieTarget']),
       createdAt: _parseDateTime(json['createdAt']),
       updatedAt: _parseDateTime(json['updatedAt']),
     );
@@ -59,10 +73,10 @@ class UserProfile extends Equatable {
       'name': name,
       'email': email,
       'imageUrl': imageUrl,
-      'createdAt':
-          createdAt == null ? null : Timestamp.fromDate(createdAt!),
-      'updatedAt':
-          updatedAt == null ? null : Timestamp.fromDate(updatedAt!),
+      'dailyCalorieTarget': dailyCalorieTarget,
+      'createdAt': createdAt == null ? null : Timestamp.fromDate(createdAt!),
+      'updatedAt': updatedAt == null ? null : Timestamp.fromDate(updatedAt!),
+      if (hasInitialSetupStatus) 'initialSetupComplete': initialSetupComplete,
     };
   }
 
@@ -70,6 +84,9 @@ class UserProfile extends Equatable {
     String? name,
     String? email,
     String? imageUrl,
+    bool? initialSetupComplete,
+    bool? hasInitialSetupStatus,
+    int? dailyCalorieTarget,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) {
@@ -78,14 +95,27 @@ class UserProfile extends Equatable {
       name: name ?? this.name,
       email: email ?? this.email,
       imageUrl: imageUrl ?? this.imageUrl,
+      initialSetupComplete: initialSetupComplete ?? this.initialSetupComplete,
+      hasInitialSetupStatus:
+          hasInitialSetupStatus ?? this.hasInitialSetupStatus,
+      dailyCalorieTarget: dailyCalorieTarget ?? this.dailyCalorieTarget,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );
   }
 
   @override
-  List<Object?> get props =>
-      [id, name, email, imageUrl, createdAt, updatedAt];
+  List<Object?> get props => [
+    id,
+    name,
+    email,
+    imageUrl,
+    initialSetupComplete,
+    hasInitialSetupStatus,
+    dailyCalorieTarget,
+    createdAt,
+    updatedAt,
+  ];
 }
 
 String _parseString(dynamic value, {String fallback = ''}) {
@@ -98,6 +128,11 @@ String? _parseStringOrNull(dynamic value) {
   if (value == null) return null;
   final text = value.toString().trim();
   return text.isEmpty ? null : text;
+}
+
+int _parsePositiveInt(dynamic value) {
+  final parsed = value is num ? value.toInt() : int.tryParse('$value');
+  return parsed != null && parsed > 0 ? parsed : 2000;
 }
 
 DateTime? _parseDateTime(dynamic value) {

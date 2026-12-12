@@ -34,6 +34,94 @@ class AppAssets {
   /// assets/fonts/Cairo-SemiBold.ttf
   static const String fontsCairoSemiBold = "assets/fonts/Cairo-SemiBold.ttf";
 
+  /// Assets for imagesFirstTimeSetupAllergyMilk
+  /// assets/images/first_time_setup/allergy_milk.svg
+  static const String imagesFirstTimeSetupAllergyMilk = "assets/images/first_time_setup/allergy_milk.svg";
+
+  /// Assets for imagesFirstTimeSetupAllergyOther
+  /// assets/images/first_time_setup/allergy_other.svg
+  static const String imagesFirstTimeSetupAllergyOther = "assets/images/first_time_setup/allergy_other.svg";
+
+  /// Assets for imagesFirstTimeSetupAllergyPeanuts
+  /// assets/images/first_time_setup/allergy_peanuts.svg
+  static const String imagesFirstTimeSetupAllergyPeanuts = "assets/images/first_time_setup/allergy_peanuts.svg";
+
+  /// Assets for imagesFirstTimeSetupAllergySoy
+  /// assets/images/first_time_setup/allergy_soy.svg
+  static const String imagesFirstTimeSetupAllergySoy = "assets/images/first_time_setup/allergy_soy.svg";
+
+  /// Assets for imagesFirstTimeSetupAllergyTreeNuts
+  /// assets/images/first_time_setup/allergy_tree_nuts.svg
+  static const String imagesFirstTimeSetupAllergyTreeNuts = "assets/images/first_time_setup/allergy_tree_nuts.svg";
+
+  /// Assets for imagesFirstTimeSetupDietLowSodium
+  /// assets/images/first_time_setup/diet_low_sodium.svg
+  static const String imagesFirstTimeSetupDietLowSodium = "assets/images/first_time_setup/diet_low_sodium.svg";
+
+  /// Assets for imagesFirstTimeSetupDietLowSugar
+  /// assets/images/first_time_setup/diet_low_sugar.svg
+  static const String imagesFirstTimeSetupDietLowSugar = "assets/images/first_time_setup/diet_low_sugar.svg";
+
+  /// Assets for imagesFirstTimeSetupDietVegan
+  /// assets/images/first_time_setup/diet_vegan.svg
+  static const String imagesFirstTimeSetupDietVegan = "assets/images/first_time_setup/diet_vegan.svg";
+
+  /// Assets for imagesFirstTimeSetupIconGlutenFree
+  /// assets/images/first_time_setup/icon_gluten_free.svg
+  static const String imagesFirstTimeSetupIconGlutenFree = "assets/images/first_time_setup/icon_gluten_free.svg";
+
+  /// Assets for imagesFirstTimeSetupIconHighProtein
+  /// assets/images/first_time_setup/icon_high_protein.svg
+  static const String imagesFirstTimeSetupIconHighProtein = "assets/images/first_time_setup/icon_high_protein.svg";
+
+  /// Assets for imagesFirstTimeSetupIconKeto
+  /// assets/images/first_time_setup/icon_keto.svg
+  static const String imagesFirstTimeSetupIconKeto = "assets/images/first_time_setup/icon_keto.svg";
+
+  /// Assets for imagesFirstTimeSetupIconLactoseFree
+  /// assets/images/first_time_setup/icon_lactose_free.svg
+  static const String imagesFirstTimeSetupIconLactoseFree = "assets/images/first_time_setup/icon_lactose_free.svg";
+
+  /// Assets for imagesFirstTimeSetupIconLowSodium
+  /// assets/images/first_time_setup/icon_low_sodium.svg
+  static const String imagesFirstTimeSetupIconLowSodium = "assets/images/first_time_setup/icon_low_sodium.svg";
+
+  /// Assets for imagesFirstTimeSetupIconLowSugar
+  /// assets/images/first_time_setup/icon_low_sugar.svg
+  static const String imagesFirstTimeSetupIconLowSugar = "assets/images/first_time_setup/icon_low_sugar.svg";
+
+  /// Assets for imagesFirstTimeSetupIconVegan
+  /// assets/images/first_time_setup/icon_vegan.svg
+  static const String imagesFirstTimeSetupIconVegan = "assets/images/first_time_setup/icon_vegan.svg";
+
+  /// Assets for imagesFirstTimeSetupIconVegetarian
+  /// assets/images/first_time_setup/icon_vegetarian.svg
+  static const String imagesFirstTimeSetupIconVegetarian = "assets/images/first_time_setup/icon_vegetarian.svg";
+
+  /// Assets for imagesFirstTimeSetupIndicatorSelected
+  /// assets/images/first_time_setup/indicator_selected.svg
+  static const String imagesFirstTimeSetupIndicatorSelected = "assets/images/first_time_setup/indicator_selected.svg";
+
+  /// Assets for imagesFirstTimeSetupIndicatorUnselected
+  /// assets/images/first_time_setup/indicator_unselected.svg
+  static const String imagesFirstTimeSetupIndicatorUnselected = "assets/images/first_time_setup/indicator_unselected.svg";
+
+  /// Assets for imagesFirstTimeSetupSelectedHighProtein
+  /// assets/images/first_time_setup/selected_high_protein.svg
+  static const String imagesFirstTimeSetupSelectedHighProtein = "assets/images/first_time_setup/selected_high_protein.svg";
+
+  /// Assets for imagesFirstTimeSetupSelectedKeto
+  /// assets/images/first_time_setup/selected_keto.svg
+  static const String imagesFirstTimeSetupSelectedKeto = "assets/images/first_time_setup/selected_keto.svg";
+
+  /// Assets for imagesFirstTimeSetupSelectedLowSugar
+  /// assets/images/first_time_setup/selected_low_sugar.svg
+  static const String imagesFirstTimeSetupSelectedLowSugar = "assets/images/first_time_setup/selected_low_sugar.svg";
+
+  /// Assets for imagesFirstTimeSetupSelectedVegan
+  /// assets/images/first_time_setup/selected_vegan.svg
+  static const String imagesFirstTimeSetupSelectedVegan = "assets/images/first_time_setup/selected_vegan.svg";
+
   /// Assets for imagesGoogleLogo
   /// assets/images/google_logo.svg
   static const String imagesGoogleLogo = "assets/images/google_logo.svg";

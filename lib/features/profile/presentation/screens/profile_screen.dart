@@ -114,8 +114,10 @@ class _ProfileView extends StatelessWidget {
                     _menuDivider(colors),
                     _ProfileMenuRow(
                       item: _ProfileMenuItemData(
-                        label: strings.healthGoals,
+                        label: strings.calorieGoal,
                         icon: Icons.flag_outlined,
+                        onTap: () =>
+                            context.push(Routes.calorieGoalSettingsScreen),
                       ),
                     ),
                     _menuDivider(colors),

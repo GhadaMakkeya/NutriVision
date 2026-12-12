@@ -102,6 +102,19 @@ class MessageLookup extends MessageLookupByLibrary {
       "Ask AI about this meal",
     ),
     "backToLogin": MessageLookupByLibrary.simpleMessage("Back to log in"),
+    "calorieGoal": MessageLookupByLibrary.simpleMessage("Calorie Goal"),
+    "calorieGoalInfo": MessageLookupByLibrary.simpleMessage(
+      "Your calorie goal is a helpful guide. You can change it anytime in your profile settings.",
+    ),
+    "calorieGoalLoadError": MessageLookupByLibrary.simpleMessage(
+      "Couldn\'t load your daily calorie goal. Please try again.",
+    ),
+    "calorieGoalSaveError": MessageLookupByLibrary.simpleMessage(
+      "Couldn\'t save your daily goal. Please try again.",
+    ),
+    "calorieGoalSaved": MessageLookupByLibrary.simpleMessage(
+      "Daily calorie goal saved.",
+    ),
     "caloriesWithUnit": m0,
     "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
     "carbs": MessageLookupByLibrary.simpleMessage("Carbs"),
@@ -120,7 +133,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "chartWeekThree": MessageLookupByLibrary.simpleMessage("W3"),
     "chartWeekTwo": MessageLookupByLibrary.simpleMessage("W2"),
     "chatHistoryLoadError": MessageLookupByLibrary.simpleMessage(
-      "Couldn't load this conversation.",
+      "Couldn\'t load this conversation.",
     ),
     "chatHistoryLoading": MessageLookupByLibrary.simpleMessage(
       "Loading conversation",
@@ -133,6 +146,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "Continue with Google",
     ),
     "createAccount": MessageLookupByLibrary.simpleMessage("Create Account"),
+    "dailyCalorieGoalSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Choose a daily calorie target that works for you.",
+    ),
+    "dailyCalorieGoalTitle": MessageLookupByLibrary.simpleMessage(
+      "Set Your Daily Goal",
+    ),
+    "dailyCalorieTarget": MessageLookupByLibrary.simpleMessage(
+      "Daily Calorie Target",
+    ),
     "daysAgo": m1,
     "defaultMealName": MessageLookupByLibrary.simpleMessage("Analyzed Meal"),
     "describeMealHint": MessageLookupByLibrary.simpleMessage(
@@ -155,6 +177,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "dietaryPreferencesTitle": MessageLookupByLibrary.simpleMessage(
       "Dietary Preferences",
+    ),
+    "dietarySetupContinue": MessageLookupByLibrary.simpleMessage(
+      "Save & Continue",
     ),
     "dontHaveAccount": MessageLookupByLibrary.simpleMessage(
       "Don\'t have an account?",
@@ -298,6 +323,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "ingredientsTab": MessageLookupByLibrary.simpleMessage("Ingredients"),
     "kcal": MessageLookupByLibrary.simpleMessage("kcal"),
+    "kcalPerDay": MessageLookupByLibrary.simpleMessage("kcal / day"),
     "ketoDiet": MessageLookupByLibrary.simpleMessage("Keto Diet"),
     "lactoseFreeDiet": MessageLookupByLibrary.simpleMessage("Lactose-Free"),
     "languageArabic": MessageLookupByLibrary.simpleMessage("العربية"),
@@ -428,6 +454,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "protein": MessageLookupByLibrary.simpleMessage("Protein"),
     "proteinLabel": MessageLookupByLibrary.simpleMessage("Protein"),
     "quickActions": MessageLookupByLibrary.simpleMessage("Quick Actions"),
+    "quickSelect": MessageLookupByLibrary.simpleMessage("Quick select"),
     "recentMeals": MessageLookupByLibrary.simpleMessage("Recent Meals"),
     "removePhoto": MessageLookupByLibrary.simpleMessage("Remove photo"),
     "resendVerificationLink": MessageLookupByLibrary.simpleMessage(
@@ -437,6 +464,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "If this email is registered, a reset link has been sent.",
     ),
     "retry": MessageLookupByLibrary.simpleMessage("Retry"),
+    "saveAndContinue": MessageLookupByLibrary.simpleMessage("Save & Continue"),
     "saveChanges": MessageLookupByLibrary.simpleMessage("Save Changes"),
     "saveMeal": MessageLookupByLibrary.simpleMessage("Save Meal"),
     "savePreferences": MessageLookupByLibrary.simpleMessage("Save Preferences"),
@@ -458,6 +486,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "sendMessage": MessageLookupByLibrary.simpleMessage("Send message"),
     "sendResetLink": MessageLookupByLibrary.simpleMessage("Send reset link"),
+    "setupStepOneOfTwo": MessageLookupByLibrary.simpleMessage("Step 1 of 2"),
+    "setupStepTwoOfTwo": MessageLookupByLibrary.simpleMessage("Step 2 of 2"),
     "showPassword": MessageLookupByLibrary.simpleMessage("Show password"),
     "signUp": MessageLookupByLibrary.simpleMessage("Sign Up"),
     "signedInAs": m5,
@@ -468,6 +498,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Start your journey to a healthier you",
     ),
     "skip": MessageLookupByLibrary.simpleMessage("Skip"),
+    "skipForNow": MessageLookupByLibrary.simpleMessage("Skip for now"),
     "snacksTab": MessageLookupByLibrary.simpleMessage("Snacks"),
     "somethingWentWrong": MessageLookupByLibrary.simpleMessage(
       "Something went wrong. Please try again.",

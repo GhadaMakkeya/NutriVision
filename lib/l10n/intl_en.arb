@@ -295,5 +295,20 @@
   },
   "noMealsAdded": "No meals added yet",
   "homeLoadError": "Something went wrong.",
-  "mealHistoryLoginRequired": "Please log in to view your meal history."
+  "mealHistoryLoginRequired": "Please log in to view your meal history.",
+  "setupStepOneOfTwo": "Step 1 of 2",
+  "setupStepTwoOfTwo": "Step 2 of 2",
+  "dietarySetupContinue": "Save & Continue",
+  "dailyCalorieGoalTitle": "Set Your Daily Goal",
+  "dailyCalorieGoalSubtitle": "Choose a daily calorie target that works for you.",
+  "dailyCalorieTarget": "Daily Calorie Target",
+  "kcalPerDay": "kcal / day",
+  "quickSelect": "Quick select",
+  "calorieGoalInfo": "Your calorie goal is a helpful guide. You can change it anytime in your profile settings.",
+  "saveAndContinue": "Save & Continue",
+  "skipForNow": "Skip for now",
+  "calorieGoalSaveError": "Couldn't save your daily goal. Please try again.",
+  "calorieGoal": "Calorie Goal",
+  "calorieGoalSaved": "Daily calorie goal saved.",
+  "calorieGoalLoadError": "Couldn't load your daily calorie goal. Please try again."
 }
