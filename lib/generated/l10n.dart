@@ -2213,6 +2213,146 @@ class S {
       args: [],
     );
   }
+
+  /// `Step 1 of 2`
+  String get setupStepOneOfTwo {
+    return Intl.message(
+      'Step 1 of 2',
+      name: 'setupStepOneOfTwo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Step 2 of 2`
+  String get setupStepTwoOfTwo {
+    return Intl.message(
+      'Step 2 of 2',
+      name: 'setupStepTwoOfTwo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save & Continue`
+  String get dietarySetupContinue {
+    return Intl.message(
+      'Save & Continue',
+      name: 'dietarySetupContinue',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Set Your Daily Goal`
+  String get dailyCalorieGoalTitle {
+    return Intl.message(
+      'Set Your Daily Goal',
+      name: 'dailyCalorieGoalTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose a daily calorie target that works for you.`
+  String get dailyCalorieGoalSubtitle {
+    return Intl.message(
+      'Choose a daily calorie target that works for you.',
+      name: 'dailyCalorieGoalSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Daily Calorie Target`
+  String get dailyCalorieTarget {
+    return Intl.message(
+      'Daily Calorie Target',
+      name: 'dailyCalorieTarget',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `kcal / day`
+  String get kcalPerDay {
+    return Intl.message('kcal / day', name: 'kcalPerDay', desc: '', args: []);
+  }
+
+  /// `Quick select`
+  String get quickSelect {
+    return Intl.message(
+      'Quick select',
+      name: 'quickSelect',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your calorie goal is a helpful guide. You can change it anytime in your profile settings.`
+  String get calorieGoalInfo {
+    return Intl.message(
+      'Your calorie goal is a helpful guide. You can change it anytime in your profile settings.',
+      name: 'calorieGoalInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save & Continue`
+  String get saveAndContinue {
+    return Intl.message(
+      'Save & Continue',
+      name: 'saveAndContinue',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Skip for now`
+  String get skipForNow {
+    return Intl.message('Skip for now', name: 'skipForNow', desc: '', args: []);
+  }
+
+  /// `Couldn't save your daily goal. Please try again.`
+  String get calorieGoalSaveError {
+    return Intl.message(
+      'Couldn\'t save your daily goal. Please try again.',
+      name: 'calorieGoalSaveError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Calorie Goal`
+  String get calorieGoal {
+    return Intl.message(
+      'Calorie Goal',
+      name: 'calorieGoal',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Daily calorie goal saved.`
+  String get calorieGoalSaved {
+    return Intl.message(
+      'Daily calorie goal saved.',
+      name: 'calorieGoalSaved',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Couldn't load your daily calorie goal. Please try again.`
+  String get calorieGoalLoadError {
+    return Intl.message(
+      'Couldn\'t load your daily calorie goal. Please try again.',
+      name: 'calorieGoalLoadError',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

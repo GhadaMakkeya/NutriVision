@@ -293,5 +293,20 @@
   },
   "noMealsAdded": "لا توجد وجبات مضافة بعد",
   "homeLoadError": "حدث خطأ ما.",
-  "mealHistoryLoginRequired": "يرجى تسجيل الدخول لعرض سجل وجباتك."
+  "mealHistoryLoginRequired": "يرجى تسجيل الدخول لعرض سجل وجباتك.",
+  "setupStepOneOfTwo": "الخطوة 1 من 2",
+  "setupStepTwoOfTwo": "الخطوة 2 من 2",
+  "dietarySetupContinue": "حفظ ومتابعة",
+  "dailyCalorieGoalTitle": "حدد هدفك اليومي",
+  "dailyCalorieGoalSubtitle": "اختر هدف السعرات الحرارية اليومي المناسب لك.",
+  "dailyCalorieTarget": "هدف السعرات الحرارية اليومي",
+  "kcalPerDay": "سعرة حرارية / يوم",
+  "quickSelect": "اختيارات سريعة",
+  "calorieGoalInfo": "هدف السعرات الحرارية دليل لمساعدتك. يمكنك تغييره في أي وقت من إعدادات ملفك الشخصي.",
+  "saveAndContinue": "حفظ ومتابعة",
+  "skipForNow": "تخطي الآن",
+  "calorieGoalSaveError": "تعذر حفظ هدفك اليومي. حاول مرة أخرى.",
+  "calorieGoal": "هدف السعرات الحرارية",
+  "calorieGoalSaved": "تم حفظ هدف السعرات الحرارية اليومي.",
+  "calorieGoalLoadError": "تعذر تحميل هدف السعرات الحرارية اليومي. حاول مرة أخرى."
 }

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:nutrivision/core/constants/app_assets.dart';
 import 'package:nutrivision/core/theme/app_texts/app_text_styles.dart';
 import 'package:nutrivision/core/theme/theme_manager/theme_extensions.dart';
 
@@ -8,12 +10,14 @@ class DietaryChoice extends StatelessWidget {
     super.key,
     required this.label,
     required this.icon,
+    this.iconAsset,
     required this.selected,
     required this.onTap,
   });
 
   final String label;
   final IconData icon;
+  final String? iconAsset;
   final bool selected;
   final VoidCallback onTap;
 
@@ -42,11 +46,22 @@ class DietaryChoice extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Icon(
-                icon,
-                color: selected ? selectedAccent : colors.muted,
-                size: 23.r,
-              ),
+              if (iconAsset case final assetPath?)
+                SvgPicture.asset(
+                  assetPath,
+                  width: 23.r,
+                  height: 23.r,
+                  colorFilter: ColorFilter.mode(
+                    selected ? selectedAccent : colors.primary700,
+                    BlendMode.srcIn,
+                  ),
+                )
+              else
+                Icon(
+                  icon,
+                  color: selected ? selectedAccent : colors.muted,
+                  size: 23.r,
+                ),
               SizedBox(width: 8.w),
               Expanded(
                 child: Text(
@@ -58,12 +73,12 @@ class DietaryChoice extends StatelessWidget {
                   ),
                 ),
               ),
-              Icon(
+              SvgPicture.asset(
                 selected
-                    ? Icons.check_circle
-                    : Icons.radio_button_unchecked_rounded,
-                color: selected ? selectedAccent : colors.muted,
-                size: 21.r,
+                    ? AppAssets.imagesFirstTimeSetupIndicatorSelected
+                    : AppAssets.imagesFirstTimeSetupIndicatorUnselected,
+                width: 18.r,
+                height: 18.r,
               ),
             ],
           ),

@@ -112,6 +112,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "backToLogin": MessageLookupByLibrary.simpleMessage(
       "العودة إلى تسجيل الدخول",
     ),
+    "calorieGoal": MessageLookupByLibrary.simpleMessage("هدف السعرات الحرارية"),
+    "calorieGoalInfo": MessageLookupByLibrary.simpleMessage(
+      "هدف السعرات الحرارية دليل لمساعدتك. يمكنك تغييره في أي وقت من إعدادات ملفك الشخصي.",
+    ),
+    "calorieGoalLoadError": MessageLookupByLibrary.simpleMessage(
+      "تعذر تحميل هدف السعرات الحرارية اليومي. حاول مرة أخرى.",
+    ),
+    "calorieGoalSaveError": MessageLookupByLibrary.simpleMessage(
+      "تعذر حفظ هدفك اليومي. حاول مرة أخرى.",
+    ),
+    "calorieGoalSaved": MessageLookupByLibrary.simpleMessage(
+      "تم حفظ هدف السعرات الحرارية اليومي.",
+    ),
     "caloriesWithUnit": m0,
     "cancel": MessageLookupByLibrary.simpleMessage("إلغاء"),
     "carbs": MessageLookupByLibrary.simpleMessage("الكربوهيدرات"),
@@ -143,6 +156,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "المتابعة باستخدام Google",
     ),
     "createAccount": MessageLookupByLibrary.simpleMessage("إنشاء حساب"),
+    "dailyCalorieGoalSubtitle": MessageLookupByLibrary.simpleMessage(
+      "اختر هدف السعرات الحرارية اليومي المناسب لك.",
+    ),
+    "dailyCalorieGoalTitle": MessageLookupByLibrary.simpleMessage(
+      "حدد هدفك اليومي",
+    ),
+    "dailyCalorieTarget": MessageLookupByLibrary.simpleMessage(
+      "هدف السعرات الحرارية اليومي",
+    ),
     "daysAgo": m1,
     "defaultMealName": MessageLookupByLibrary.simpleMessage("وجبة محللة"),
     "describeMealHint": MessageLookupByLibrary.simpleMessage(
@@ -164,6 +186,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "dietaryPreferencesTitle": MessageLookupByLibrary.simpleMessage(
       "التفضيلات الغذائية",
     ),
+    "dietarySetupContinue": MessageLookupByLibrary.simpleMessage("حفظ ومتابعة"),
     "dontHaveAccount": MessageLookupByLibrary.simpleMessage("ليس لديك حساب؟"),
     "editPreferences": MessageLookupByLibrary.simpleMessage(
       "تعديل التفضيلات الغذائية",
@@ -304,6 +327,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "ingredientsTab": MessageLookupByLibrary.simpleMessage("مكونات"),
     "kcal": MessageLookupByLibrary.simpleMessage("سعرة"),
+    "kcalPerDay": MessageLookupByLibrary.simpleMessage("سعرة حرارية / يوم"),
     "ketoDiet": MessageLookupByLibrary.simpleMessage("حمية الكيتو"),
     "lactoseFreeDiet": MessageLookupByLibrary.simpleMessage("خالٍ من اللاكتوز"),
     "languageArabic": MessageLookupByLibrary.simpleMessage("العربية"),
@@ -438,6 +462,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "protein": MessageLookupByLibrary.simpleMessage("البروتين"),
     "proteinLabel": MessageLookupByLibrary.simpleMessage("البروتين"),
     "quickActions": MessageLookupByLibrary.simpleMessage("إجراءات سريعة"),
+    "quickSelect": MessageLookupByLibrary.simpleMessage("اختيارات سريعة"),
     "recentMeals": MessageLookupByLibrary.simpleMessage("الوجبات الأخيرة"),
     "removePhoto": MessageLookupByLibrary.simpleMessage("إزالة الصورة"),
     "resendVerificationLink": MessageLookupByLibrary.simpleMessage(
@@ -447,6 +472,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "إذا كان هذا البريد مسجلًا، فسيتم إرسال رابط إعادة التعيين.",
     ),
     "retry": MessageLookupByLibrary.simpleMessage("إعادة المحاولة"),
+    "saveAndContinue": MessageLookupByLibrary.simpleMessage("حفظ ومتابعة"),
     "saveChanges": MessageLookupByLibrary.simpleMessage("حفظ التغييرات"),
     "saveMeal": MessageLookupByLibrary.simpleMessage("حفظ الوجبة"),
     "savePreferences": MessageLookupByLibrary.simpleMessage("حفظ التفضيلات"),
@@ -468,6 +494,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "sendResetLink": MessageLookupByLibrary.simpleMessage(
       "إرسال رابط إعادة التعيين",
     ),
+    "setupStepOneOfTwo": MessageLookupByLibrary.simpleMessage("الخطوة 1 من 2"),
+    "setupStepTwoOfTwo": MessageLookupByLibrary.simpleMessage("الخطوة 2 من 2"),
     "showPassword": MessageLookupByLibrary.simpleMessage("إظهار كلمة المرور"),
     "signUp": MessageLookupByLibrary.simpleMessage("إنشاء حساب"),
     "signedInAs": m5,
@@ -478,6 +506,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "ابدأ رحلتك نحو حياة أكثر صحة",
     ),
     "skip": MessageLookupByLibrary.simpleMessage("تخطي"),
+    "skipForNow": MessageLookupByLibrary.simpleMessage("تخطي الآن"),
     "snacksTab": MessageLookupByLibrary.simpleMessage("وجبات خفيفة"),
     "somethingWentWrong": MessageLookupByLibrary.simpleMessage(
       "حدث خطأ ما. حاول مرة أخرى.",

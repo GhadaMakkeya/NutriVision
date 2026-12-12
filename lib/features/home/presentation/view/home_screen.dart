@@ -128,6 +128,7 @@ class _HomeScreenState extends State<HomeScreen> {
     BuildContext context,
     List<SavedMeal> meals, {
     String? profileImageUrl,
+    int dailyCalorieTarget = 2000,
     bool animateEntrance = false,
   }) {
     final l10n = S.of(context);
@@ -201,8 +202,8 @@ class _HomeScreenState extends State<HomeScreen> {
             caloriesText: calories.toStringAsFixed(0),
             kcalLabel: l10n.kcal,
             targetSummaryText:
-                '${calories.toStringAsFixed(0)} / 2,000 ${l10n.kcal}',
-            progress: (calories / 2000).clamp(0.0, 1.0),
+                '${calories.toStringAsFixed(0)} / ${NumberFormat('#,###').format(dailyCalorieTarget)} ${l10n.kcal}',
+            progress: (calories / dailyCalorieTarget).clamp(0.0, 1.0),
             macros: [
               MacroDisplayData(
                 label: l10n.protein,
@@ -341,7 +342,11 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildLoadingContent(BuildContext context, {String? profileImageUrl}) {
+  Widget _buildLoadingContent(
+    BuildContext context, {
+    String? profileImageUrl,
+    int dailyCalorieTarget = 2000,
+  }) {
     return Skeletonizer(
       enabled: true,
       ignorePointers: true,
@@ -351,6 +356,7 @@ class _HomeScreenState extends State<HomeScreen> {
           context,
           _loadingMeals,
           profileImageUrl: profileImageUrl,
+          dailyCalorieTarget: dailyCalorieTarget,
         ),
       ),
     );
@@ -395,6 +401,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   return _buildLoadingContent(
                     context,
                     profileImageUrl: profileImageUrl,
+                    dailyCalorieTarget:
+                        profileSnapshot.data?.dailyCalorieTarget ?? 2000,
                   );
                 }
 
@@ -406,6 +414,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     context,
                     meals,
                     profileImageUrl: profileImageUrl,
+                    dailyCalorieTarget:
+                        profileSnapshot.data?.dailyCalorieTarget ?? 2000,
                     animateEntrance: true,
                   ),
                 );
