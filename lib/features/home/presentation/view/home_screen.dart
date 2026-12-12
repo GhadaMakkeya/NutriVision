@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import 'package:nutrivision/core/animations/app_entrance_animation.dart';
 import 'package:nutrivision/core/services/firebase/firestore_service.dart';
 import 'package:nutrivision/core/routing/routes.dart';
 import 'package:nutrivision/core/theme/app_colors/custom_app_colors.dart';
@@ -127,6 +128,7 @@ class _HomeScreenState extends State<HomeScreen> {
     BuildContext context,
     List<SavedMeal> meals, {
     String? profileImageUrl,
+    bool animateEntrance = false,
   }) {
     final l10n = S.of(context);
     final greeting = _homeGreeting(l10n);
@@ -158,83 +160,121 @@ class _HomeScreenState extends State<HomeScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        HomeHeader(
-          title: greeting.title,
-          subtitle: l10n.homeSubtitle,
-          emoji: greeting.emoji,
-          avatarUrl: profileImageUrl,
-          onAvatarTap: () {
-            context.read<MainLayoutCubit>().changeTab(3);
-          },
+        AppEntranceAnimation(
+          id: 'header',
+          index: 0,
+          effect: AppEntranceEffect.fadeDown,
+          enabled: animateEntrance,
+          child: HomeHeader(
+            title: greeting.title,
+            subtitle: l10n.homeSubtitle,
+            emoji: greeting.emoji,
+            avatarUrl: profileImageUrl,
+            onAvatarTap: () {
+              context.read<MainLayoutCubit>().changeTab(3);
+            },
+          ),
         ),
 
         const SizedBox(height: 18),
 
-        HomeSearchBar(
-          hintText: l10n.searchHint,
-          readOnly: true,
-          onTap: () => context.push(Routes.healthyAlternativesScreen),
+        AppEntranceAnimation(
+          id: 'search',
+          index: 1,
+          effect: AppEntranceEffect.fadeDown,
+          enabled: animateEntrance,
+          child: HomeSearchBar(
+            hintText: l10n.searchHint,
+            readOnly: true,
+            onTap: () => context.push(Routes.healthyAlternativesScreen),
+          ),
         ),
 
         const SizedBox(height: 18),
 
-        TodaysCaloriesCard(
-          title: l10n.todaysCalories,
-          caloriesText: calories.toStringAsFixed(0),
-          kcalLabel: l10n.kcal,
-          targetSummaryText:
-              '${calories.toStringAsFixed(0)} / 2,000 ${l10n.kcal}',
-          progress: (calories / 2000).clamp(0.0, 1.0),
-          macros: [
-            MacroDisplayData(
-              label: l10n.protein,
-              value: '${protein.toStringAsFixed(0)}g',
-            ),
-            MacroDisplayData(
-              label: l10n.carbs,
-              value: '${carbs.toStringAsFixed(0)}g',
-            ),
-            MacroDisplayData(
-              label: l10n.fat,
-              value: '${fat.toStringAsFixed(0)}g',
-            ),
-          ],
-          onTap: () {},
+        AppEntranceAnimation(
+          id: 'calories',
+          index: 2,
+          enabled: animateEntrance,
+          child: TodaysCaloriesCard(
+            title: l10n.todaysCalories,
+            caloriesText: calories.toStringAsFixed(0),
+            kcalLabel: l10n.kcal,
+            targetSummaryText:
+                '${calories.toStringAsFixed(0)} / 2,000 ${l10n.kcal}',
+            progress: (calories / 2000).clamp(0.0, 1.0),
+            macros: [
+              MacroDisplayData(
+                label: l10n.protein,
+                value: '${protein.toStringAsFixed(0)}g',
+              ),
+              MacroDisplayData(
+                label: l10n.carbs,
+                value: '${carbs.toStringAsFixed(0)}g',
+              ),
+              MacroDisplayData(
+                label: l10n.fat,
+                value: '${fat.toStringAsFixed(0)}g',
+              ),
+            ],
+            onTap: () {},
+          ),
         ),
 
         const SizedBox(height: 22),
 
-        SectionHeader(title: l10n.quickActions),
+        AppEntranceAnimation(
+          id: 'quick-actions-title',
+          index: 3,
+          effect: AppEntranceEffect.fadeUp,
+          enabled: animateEntrance,
+          child: SectionHeader(title: l10n.quickActions),
+        ),
 
         const SizedBox(height: 12),
 
         Row(
           children: [
             Expanded(
-              child: QuickActionCard(
-                label: l10n.addMeal,
-                icon: Icons.room_service_rounded,
-                onTap: () => context.push(Routes.addMealScreen),
+              child: AppEntranceAnimation(
+                id: 'quick-action-add-meal',
+                index: 4,
+                enabled: animateEntrance,
+                child: QuickActionCard(
+                  label: l10n.addMeal,
+                  icon: Icons.room_service_rounded,
+                  onTap: () => context.push(Routes.addMealScreen),
+                ),
               ),
             ),
 
             const SizedBox(width: 12),
 
             Expanded(
-              child: QuickActionCard(
-                label: l10n.navChat,
-                icon: Icons.chat_bubble_outline_rounded,
-                onTap: () => context.push(Routes.aiChatScreen),
+              child: AppEntranceAnimation(
+                id: 'quick-action-chat',
+                index: 5,
+                enabled: animateEntrance,
+                child: QuickActionCard(
+                  label: l10n.navChat,
+                  icon: Icons.chat_bubble_outline_rounded,
+                  onTap: () => context.push(Routes.aiChatScreen),
+                ),
               ),
             ),
 
             const SizedBox(width: 12),
 
             Expanded(
-              child: QuickActionCard(
-                label: l10n.healthyAlternatives,
-                icon: Icons.restaurant_menu_rounded,
-                onTap: () => context.push(Routes.healthyAlternativesScreen),
+              child: AppEntranceAnimation(
+                id: 'quick-action-alternatives',
+                index: 6,
+                enabled: animateEntrance,
+                child: QuickActionCard(
+                  label: l10n.healthyAlternatives,
+                  icon: Icons.restaurant_menu_rounded,
+                  onTap: () => context.push(Routes.healthyAlternativesScreen),
+                ),
               ),
             ),
           ],
@@ -242,25 +282,38 @@ class _HomeScreenState extends State<HomeScreen> {
 
         const SizedBox(height: 22),
 
-        SectionHeader(
-          title: l10n.recentMeals,
-          actionLabel: l10n.viewAll,
-          onActionTap: () {
-            context.read<MainLayoutCubit>().changeTab(1);
-          },
+        AppEntranceAnimation(
+          id: 'recent-meals-title',
+          index: 7,
+          effect: AppEntranceEffect.fadeUp,
+          enabled: animateEntrance,
+          child: SectionHeader(
+            title: l10n.recentMeals,
+            actionLabel: l10n.viewAll,
+            onActionTap: () {
+              context.read<MainLayoutCubit>().changeTab(1);
+            },
+          ),
         ),
 
         const SizedBox(height: 12),
 
         if (recentMeals.isEmpty)
-          Center(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 20),
-              child: Text(
-                l10n.noMealsAdded,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Theme.of(context).extension<CustomAppColors>()!.muted,
+          AppEntranceAnimation(
+            id: 'no-meals',
+            index: 8,
+            enabled: animateEntrance,
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 20),
+                child: Text(
+                  l10n.noMealsAdded,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: Theme.of(
+                      context,
+                    ).extension<CustomAppColors>()!.muted,
+                  ),
                 ),
               ),
             ),
@@ -268,13 +321,19 @@ class _HomeScreenState extends State<HomeScreen> {
         else
           ...recentMeals.map(
             (meal) => Padding(
+              key: ValueKey('recent-meal-${meal.id}'),
               padding: const EdgeInsets.only(bottom: 12),
-              child: RecentMealCard(
-                title: meal.analysis.name,
-                subtitle:
-                    '${meal.analysis.calories.toStringAsFixed(0)} ${l10n.kcal} • ${_mealDate(context, meal.createdAt)}',
-                imageUrl: meal.imageUrl,
-                onTap: () => _openMealDetails(context, meal),
+              child: AppEntranceAnimation(
+                id: 'recent-meal-${meal.id}',
+                index: 8 + recentMeals.indexOf(meal),
+                enabled: animateEntrance,
+                child: RecentMealCard(
+                  title: meal.analysis.name,
+                  subtitle:
+                      '${meal.analysis.calories.toStringAsFixed(0)} ${l10n.kcal} • ${_mealDate(context, meal.createdAt)}',
+                  imageUrl: meal.imageUrl,
+                  onTap: () => _openMealDetails(context, meal),
+                ),
               ),
             ),
           ),
@@ -282,10 +341,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildLoadingContent(
-    BuildContext context, {
-    String? profileImageUrl,
-  }) {
+  Widget _buildLoadingContent(BuildContext context, {String? profileImageUrl}) {
     return Skeletonizer(
       enabled: true,
       ignorePointers: true,
@@ -350,6 +406,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     context,
                     meals,
                     profileImageUrl: profileImageUrl,
+                    animateEntrance: true,
                   ),
                 );
               },
