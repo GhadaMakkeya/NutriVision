@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:nutrivision/core/theme/app_colors/custom_app_colors.dart';
@@ -44,22 +45,22 @@ class MealHistoryItem extends StatelessWidget {
           ),
         );
       },
-      borderRadius: BorderRadius.circular(15),
+      borderRadius: BorderRadius.circular(15.r),
       child: Container(
-        margin: const EdgeInsets.only(bottom: 10),
-        padding: const EdgeInsets.all(10),
+        margin: EdgeInsets.only(bottom: 10.h),
+        padding: EdgeInsets.all(10.r),
         decoration: BoxDecoration(
           color: colors.surface,
-          borderRadius: BorderRadius.circular(15),
+          borderRadius: BorderRadius.circular(15.r),
           border: Border.all(color: colors.border),
         ),
         child: Row(
           children: [
             ClipRRect(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(12.r),
               child: SizedBox(
-                width: 42,
-                height: 42,
+                width: 42.r,
+                height: 42.r,
                 child: meal.imageUrl != null && meal.imageUrl!.isNotEmpty
                     ? Image.network(
                         meal.imageUrl!,
@@ -69,7 +70,7 @@ class MealHistoryItem extends StatelessWidget {
                     : _imagePlaceholder(colors),
               ),
             ),
-            const SizedBox(width: 12),
+            SizedBox(width: 12.w),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -83,7 +84,7 @@ class MealHistoryItem extends StatelessWidget {
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  SizedBox(height: 4.h),
                   Text(
                     date == null
                         ? subtitle
@@ -102,7 +103,7 @@ class MealHistoryItem extends StatelessWidget {
                   ? Icons.chevron_left
                   : Icons.chevron_right,
               color: colors.text,
-              size: 22,
+              size: 22.r,
             ),
           ],
         ),
@@ -114,7 +115,7 @@ class MealHistoryItem extends StatelessWidget {
     return Container(
       color: colors.primary100,
       alignment: Alignment.center,
-      child: Icon(Icons.restaurant, color: colors.primary600, size: 22),
+      child: Icon(Icons.restaurant, color: colors.primary600, size: 22.r),
     );
   }
 }

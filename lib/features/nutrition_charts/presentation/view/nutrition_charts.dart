@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nutrivision/core/services/firebase/firestore_service.dart';
 import 'package:nutrivision/core/theme/app_colors/custom_app_colors.dart';
 import 'package:nutrivision/features/add_meal/data/models/saved_meal.dart';
@@ -80,7 +81,7 @@ class _ErrorView extends StatelessWidget {
 
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(24),
+        padding: EdgeInsets.all(24.r),
         child: Text(
           S.of(context).failedToLoadNutritionCharts,
           textAlign: TextAlign.center,

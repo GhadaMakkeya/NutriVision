@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nutrivision/core/theme/app_colors/custom_app_colors.dart';
 import 'package:nutrivision/generated/l10n.dart';
 
@@ -21,11 +22,11 @@ class PeriodSelector extends StatelessWidget {
     final periods = [l10n.weekPeriod, l10n.monthPeriod];
 
     return Container(
-      height: 38,
-      padding: const EdgeInsets.all(3),
+      height: 38.h,
+      padding: EdgeInsets.all(3.r),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(25),
+        borderRadius: BorderRadius.circular(25.r),
       ),
       child: Row(
         children: List.generate(periods.length, (index) {
@@ -38,7 +39,7 @@ class PeriodSelector extends StatelessWidget {
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: selected ? colors.background : Colors.transparent,
-                  borderRadius: BorderRadius.circular(25),
+                  borderRadius: BorderRadius.circular(25.r),
                 ),
                 child: Text(
                   periods[index],

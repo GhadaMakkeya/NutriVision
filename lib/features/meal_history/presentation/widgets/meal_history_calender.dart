@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nutrivision/core/theme/app_colors/custom_app_colors.dart';
 import 'package:intl/intl.dart';
 
@@ -58,7 +59,7 @@ class MealHistoryCalendar extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 12),
+        SizedBox(height: 12.h),
         Row(
           children: List.generate(7, (index) {
             final date = firstDay.add(Duration(days: index));
@@ -83,10 +84,10 @@ class MealHistoryCalendar extends StatelessWidget {
                         context,
                       ).textTheme.labelSmall?.copyWith(color: colors.muted),
                     ),
-                    const SizedBox(height: 8),
+                    SizedBox(height: 8.h),
                     Container(
-                      width: 34,
-                      height: 34,
+                      width: 34.r,
+                      height: 34.r,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: isSelected

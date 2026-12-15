@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nutrivision/core/theme/app_colors/custom_app_colors.dart';
 
 class MacroColumn extends StatelessWidget {
@@ -24,7 +25,7 @@ class MacroColumn extends StatelessWidget {
           label,
           style: theme.textTheme.labelSmall?.copyWith(color: colors.muted),
         ),
-        const SizedBox(height: 6),
+        SizedBox(height: 6.h),
         Text(
           value,
           style: theme.textTheme.titleSmall?.copyWith(

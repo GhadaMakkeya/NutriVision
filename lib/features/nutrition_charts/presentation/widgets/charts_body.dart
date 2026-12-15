@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:nutrivision/core/theme/app_colors/custom_app_colors.dart';
 import 'package:nutrivision/features/add_meal/data/models/saved_meal.dart';
@@ -34,7 +35,7 @@ class ChartsBody extends StatelessWidget {
     );
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -42,9 +43,9 @@ class ChartsBody extends StatelessWidget {
             selectedIndex: period.index,
             onChanged: onPeriodChanged,
           ),
-          const SizedBox(height: 20),
+          SizedBox(height: 20.h),
           SectionTitle(l10n.totalCalories),
-          const SizedBox(height: 8),
+          SizedBox(height: 8.h),
           Text(
             '${data.totalCalories.round()} ${l10n.kcal}',
             style: textTheme.titleMedium?.copyWith(
@@ -52,11 +53,11 @@ class ChartsBody extends StatelessWidget {
               color: colors.success,
             ),
           ),
-          const SizedBox(height: 18),
+          SizedBox(height: 18.h),
           CaloriesChart(buckets: data.buckets),
-          const SizedBox(height: 24),
+          SizedBox(height: 24.h),
           SectionTitle(l10n.macronutrients),
-          const SizedBox(height: 16),
+          SizedBox(height: 16.h),
           Macronutrients(data: data),
         ],
       ),

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
@@ -177,7 +178,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
 
-        const SizedBox(height: 18),
+        SizedBox(height: 18.h),
 
         AppEntranceAnimation(
           id: 'search',
@@ -191,7 +192,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
 
-        const SizedBox(height: 18),
+        SizedBox(height: 18.h),
 
         AppEntranceAnimation(
           id: 'calories',
@@ -222,7 +223,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
 
-        const SizedBox(height: 22),
+        SizedBox(height: 22.h),
 
         AppEntranceAnimation(
           id: 'quick-actions-title',
@@ -232,7 +233,7 @@ class _HomeScreenState extends State<HomeScreen> {
           child: SectionHeader(title: l10n.quickActions),
         ),
 
-        const SizedBox(height: 12),
+        SizedBox(height: 12.h),
 
         Row(
           children: [
@@ -249,7 +250,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
 
-            const SizedBox(width: 12),
+            SizedBox(width: 12.w),
 
             Expanded(
               child: AppEntranceAnimation(
@@ -264,7 +265,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
 
-            const SizedBox(width: 12),
+            SizedBox(width: 12.w),
 
             Expanded(
               child: AppEntranceAnimation(
@@ -281,7 +282,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
 
-        const SizedBox(height: 22),
+        SizedBox(height: 22.h),
 
         AppEntranceAnimation(
           id: 'recent-meals-title',
@@ -297,7 +298,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
 
-        const SizedBox(height: 12),
+        SizedBox(height: 12.h),
 
         if (recentMeals.isEmpty)
           AppEntranceAnimation(
@@ -306,7 +307,7 @@ class _HomeScreenState extends State<HomeScreen> {
             enabled: animateEntrance,
             child: Center(
               child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 20),
+                padding: EdgeInsets.symmetric(vertical: 20.h),
                 child: Text(
                   l10n.noMealsAdded,
                   textAlign: TextAlign.center,
@@ -323,7 +324,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ...recentMeals.map(
             (meal) => Padding(
               key: ValueKey('recent-meal-${meal.id}'),
-              padding: const EdgeInsets.only(bottom: 12),
+              padding: EdgeInsets.only(bottom: 12.h),
               child: AppEntranceAnimation(
                 id: 'recent-meal-${meal.id}',
                 index: 8 + recentMeals.indexOf(meal),
@@ -351,7 +352,7 @@ class _HomeScreenState extends State<HomeScreen> {
       enabled: true,
       ignorePointers: true,
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+        padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, 24.h),
         child: _buildHomeContent(
           context,
           _loadingMeals,
@@ -383,7 +384,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 if (snapshot.hasError) {
                   return Center(
                     child: Padding(
-                      padding: const EdgeInsets.all(24),
+                      padding: EdgeInsets.all(24.r),
                       child: Text(
                         S.of(context).homeLoadError,
                         textAlign: TextAlign.center,
@@ -409,7 +410,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 final meals = snapshot.data ?? [];
 
                 return SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+                  padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, 24.h),
                   child: _buildHomeContent(
                     context,
                     meals,

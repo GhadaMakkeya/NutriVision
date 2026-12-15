@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nutrivision/core/theme/app_colors/custom_app_colors.dart';
 import '../../data/models/chart_data.dart';
 import 'macronutrients_painter.dart';
@@ -37,8 +38,8 @@ class Macronutrients extends StatelessWidget {
     return Row(
       children: [
         SizedBox(
-          width: 90,
-          height: 90,
+          width: 90.r,
+          height: 90.r,
           child: CustomPaint(
             painter: MacronutrientsPainter(
               proteinPercent: data.proteinPercent,
@@ -51,23 +52,23 @@ class Macronutrients extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(width: 16),
+        SizedBox(width: 16.w),
         Expanded(
           child: Column(
             children: nutrients.map((nutrient) {
               return Padding(
-                padding: const EdgeInsets.symmetric(vertical: 6),
+                padding: EdgeInsets.symmetric(vertical: 6.h),
                 child: Row(
                   children: [
                     Container(
-                      width: 7,
-                      height: 7,
+                      width: 7.r,
+                      height: 7.r,
                       decoration: BoxDecoration(
                         color: nutrient.color,
                         shape: BoxShape.circle,
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    SizedBox(width: 8.w),
                     Expanded(
                       child: Text(
                         nutrient.name,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nutrivision/core/theme/app_colors/custom_app_colors.dart';
 import '../../data/models/chart_data.dart';
 import 'package:nutrivision/generated/l10n.dart';
@@ -39,13 +40,13 @@ class CaloriesChart extends StatelessWidget {
     );
 
     return SizedBox(
-      height: 55,
+      height: 55.h,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: buckets.map((bucket) {
           final height = maxCalories == 0
               ? 0.0
-              : bucket.calories / maxCalories * 28;
+              : bucket.calories / maxCalories * 28.h;
 
           return Expanded(
             child: Column(
@@ -54,16 +55,16 @@ class CaloriesChart extends StatelessWidget {
                   child: Align(
                     alignment: Alignment.bottomCenter,
                     child: Container(
-                      width: 5,
+                      width: 5.w,
                       height: height,
                       decoration: BoxDecoration(
                         color: colors.success,
-                        borderRadius: BorderRadius.circular(5),
+                        borderRadius: BorderRadius.circular(5.r),
                       ),
                     ),
                   ),
                 ),
-                const SizedBox(height: 5),
+                SizedBox(height: 5.h),
                 Text(
                   _localizedLabel(bucket.label, l10n),
                   maxLines: 1,

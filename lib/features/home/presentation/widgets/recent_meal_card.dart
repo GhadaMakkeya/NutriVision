@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nutrivision/core/theme/app_colors/custom_app_colors.dart';
 
 class RecentMealCard extends StatelessWidget {
@@ -36,8 +37,8 @@ class RecentMealCard extends StatelessWidget {
 
       return Image.network(
         imageUrl!,
-        width: 58,
-        height: 58,
+        width: 58.r,
+        height: 58.r,
         fit: BoxFit.cover,
         errorBuilder: (context, error, stackTrace) {
           return Icon(Icons.restaurant_rounded, color: iconColor);
@@ -47,8 +48,8 @@ class RecentMealCard extends StatelessWidget {
 
           return Center(
             child: SizedBox(
-              width: 18,
-              height: 18,
+              width: 18.r,
+              height: 18.r,
               child: CircularProgressIndicator(
                 strokeWidth: 2,
                 color: iconColor,
@@ -62,14 +63,14 @@ class RecentMealCard extends StatelessWidget {
     return Card(
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(18.r),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
           child: Row(
             children: [
               Container(
-                width: 58,
-                height: 58,
+                width: 58.r,
+                height: 58.r,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: softBg,
@@ -78,7 +79,7 @@ class RecentMealCard extends StatelessWidget {
                 child: leading ?? mealImage(),
               ),
 
-              const SizedBox(width: 14),
+              SizedBox(width: 14.w),
 
               Expanded(
                 child: Column(
@@ -92,7 +93,7 @@ class RecentMealCard extends StatelessWidget {
                         fontWeight: FontWeight.w700,
                       ),
                     ),
-                    const SizedBox(height: 3),
+                    SizedBox(height: 3.h),
                     Text(
                       subtitle,
                       maxLines: 1,
@@ -109,7 +110,7 @@ class RecentMealCard extends StatelessWidget {
                   Icon(
                     Icons.chevron_right_rounded,
                     color: colors.text,
-                    size: 22,
+                    size: 22.r,
                   ),
             ],
           ),

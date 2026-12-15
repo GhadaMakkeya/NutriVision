@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nutrivision/core/theme/app_colors/custom_app_colors.dart';
 import 'package:nutrivision/features/home/presentation/widgets/macro_column.dart';
 import 'calorie_ring_indicator.dart';
@@ -45,9 +46,9 @@ class TodaysCaloriesCard extends StatelessWidget {
     return Card(
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(18.r),
         child: Padding(
-          padding: const EdgeInsets.all(18),
+          padding: EdgeInsets.all(18.r),
           child: Column(
             children: [
               Row(
@@ -64,26 +65,26 @@ class TodaysCaloriesCard extends StatelessWidget {
                   Icon(
                     Icons.chevron_right_rounded,
                     color: colors.text,
-                    size: 22,
+                    size: 22.r,
                   ),
                 ],
               ),
-              const SizedBox(height: 18),
+              SizedBox(height: 18.h),
               CalorieRingIndicator(
                 progress: progress,
                 valueText: caloriesText,
                 unitText: kcalLabel,
               ),
-              const SizedBox(height: 14),
+              SizedBox(height: 14.h),
               Text(
                 targetSummaryText,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: colors.muted,
                 ),
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: 16.h),
               const Divider(height: 1),
-              const SizedBox(height: 16),
+              SizedBox(height: 16.h),
               IntrinsicHeight(
                 child: Row(
                   children: [

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nutrivision/core/theme/app_colors/custom_app_colors.dart';
 
 class SectionHeader extends StatelessWidget {
@@ -34,9 +35,9 @@ class SectionHeader extends StatelessWidget {
         if (actionLabel != null)
           InkWell(
             onTap: onActionTap,
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(8.r),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+              padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 2.h),
               child: Text(
                 actionLabel!,
                 maxLines: 1,

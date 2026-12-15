@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nutrivision/core/theme/app_colors/custom_app_colors.dart';
 
 class HomeSearchBar extends StatelessWidget {
@@ -30,7 +31,7 @@ class HomeSearchBar extends StatelessWidget {
       onChanged: onChanged,
       decoration: InputDecoration(
         hintText: hintText,
-        prefixIcon: Icon(prefixIcon, color: colors.muted, size: 22),
+        prefixIcon: Icon(prefixIcon, color: colors.muted, size: 22.r),
       ),
     );
   }

@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nutrivision/core/theme/app_colors/custom_app_colors.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
@@ -45,12 +46,12 @@ class HomeHeader extends StatelessWidget {
                     ),
                   ),
                   if (emoji != null) ...[
-                    const SizedBox(width: 6),
-                    Text(emoji!, style: const TextStyle(fontSize: 20)),
+                    SizedBox(width: 6.w),
+                    Text(emoji!, style: TextStyle(fontSize: 20.sp)),
                   ],
                 ],
               ),
-              const SizedBox(height: 2),
+              SizedBox(height: 2.h),
               Text(
                 subtitle,
                 maxLines: 2,
@@ -62,12 +63,12 @@ class HomeHeader extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(width: 12),
+        SizedBox(width: 12.w),
         GestureDetector(
           onTap: onAvatarTap,
           child: Container(
-            width: 46,
-            height: 46,
+            width: 46.r,
+            height: 46.r,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: colors.surface,
@@ -84,13 +85,13 @@ class HomeHeader extends StatelessWidget {
   Widget _buildAvatar(CustomAppColors colors) {
     final url = avatarUrl?.trim();
     if (url == null || url.isEmpty) {
-      return Icon(Icons.person_rounded, color: colors.muted, size: 26);
+      return Icon(Icons.person_rounded, color: colors.muted, size: 26.r);
     }
 
     Widget placeholder() => Icon(
       Icons.person_rounded,
       color: colors.muted,
-      size: 26,
+      size: 26.r,
     );
 
     return CachedNetworkImage(
@@ -103,9 +104,9 @@ class HomeHeader extends StatelessWidget {
       placeholder: (context, url) => Skeletonizer(
         enabled: true,
         child: Bone(
-          width: 46,
-          height: 46,
-          borderRadius: BorderRadius.circular(23),
+          width: 46.r,
+          height: 46.r,
+          borderRadius: BorderRadius.circular(23.r),
         ),
       ),
       errorWidget: (context, url, error) => placeholder(),

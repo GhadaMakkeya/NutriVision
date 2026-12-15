@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nutrivision/core/di/service_locator.dart';
 import 'package:nutrivision/core/theme/app_colors/custom_app_colors.dart';
 import 'package:nutrivision/core/error/failure_code.dart';
@@ -46,16 +47,16 @@ class _MealHistoryView extends StatelessWidget {
           if (state is MealHistoryError) {
             return Center(
               child: Padding(
-                padding: const EdgeInsets.all(24),
+                padding: EdgeInsets.all(24.r),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(
                       Icons.error_outline_rounded,
                       color: colors.error,
-                      size: 46,
+                      size: 46.r,
                     ),
-                    const SizedBox(height: 12),
+                    SizedBox(height: 12.h),
                     Text(
                       state.failure.customMessage ??
                           (state.failure.code == FailureCode.unauthorized
@@ -66,7 +67,7 @@ class _MealHistoryView extends StatelessWidget {
                         color: colors.text,
                       ),
                     ),
-                    const SizedBox(height: 16),
+                    SizedBox(height: 16.h),
                     TextButton(
                       onPressed: () {
                         context.read<MealHistoryCubit>().loadMeals();
@@ -91,7 +92,7 @@ class _MealHistoryView extends StatelessWidget {
             return Column(
               children: [
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                  padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 16.h),
                   child: MealHistoryCalendar(
                     selectedDate: state.selectedDate,
                     onDateSelected: (date) {
@@ -110,10 +111,10 @@ class _MealHistoryView extends StatelessWidget {
                             children: [
                               Icon(
                                 Icons.restaurant_menu_rounded,
-                                size: 48,
+                                size: 48.r,
                                 color: colors.muted,
                               ),
-                              const SizedBox(height: 12),
+                              SizedBox(height: 12.h),
                               Text(
                                 l10n.noMealsForThisDay,
                                 textAlign: TextAlign.center,
@@ -125,10 +126,10 @@ class _MealHistoryView extends StatelessWidget {
                           ),
                         )
                       : ListView.separated(
-                          padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
+                          padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 20.h),
                           itemCount: state.meals.length,
                           separatorBuilder: (_, _) =>
-                              const SizedBox(height: 8),
+                              SizedBox(height: 8.h),
                           itemBuilder: (context, index) {
                             return MealHistoryItem(meal: state.meals[index]);
                           },

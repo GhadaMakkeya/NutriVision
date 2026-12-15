@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nutrivision/core/theme/app_colors/custom_app_colors.dart';
 
 class CalorieRingIndicator extends StatelessWidget {
@@ -34,14 +35,14 @@ class CalorieRingIndicator extends StatelessWidget {
     final bgColor = trackColor ?? colors.divider;
 
     return SizedBox(
-      width: size,
-      height: size,
+      width: size.r,
+      height: size.r,
       child: CustomPaint(
         painter: _CalorieRingPainter(
           progress: progress.clamp(0.0, 1.0),
           progressColor: activeColor,
           trackColor: bgColor,
-          strokeWidth: strokeWidth,
+          strokeWidth: strokeWidth.r,
         ),
         child: Center(
           child: Column(
@@ -54,7 +55,7 @@ class CalorieRingIndicator extends StatelessWidget {
                   height: 1.1,
                 ),
               ),
-              const SizedBox(height: 2),
+              SizedBox(height: 2.h),
               Text(
                 unitText,
                 style: theme.textTheme.labelSmall?.copyWith(
